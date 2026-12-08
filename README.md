@@ -9,3 +9,18 @@ Open `index.html` in a browser, or any talk's `index.html` directly (extract fir
 Keys: → / space advance, ← back, N presenter window with notes, F fullscreen, B blank.
 
 This repository is private. Some slides reproduce credited figures from published papers for classroom use.
+
+## Private viewing links (Claude pages)
+
+Each talk is also published as a private Claude page, visible only to the owner until shared.
+To update one, ask Claude to republish that folder to its slug.
+
+| Talk | Folder | Claude page | Slug |
+|---|---|---|---|
+| Hubble tension, Day 1 | hubble-tension/day1 | https://claude.ai/artifact/RqXJuFQtZ3s1e1CeJaBtFa | c921b508-6c2c-46d1-a9f3-8352cc13f279 |
+| Hubble tension, Day 2 | hubble-tension/day2 | https://claude.ai/artifact/PF7ixKKioDLVXcttjt3t4K | b4219b51-098a-4510-9a47-2442e2d266ec |
+| Hubble tension, Day 3 | hubble-tension/day3 | https://claude.ai/artifact/5cXdAsUyX39aRBw2k8zZAa | 255a7585-85f9-4f13-a7f0-4707bf6bb223 |
+| Hubble tension, Day 4 | hubble-tension/day4 | https://claude.ai/artifact/FrZN1uPFB33VzPgpWhL27D | 784b5478-d7bd-435a-804f-484c7b1ddc64 |
+| Moving Pictures with Matrices | matrices-in-games | https://claude.ai/artifact/PHJQ521rEjLEcAPA5CE9XS | b46fac2e-5004-4e02-b8c7-103a25fe0c7d |
+
+The Claude pages leave out the source folders (`src/`, `scenes/`, `build/`) and the presenter-notes PDF.

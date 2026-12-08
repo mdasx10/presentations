@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hubble tension, Day 3: explanation 1, a measurement error?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Built from src/index.src.html by ../build/build_day3.py (generated SVG plots). Edit the source, then rebuild. -->
+<link rel="stylesheet" href="lib/talk.css">
+<script src="lib/katex/katex.min.js"></script>
+<script src="media/manim/TRGB/manifest.js"></script>
+<script src="lib/manim-steps.js"></script>
+<script src="lib/talk.js"></script>
+<script src="lib/hubble.js"></script>
+<style>
+  svg.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .abs { position: absolute; }
+  #crowding img { position: absolute; }
+  #chain .flow { position: absolute; left: 260px; top: 230px; width: 1480px; }
+  #chain .flow .row { font-size: 50px; line-height: 1.25; margin-bottom: 46px; }
+  #chain .flow .row .arrow { color: var(--warm); margin-right: 18px; }
+  #checklist table { position: absolute; left: 360px; top: 150px; width: 1200px; border-collapse: collapse; font-size: 38px; line-height: 1.25; }
+  #checklist td { padding: 13px 18px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  #checklist td:first-child { color: var(--ink); }
+  #checklist td:nth-child(2) { color: var(--muted); }
+  #checklist td:last-child { width: 300px; text-align: right; font-weight: 500; }
+  .credit { position: absolute; right: 40px; bottom: 30px; font-size: 24px; color: var(--muted); }
+  .ok { color: var(--green); } .meh { color: var(--ink); } .open { color: var(--warm); }
+  #camps .col { position: absolute; top: 130px; width: 470px; font-size: 30px; line-height: 1.3; }
+  #camps .col h3 { font-size: 34px; margin-bottom: 14px; }
+  #camps .col p { margin: 0 0 14px; color: var(--ink); }
+  img.paper { position: absolute; background: #fff; border-radius: 6px; }
+  /* Day 3 slide 3: push in to the galaxy's disk, then the Cepheid stamps take over */
+  #galzoom { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 975px 520px;
+             transition: transform 1.8s cubic-bezier(.55,0,.25,1), opacity .6s ease 1.1s; }
+  #galzoom.dimmed { opacity: 0; transform: scale(3.2); }
+  #crowding [data-step="1"].shown { transition-delay: 1.3s; transition-duration: .7s; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 ─────────────────────────────────────────────── A century of H0 -->
+  <section class="slide" id="history" data-name="A century of Hubble tensions">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="H0 estimates from 1929 to 2026 on a log scale: 500, then 50 versus 100, then 72 plus or minus 8, then 67 versus 73">
+      <!--SVG:history-->
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> Before we accuse anyone of a mistake, some history. In 1929 Edwin Hubble's first value was about 500. That made the universe only about 2 billion years old, younger than the Earth. That was the first Hubble tension.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> From the 1970s to the 90s there was a famous feud: Allan Sandage's group said about 50, Gérard de Vaucouleurs said about 100. That was the second.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> The Hubble Space Telescope Key Project, led by Wendy Freedman (remember the name), settled it in 2001 at 72 ± 8.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> The modern split, enlarged on the right. Since 2013 the early-universe value has sat near 67 and the ladder near 73, and the error bars kept shrinking while the gap stayed put.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> Both earlier tensions were measurement problems, mostly calibration. So it's completely reasonable to ask: is this a third one?</aside>
+    <aside class="notes"><b>Understand it.</b> The three Hubble tensions [CW26 p.2–3; guide §8]. 1st (1920s–30s): H₀ ≈ 500. Two kinds of Cepheids had been mixed up and the calibration was badly off. 1/H₀ = 977.8/500 ≈ 2 Gyr, while Earth is 4.5 Gyr old. 2nd (1970s–90s): “50 or 100?”. It exposed Malmquist bias (seeing only the brightest objects far away), peculiar velocities, and selection and zero-point errors. Settled by the Key Project at 72 ± 8. 3rd (2013–now): Planck 2013 67.3 ± 1.2 vs ladder 73.24 ± 1.74 (2–3σ), growing to 5σ (SH0ES 2022 vs Planck 2018) and 7.1σ (H0DN vs CMB).<br><b>The difference this time</b> [DV21 p.17–18]: it is two different <i>kinds</i> of measurement (early-universe prediction vs late-universe ladder), not the same kind done twice by rival teams.</aside>
+  </section>
+
+  <!-- 2 ─────────────────────────────────────────────── Knockout tests -->
+  <section class="slide" id="knockout" data-name="The knockout test">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="H0 values after removing one ingredient at a time; early values stay near 67-68.5, late values stay near 73">
+      <!--SVG:knockout-->
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> Here's the test I want you to remember today. If one ingredient is broken, removing it should close the gap. Start with the best value from each side.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Suspect Planck? Throw Planck out. The South Pole Telescope alone: 66.7. Still low.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Suspect the whole CMB? Throw it all out. Galaxy clustering plus Big Bang chemistry: 68.5. Still low.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> On the late side, suspect supernovae? Throw them out: Cepheid distances plus host-galaxy redshifts alone give 73.1. Still high.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> Suspect Cepheids? Throw them out: red giants in all 35 supernova hosts give 72 to 73, and water masers, with no Cepheids and no supernovae, give 73.9. Still high.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> No single removal closes the gap. A hidden error would have to be shared by very different methods, or several unrelated errors would all have to push the same way.</aside>
+    <aside class="notes"><b>Understand it: sources.</b> SPA 67.19 ± 0.38, SPT-3G 66.66 ± 0.60 [CW26 p.7]; DESI BAO + BBN 68.51 ± 0.58 [CW26 p.8–9]; H0DN 73.50 ± 0.81; two-rung ladder 73.1 +2.6/−2.3 [CW26 p.14]; TRGB complete sample 72.1–73.3 ± 1.8 [Li et al. 2026]; megamasers 73.9 ± 3.0 [CW26 p.15]. Inside H0DN, dropping Cepheids or TRGB barely moves the answer, and swapping SNe Ia for galaxy-based indicators shifts it by &lt; 0.1 [arXiv:2510.23823].<br><b>The argument</b> [DV21 p.17–18]: one shared error is implausible because the probes are so different, and several unrelated errors all pushing the same way is also unlikely.<br><b>Honest caveat:</b> the Cepheid-free values have bigger error bars (2–3), so on their own each is only 2–3σ from 67.</aside>
+  </section>
+
+  <!-- 3 ─────────────────────────────────────────────── Crowding: HST vs JWST -->
+  <section class="slide" id="crowding" data-name="Suspect 1: crowded Cepheids">
+    <div id="galzoom" data-dim-at="1">
+    <img class="abs" src="media/r23_ngc5584_jwst.jpg" alt="JWST colour image of the spiral galaxy NGC 5584 with its Cepheids marked by small cyan circles" style="left:440px;top:40px;height:1000px">
+    <div class="abs" style="left:1520px;top:930px;font-size:28px;color:var(--muted)">NGC 5584 · JWST</div>
+    </div>
+    <img class="abs" src="media/r23_ngc5584_hst_f160w.png" alt="Six Cepheids in NGC 5584 seen by Hubble at 1.6 microns: blocky, blended blobs, each Cepheid marked with a red circle" data-step="1" style="left:176px;top:200px;width:1568px">
+    <img class="abs" src="media/r23_ngc5584_jwst_f150w.png" alt="The same six Cepheids seen by JWST at 1.5 microns: sharp points, with neighbouring stars now separate" data-step="2" style="left:176px;top:620px;width:1568px">
+    <div class="abs" data-step="1" style="left:176px;top:140px;font-size:32px">Hubble · 1.6 µm</div>
+    <div class="abs" data-step="2" style="left:176px;top:560px;font-size:32px">JWST · 1.5 µm</div>
+    <div class="credit">Riess et al. 2023, Figs 4 &amp; 8</div>
+    <aside class="notes" data-step="0"><b>Say:</b> Suspect number one: crowding. This is NGC 5584, a galaxy that hosted a Type Ia supernova, imaged by JWST. Each little cyan circle is a Cepheid. They sit among millions of other stars.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Here are six of those Cepheids as Hubble sees them in the near-infrared, the band SH0ES relies on. Each red circle is a Cepheid. The blur smears neighbouring stars into the Cepheid's light. If you don't subtract that correctly, the Cepheid looks too bright.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> And the same six Cepheids with JWST at almost the same wavelength. Same stars, about four times sharper: the neighbours are now separate points. So JWST can measure each Cepheid almost free of blending. The question is whether it gets a different answer from Hubble.</aside>
+    <aside class="notes"><b>Understand it.</b> Crowding = unresolved neighbour stars adding light to a Cepheid in HST images [guide §20]. SH0ES corrects for it statistically by injecting artificial stars. Critics worried the correction was imperfect. JWST’s near-infrared images have ≈ 4× better resolution [guide §11].<br><b>These are real images</b> from Riess et al. 2023, “Crowded No More” (ApJL 956, L18; arXiv:2307.15806). The galaxy is their Fig. 4 (NIRCam F090W/F150W/F277W colour, Cepheids in cyan). The stamps are six columns of their Fig. 8: HST WFC3 F160W (row 6) and JWST NIRCam F150W (row 5), periods 39–42.5 days, shown in their original inverted greyscale (stars are dark). Each stamp is a few arcseconds across. The pixel blockiness of the HST row is real: WFC3-IR pixels are 0.13″ vs NIRCam’s 0.03″.</aside>
+  </section>
+
+  <!-- 4 ─────────────────────────────────────────────── Why crowding would raise H0 -->
+  <section class="slide" id="chain" data-name="How a Cepheid error would reach H₀">
+    <div class="flow">
+      <div class="row">Cepheid looks <span class="warm">0.18 mag</span> too bright</div>
+      <div class="row" data-step="1"><span class="arrow">→</span>host galaxy 9% too close</div>
+      <div class="row" data-step="2"><span class="arrow">→</span>supernova M<sub>B</sub> 0.18 mag too faint</div>
+      <div class="row" data-step="3"><span class="arrow">→</span>every Hubble-flow distance 9% too short</div>
+      <div class="row" data-step="4"><span class="arrow">→</span>H₀ 9% too high: <span class="cool">73</span> instead of <span class="rose">67</span></div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> Why would that matter so much? Follow one error up the ladder. Suppose the Cepheids look 0.18 magnitudes too bright.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Too bright means we think they're closer than they are, by about 9%.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Then we think that galaxy's supernova was intrinsically fainter than it was.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> Use that too-faint calibration on supernovae in the Hubble flow, and they all seem 9% closer.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> Speed divided by a too-small distance gives an H₀ that's 9% too high: exactly the size of the tension. So crowding was a very natural suspect.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> That's why each rung matters: an error anywhere is carried up to H₀.</aside>
+    <aside class="notes"><b>Understand it.</b> Distance from magnitudes: d ∝ 10<sup>(m − M)/5</sup>. A Cepheid that looks Δm brighter is placed a factor 10<sup>−Δm/5</sup> closer. For Δm = 0.18: 10<sup>−0.036</sup> = 0.92, about 8–9% closer. The supernova calibration M<sub>B</sub> = m − μ shifts by +0.18 (fainter). Hubble-flow distances shrink by the same factor, so H₀ rises by 10<sup>0.036</sup> = 1.086. 67.3 × 1.086 ≈ 73. The 0.18 mag is the same number as Day 1’s 5 log₁₀(73.04/67.27) [calc].</aside>
+  </section>
+
+  <!-- 5 ─────────────────────────────────────────────── Crowding verdict -->
+  <section class="slide" id="crowding-result" data-name="Crowding: what JWST found">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="Brightness difference HST minus JWST: measured minus 0.01 plus or minus 0.03 mag; crowding would need minus 0.18 mag">
+      <!--SVG:crowd-->
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> Here's the scale: the difference between Hubble's and JWST's Cepheid brightnesses, in magnitudes. To explain the tension, Hubble's Cepheids would need to be 0.18 magnitudes too bright, here.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> What JWST actually found, comparing the same Cepheids: −0.01 ± 0.03. No difference. Crowding is rejected at 8.2 standard deviations.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> And in a host galaxy with almost no background stars, a “perfect host”, JWST plus Hubble give 73.49 ± 0.93. Suspect number one is cleared.</aside>
+    <aside class="notes"><b>Understand it.</b> Riess et al. 2024 (arXiv:2401.04773): HST − JWST = −0.01 ± 0.03 mag for the same Cepheids, rejecting the crowding explanation at 8.2σ (their full analysis; a quick (0.18 − 0.01)/0.03 gives ≈ 6σ, and they quote 8.2σ). Riess et al. 2025 (arXiv:2509.01667): JWST “perfect host” + HST 73.49 ± 0.93 [guide §10.1, §11].<br><b>If asked</b> “Didn’t Freedman’s JWST data give a lower value?”: yes, but with a different method (TRGB/JAGB), not by re-measuring the same Cepheids. That’s the live dispute, coming up after the red-giant method.</aside>
+  </section>
+
+  <!-- 6 ─────────────────────────────────────────────── The checklist -->
+  <section class="slide" id="checklist" data-name="The systematics checklist">
+    <table aria-label="Suspected errors, how each was tested, and its status">
+      <tr><td>Cepheid crowding</td><td class="ok">ruled out</td></tr>
+      <tr><td>Cepheid photometry</td><td class="ok">ruled out</td></tr>
+      <tr data-step="1"><td>Cepheid metals, dust</td><td class="meh">debated, small</td></tr>
+      <tr data-step="1"><td>Supernova standardization</td><td class="ok">not the answer</td></tr>
+      <tr data-step="2"><td>A local void</td><td class="ok">ruled out</td></tr>
+      <tr data-step="3"><td>Planck analysis</td><td class="ok">ruled out</td></tr>
+      <tr data-step="3"><td>Planck's extra lensing (A<sub>L</sub>)</td><td class="meh">small</td></tr>
+      <tr data-step="4"><td>Red giants vs Cepheids</td><td class="open">open</td></tr>
+    </table>
+    <aside class="notes" data-step="0"><b>Say:</b> Here's the rest of the suspect list. Cepheid side first: crowding (just done), and the photometry itself, which an independent team re-measured pixel by pixel and matched to 2%.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Metals and dust: handled by working in the infrared, though Freedman argues several small calibration shifts could add up. Supernovae: their quirks are small, and ladders without supernovae still give 73.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> A favourite idea: we live inside a giant underdense bubble that expands faster than average. It would have to be about 20 times emptier than our model allows, and supernovae beyond it show no jump. Ruled out.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> The CMB side: two independent Planck pipelines agree, and the ground telescopes agree. Planck sees slightly more lensing than expected; allowing for it moves Planck only to 68.3, and ACT doesn't see the excess.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> One item is genuinely open: the red-giant method gives about 70 for one team and 72 to 73 for the other. Let's look at how that method works.</aside>
+    <aside class="notes"><b>Understand it: sources</b> [guide §11 table]. Photometry: DV21 p.12–13 (the Key Project recalibration with independent data also gives 74.3). Metallicity/dust: DV21 p.12; Freedman DPF 2026 talk (“∼0.03 mag each = 1.4 km/s/Mpc”). Supernovae: host-dependence ≈ 0.3% in H₀, SN systematics &lt; 1/3 of the H₀ error [DV21 p.13; CW26 p.14]. Void: fluctuation ≈ 20× too big for ΛCDM; supernovae beyond the proposed ≈ 300 Mpc “KBC void” show no effect; cosmic variance &lt; 1% for z &gt; 0.023 [DV21 p.18; CW26 p.44–45]. Planck: pipelines differ by 0.1σ, no known issue moves H₀ by more than ≈ 1 [DV21 p.10–11]. A<sub>L</sub>: freeing it gives 68.3 ± 0.7, reducing 4.2σ to 3.3σ [DV21 p.11]. ACT DR6 sees no excess lensing.<br><b>A skeptic’s talking point</b> you may get: Planck’s large and small angular scales separately give 70.0 ± 1.9 (ℓ &lt; 800) and 64.2 ± 1.3 (ℓ &gt; 800). Probably a statistical fluctuation [CW26 p.7].</aside>
+  </section>
+
+  <!-- 7 ─────────────────────────────────────────────── TRGB (Manim) -->
+  <section class="slide" id="trgb" data-name="How the red-giant method works">
+    <figure class="manim-clip" data-manim-clip="TRGB" data-steps-from="1" style="left:0;top:0;width:1920px;height:1080px"></figure>
+    <aside class="notes" data-step="0"><b>Say:</b> The alternative to Cepheids: old red giant stars in the quiet outskirts of a galaxy. Here, each dot is a star: across is colour, up is brightness.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Red giants brighten as they age, until helium ignites in their cores and they abruptly drop. So there's a ceiling, the “tip of the red giant branch”.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> To find it, count stars in thin brightness slices. The counts jump suddenly at one brightness.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> An edge-detection filter, the same idea as finding edges in a photo, peaks right at the jump. That's the tip.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> Tip stars everywhere have nearly the same true brightness, so tip brightness gives the distance: here 10 megaparsecs. The advantages: old halo stars, little dust, little crowding. The difficulty: you have to pick the right part of the right galaxies.</aside>
+    <aside class="notes"><b>Understand it.</b> TRGB: the brightest red giants, just before the helium flash, have a nearly fixed brightness, M<sub>I</sub> ≈ −4.05 [guide §6]. They live in clean, dust-poor halos. JAGB: carbon-rich asymptotic giant branch stars with nearly constant J-band brightness. Both are Freedman/CCHP’s preferred routes [guide §6]. Edge detection: smooth the star counts, then take a difference ([−1, 0, +1] “Sobel” filter); its peak marks the steepest jump.<br><b>The stars are simulated</b>: a halo population at 10 Mpc (true tip I = 25.95), luminosity function N ∝ 10<sup>0.3 ΔI</sup>, a sparse bright AGB population above the tip, photometric errors growing toward faint magnitudes. The detector recovers I = 25.93, 9.9 Mpc. In real galaxies the edge can be noisier, and choosing which stars and fields to use is where analyses differ.</aside>
+  </section>
+
+  <section class="slide" id="trgb-real" data-name="All three indicators in one JWST galaxy">
+    <img class="paper" src="media/f24_fig4_ngc7250_cmd.png" alt="Freedman et al. colour-magnitude diagram of NGC 7250 from JWST: tens of thousands of stars, with the Cepheids, the carbon stars and the tip of the red giant branch labelled" style="left:542px;top:30px;height:1020px">
+    <div class="credit">Freedman et al. 2025, Fig. 4</div>
+    <aside class="notes" data-step="0"><b>Say:</b> And here's the real thing, from Freedman's team. One galaxy, NGC 7250, one JWST camera. Every dot is a star. The Cepheids are the brightest, top left. Below them, the carbon stars. And the red giant tip, this sharp edge. Three independent distances from the same image.</aside>
+    <aside class="notes"><b>Understand it.</b> Freedman et al. 2025 (ApJ 985, 203; arXiv:2408.06153), Fig. 4: F115W vs F115W − F444W colour–magnitude diagram of NGC 7250. Dashed lines: approximate edges of the Cepheid instability strip; white sloped line: the TRGB; dotted line: the peak of the carbon-star (JAGB) brightness distribution. Blue points are the inner field, red points the outer field: the TRGB is measured in the outer halo, where there is less dust and crowding. Up is brighter (the magnitude axis runs downward to fainter). Point to the labels on the figure itself; the axis numbers are too small to read from the back.<br><b>If asked</b> “So which one is right?”: that’s exactly the dispute on the next slide. In most galaxies the three agree well; the disagreement is about which galaxies and which supernovae go into the final average.</aside>
+  </section>
+
+  <!-- 8 ─────────────────────────────────────────────── The live dispute -->
+  <section class="slide" id="dispute" data-name="The live dispute: which galaxies?">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="TRGB-based H0 values: CCHP near 70, SH0ES complete sample near 72.7, and subsets of host galaxies giving 70.2, 73.6 and 74.1">
+      <!--SVG:dispute-->
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> Freedman's team, CCHP, with Hubble red giants in 2021: 69.8. With JWST in 2025, red giants plus carbon stars: 70.4 ± 1.9. That's 1 to 2σ from both sides.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> SH0ES then applied the red-giant method to all 35 galaxies where it can be used: 72 to 73.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Here's the interesting part. Use only the galaxies CCHP chose: 70.2. Only the ones SH0ES chose: 73.6. The 11 galaxies CCHP left out: 74.1. Same method, different galaxies.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> So SH0ES argues the lower value comes from which galaxies were included. Freedman disagrees: she argues her careful choice of clean fields is the point, and that SH0ES's 1% error is optimistic. This is genuinely unresolved, so give both sides.</aside>
+    <aside class="notes"><b>Understand it: sources.</b> CCHP TRGB 2021 69.8 ± 1.7 [CW26 p.12]. CCHP JWST 2025: 70.39 ± 1.22 (stat) ± 1.33 (sys) ± 0.70 (SN), 24 SN calibrators; JWST-only TRGB 68.81, JAGB 67.80 [arXiv:2408.06153, ApJ 985, 203; has an erratum]. SH0ES complete TRGB sample (Li et al. 2026): 72.1–73.3 ± 1.8 for all 35 hosts. CCHP-chosen subset 70.2; SH0ES-chosen 73.6; the 11 hosts CCHP skipped 74.1 [CW26 p.12; arXiv:2504.08921]. The subset values are shown without error bars because the guide doesn’t list them. Small subsets have larger errors.<br><b>Fairness:</b> CW26 sides with the sample-selection explanation; that is their view. Freedman (July 2026 talk, not a paper) argued the tension could be ≈ 2–3σ once systematics are counted. Her stance: wait for bigger JWST samples before claiming new physics. PDG also recommends “a conservative stance” [PDG-CP p.16].</aside>
+  </section>
+
+  <!-- 9 ─────────────────────────────────────────────── Two camps -->
+  <section class="slide" id="camps" data-name="Two camps and the referees">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="Independent referee measurements between the camps: lensing time delays 71.1, megamasers 73.9, gravitational waves 70">
+      <!--SVG:camps-->
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> So there are two camps. Riess and the SH0ES team, backed by the community network: the tension is real, 6 to 7σ.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Freedman's team: it's overstated. Their JWST values sit within 1 to 2σ of the CMB, and they want bigger samples before anyone claims new physics.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Who referees? Methods that use neither Cepheids nor red giants. Lensing time delays give 71, megamasers 74, gravitational waves 70. Right now their error bars are too big to decide.</aside>
+    <aside class="notes"><b>Understand it.</b> Positions as summarized in the guide §15. Referees: TDCOSMO 2026 71.1 +2.4/−2.3 (3.3%) [arXiv:2610.14781]; megamasers 73.9 ± 3.0 [CW26 p.15]; GW170817 70 +12/−8 [CW26 p.16]. What will decide it (2026–2030s): more JWST Cepheid/TRGB/JAGB hosts; lensing time delays below 2% (Rubin/LSST and Euclid will find many more lenses); many more gravitational-wave sirens (LIGO O5, later LISA/Taiji/TianQin); next-generation CMB (Simons Observatory, CMB-S4); DESI final data [guide §15].</aside>
+  </section>
+
+  <!-- 10 ────────────────────────────────────────────── Verdict -->
+  <section class="slide" id="verdict" data-name="Verdict on measurement error">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="Summary on the H0 axis: early 67.19, CCHP 70.4, local network 73.50">
+      <!--SVG:verdict-->
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> So, is it a measurement error? Here's where things stand: early universe 67.2, the local network 73.5, and Freedman's red giants in between at 70.4.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> The gap survives every single knockout: no Planck, no CMB, no supernovae, no Cepheids.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> The specific suspects (crowding, photometry, a local void, Planck's analysis) have been tested and cleared.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> What's left open is the red-giant dispute, about which galaxies to include.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> If it isn't an error, then our standard model is missing something. Tomorrow: what could it be, and why is it so hard to fix?</aside>
+    <aside class="notes"><b>A line worth having.</b> CW26 argues that if a systematic explains the tension, it would have to contain some genuine new physics “that disguises itself as ‘systematics’” [CW26 p.3]. Put differently: no ordinary error found so far is big enough or shared widely enough.<br><b>Neutral summary (guide §15):</b> “Every early-universe probe gives H₀ ≈ 67–68.5. The consensus local distance network gives 73.5 ± 0.8, about 7σ apart. The main live dispute is whether the TRGB/JAGB route (≈ 70) means the local value is really lower.”</aside>
+  </section>
+
+  <!-- 11 ────────────────────────────────────────────── References -->
+  <section class="slide" id="references" data-name="References and credits" data-transition="fade">
+    <div class="references">
+      <p><b>Course sources.</b> Cai &amp; Wang 2026, arXiv:2606.20434 (CW26). Di Valentino et al. 2021, CQG 38, 153001 (DV21). PDG Review 25 (2025). Presenter’s study guide (Oct 2026), sections 8, 10, 11, 15.</p>
+      <p><b>Measurements.</b> Riess et al. 2024, ApJL 962, L17 (JWST vs HST Cepheids) and 2025, ApJL 992, L34 (“perfect host”). Freedman et al. 2025, ApJ 985, 203 (CCHP JWST). Li et al. 2026, ApJ 997, 115 (complete TRGB sample). H0DN Collaboration 2026, A&amp;A 708, A166. TDCOSMO 2026, arXiv:2610.14781. Camphuis et al. (SPT-3G) 2026. DESI Collaboration 2025 (DR2). History: Freedman et al. 2001 (HST Key Project, 72 ± 8); Planck 2013; Riess et al. 2016 (73.24 ± 1.74), as summarized in CW26 p.2–3.</p>
+      <p><b>Reproduced figures.</b> Slide 3: Riess et al. 2023, “Crowded No More”, ApJL 956, L18, arXiv:2307.15806, Fig. 4 (JWST NIRCam image of NGC 5584) and six columns of Fig. 8 (HST F160W and JWST F150W Cepheid stamps). Slide 8: Freedman et al. 2025, ApJ 985, 203, arXiv:2408.06153, Fig. 4 (JWST colour–magnitude diagram of NGC 7250). Shown for classroom use with credit; crops only.</p>
+      <p><b>TRGB demonstration (slide 7), author’s own with Manim Community v0.22.1 (scenes/trgb.py):</b> simulated halo stars at 10 Mpc, luminosity function N ∝ 10<sup>0.3ΔI</sup>, Sobel edge detector on the smoothed counts, tip calibration M<sub>I</sub> = −4.05.</p>
+      <p>Typeset with KaTeX (MIT). Set in Fira Sans (OFL 1.1). Talk engine from the immersive-science-talks skill. Prepared with AI assistance (Claude); cite AI use per the course policy.</p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

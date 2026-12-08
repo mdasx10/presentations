@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hubble tension, Day 1: the local measurement (H₀ ≈ 73)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Built from src/index.src.html by ../build/build_day1.py (generated SVG plots). Edit the source, then rebuild. -->
+<link rel="stylesheet" href="lib/talk.css">
+<script src="lib/katex/katex.min.js"></script>
+<script src="media/manim/Expansion/manifest.js"></script>
+<script src="media/manim/Ladder/manifest.js"></script>
+<script src="media/manim/Parallax/manifest.js"></script>
+<script src="media/manim/Standardize/manifest.js"></script>
+<script src="lib/manim-steps.js"></script>
+<script src="lib/talk.js"></script>
+<script src="lib/hubble.js"></script>
+<style>
+  svg.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  canvas.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .abs { position: absolute; }
+  .readout { font-size: 60px; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.1; }
+  .readout.warm { color: var(--warm); }
+  input[type=range] { width: 100%; accent-color: var(--warm); }
+  #hubble-law .panel { left: 1290px; top: 190px; width: 520px; }
+  #hubble-law .panel .label { margin-top: 34px; }
+  #hubble-flow .panel { left: 1400px; top: 230px; width: 430px; }
+  #hubble-flow .panel .label { margin-top: 30px; }
+  .eqcol .eq { margin-bottom: 18px; }
+  img.paper { position: absolute; background: #fff; border-radius: 6px; }
+  .credit { position: absolute; right: 40px; bottom: 30px; font-size: 24px; color: var(--muted); }
+  /* Day 1 slide 2: real Hubble galaxies lift out of the deep field and become the model's galaxies */
+  #lift { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+  #lift.dimmed { opacity: 1; }
+  #lift .p { position: absolute; width: 72px; height: 72px; border-radius: 50%;
+    background-image: url(media/hudf_field.jpg); background-size: 1920px 1080px;
+    -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%); mask-image: radial-gradient(circle, #000 55%, transparent 72%);
+    transition: transform 1.2s cubic-bezier(.55,0,.25,1), opacity .3s ease; }
+  #lift.dimmed .p { opacity: 0; transition: transform 1.8s cubic-bezier(.55,0,.25,1), opacity .5s ease 1.75s; }
+  .mwrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  #expansion .mwrap.shown { transition-delay: 1.4s; transition-duration: .8s; }
+  #lift.dimmed .p0 { transform: translate(88px, -72px) scale(.55); }
+  #lift.dimmed .p1 { transform: translate(-156px, 42px) scale(.55); }
+  #lift.dimmed .p2 { transform: translate(212px, 116px) scale(.55); }
+  #lift.dimmed .p3 { transform: translate(213px, -147px) scale(.55); }
+  #lift.dimmed .p4 { transform: translate(-187px, 128px) scale(.55); }
+  #lift.dimmed .p5 { transform: translate(63px, -45px) scale(.55); }
+  #lift.dimmed .p6 { transform: translate(179px, -32px) scale(.55); }
+  #lift.dimmed .p7 { transform: translate(217px, -7px) scale(.55); }
+  #lift.dimmed .p8 { transform: translate(-139px, 36px) scale(.55); }
+  #lift.dimmed .p9 { transform: translate(21px, -36px) scale(.55); }
+  #lift.dimmed .p10 { transform: translate(285px, 155px) scale(.55); }
+  #lift.dimmed .p11 { transform: translate(-118px, 78px) scale(.55); }
+  #lift.dimmed .p12 { transform: translate(148px, -16px) scale(.55); }
+  #lift.dimmed .p13 { transform: translate(268px, 78px) scale(.55); }
+  #lift.dimmed .p14 { transform: translate(476px, 10px) scale(.55); }
+  #lift.dimmed .p15 { transform: translate(-211px, -89px) scale(.55); }
+  #lift.dimmed .p16 { transform: translate(117px, -162px) scale(.55); }
+  #lift.dimmed .p17 { transform: translate(-130px, 76px) scale(.55); }
+  #lift.dimmed .p18 { transform: translate(-199px, -198px) scale(.55); }
+  #lift.dimmed .p19 { transform: translate(220px, -83px) scale(.55); }
+  #lift.dimmed .p20 { transform: translate(241px, 8px) scale(.55); }
+  #lift.dimmed .p21 { transform: translate(254px, 8px) scale(.55); }
+  #lift.dimmed .p22 { transform: translate(-177px, 127px) scale(.55); }
+  #lift.dimmed .p23 { transform: translate(316px, 139px) scale(.55); }
+  #lift.dimmed .p24 { transform: translate(286px, 87px) scale(.55); }
+  #lift.dimmed .p25 { transform: translate(235px, 117px) scale(.55); }
+  #lift.dimmed .p26 { transform: translate(63px, -225px) scale(.55); }
+  #lift.dimmed .p27 { transform: translate(121px, 39px) scale(.55); }
+  #lift.dimmed .p28 { transform: translate(-29px, -19px) scale(.55); }
+  #lift.dimmed .p29 { transform: translate(233px, -54px) scale(.55); }
+  #lift.dimmed .p30 { transform: translate(109px, -27px) scale(.55); }
+  #lift.dimmed .p31 { transform: translate(-46px, 170px) scale(.55); }
+  #lift.dimmed .p32 { transform: translate(-42px, 77px) scale(.55); }
+  #lift.dimmed .p33 { transform: translate(114px, 117px) scale(.55); }
+  #lift.dimmed .p34 { transform: translate(247px, -75px) scale(.55); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 ─────────────────────────────────────────────── The two numbers -->
+  <section class="slide" id="two-numbers" data-name="Two numbers for one quantity">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="An H0 axis from 62 to 78 with two measurements: 67.4 plus or minus 0.5 and 73.0 plus or minus 1.0">
+      <!--SVG:hook-->
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> This week is about one number, H₀: how fast the universe is expanding today. Two very good ways of getting it disagree. Point at each: 67.4 on the left, 73.0 on the right.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> The left value is a <i>prediction</i>: take a picture of the universe when it was 380,000 years old (the cosmic microwave background) and run our standard model forward to today. The right value is a <i>measurement</i>: find distances to nearby galaxies directly and compare them with how fast those galaxies recede.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> They differ by about 9%. Each error bar is only about 1%. That combination is why nobody can shrug this off.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> Roadmap. Today: where the 73 comes from. Tomorrow: where the 67 comes from. Wednesday: could one of them just be a mistake? Thursday: if not, what new physics could close the gap?</aside>
+    <aside class="notes"><b>Understand it.</b> H₀ is measured in km/s per Mpc: for every megaparsec (3.26 million light-years) of distance, a galaxy recedes about 70 km/s faster. Error bars here are 68% intervals (1σ). The left value is Planck 2018 with CMB lensing, 67.4 ± 0.5 [PDG-CP p.9]. The right value is SH0ES 2022, 73.04 ± 1.04, rounded [Riess et al. 2022]. The gap is 5.6 and the combined error is √(0.5² + 1.0²) ≈ 1.1, so the difference is about 5 standard deviations. Day 2 shows that calculation properly.<br><b>If asked</b> “Why call it a tension, not a contradiction?”: because nobody yet knows whether it is a hidden measurement error or missing physics. 5σ means it is very unlikely to be a statistical fluke. It does not rule out a systematic error.</aside>
+  </section>
+
+  <!-- 2 ─────────────────────────────────────────────── Uniform expansion (Manim) -->
+  <section class="slide" id="expansion" data-name="Uniform expansion gives v ∝ d">
+    <img class="abs" src="media/hudf_field.jpg" alt="Part of the Hubble Ultra Deep Field: thousands of faint galaxies of every shape and colour on black" data-exit="1" style="left:0;top:0;width:1920px;height:1080px">
+    <div class="abs" data-exit="1" style="left:60px;top:1000px;font-size:28px;color:var(--muted)">Hubble Ultra Deep Field</div>
+    <div class="credit" data-exit="1">NASA, ESA, S. Beckwith (STScI) and the HUDF Team</div>
+    <div id="lift" data-dim-at="1" aria-hidden="true">
+      <div class="p p0" style="left:1265px;top:906px;background-position:-1265px -906px"></div>
+      <div class="p p1" style="left:1498px;top:473px;background-position:-1498px -473px"></div>
+      <div class="p p2" style="left:508px;top:211px;background-position:-508px -211px"></div>
+      <div class="p p3" style="left:909px;top:475px;background-position:-909px -475px"></div>
+      <div class="p p4" style="left:1736px;top:372px;background-position:-1736px -372px"></div>
+      <div class="p p5" style="left:449px;top:872px;background-position:-449px -872px"></div>
+      <div class="p p6" style="left:737px;top:882px;background-position:-737px -882px"></div>
+      <div class="p p7" style="left:287px;top:341px;background-position:-287px -341px"></div>
+      <div class="p p8" style="left:1493px;top:318px;background-position:-1493px -318px"></div>
+      <div class="p p9" style="left:1120px;top:879px;background-position:-1120px -879px"></div>
+      <div class="p p10" style="left:47px;top:46px;background-position:-47px -46px"></div>
+      <div class="p p11" style="left:1657px;top:766px;background-position:-1657px -766px"></div>
+      <div class="p p12" style="left:167px;top:376px;background-position:-167px -376px"></div>
+      <div class="p p13" style="left:656px;top:426px;background-position:-656px -426px"></div>
+      <div class="p p14" style="left:56px;top:181px;background-position:-56px -181px"></div>
+      <div class="p p15" style="left:1539px;top:774px;background-position:-1539px -774px"></div>
+      <div class="p p16" style="left:571px;top:964px;background-position:-571px -964px"></div>
+      <div class="p p17" style="left:1685px;top:122px;background-position:-1685px -122px"></div>
+      <div class="p p18" style="left:1351px;top:399px;background-position:-1351px -399px"></div>
+      <div class="p p19" style="left:929px;top:740px;background-position:-929px -740px"></div>
+      <div class="p p20" style="left:294px;top:471px;background-position:-294px -471px"></div>
+      <div class="p p21" style="left:494px;top:491px;background-position:-494px -491px"></div>
+      <div class="p p22" style="left:1737px;top:231px;background-position:-1737px -231px"></div>
+      <div class="p p23" style="left:21px;top:523px;background-position:-21px -523px"></div>
+      <div class="p p24" style="left:228px;top:574px;background-position:-228px -574px"></div>
+      <div class="p p25" style="left:54px;top:391px;background-position:-54px -391px"></div>
+      <div class="p p26" style="left:872px;top:868px;background-position:-872px -868px"></div>
+      <div class="p p27" style="left:783px;top:296px;background-position:-783px -296px"></div>
+      <div class="p p28" style="left:1168px;top:506px;background-position:-1168px -506px"></div>
+      <div class="p p29" style="left:475px;top:730px;background-position:-475px -730px"></div>
+      <div class="p p30" style="left:180px;top:869px;background-position:-180px -869px"></div>
+      <div class="p p31" style="left:1379px;top:15px;background-position:-1379px -15px"></div>
+      <div class="p p32" style="left:1552px;top:576px;background-position:-1552px -576px"></div>
+      <div class="p p33" style="left:576px;top:52px;background-position:-576px -52px"></div>
+      <div class="p p34" style="left:663px;top:242px;background-position:-663px -242px"></div>
+    </div>
+    <div class="mwrap" data-step="1" data-enter="none">
+    <figure class="manim-clip" data-manim-clip="Expansion" data-steps-from="2" style="left:0;top:0;width:1920px;height:1080px"></figure>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> This is a real picture: part of the Hubble Ultra Deep Field. Almost every smudge is a galaxy, thousands of them, in a patch of sky less than a tenth the width of the full Moon.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Let's turn some of these galaxies into a simple model: galaxies scattered through space. We are the blue one. If space stretches uniformly, what do we see?</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Every separation grows by the same factor, here 30%. The grey dots mark where the galaxies were. The galaxies themselves don't grow, because gravity holds each one together.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> From our galaxy, each one moved by an amount proportional to its distance. Three times as far means three times the displacement in the same time, so three times the speed. That's Hubble's law: v = H₀ d.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> Now look from another galaxy, the orange one. It sees the same radial pattern centred on itself. Every observer does, so there is no centre. The only thing that sets the pattern is the stretch rate, H₀.</aside>
+    <aside class="notes"><b>The opening image</b> is a crop of the Hubble Ultra Deep Field (NASA, ESA, S. Beckwith and the HUDF Team; Hubble ACS, about 10,000 galaxies in 2.4 × 2.4 arcminutes, from the NASA 2024 HUDF poster). On the next advance 35 of its galaxies are lifted out and fly to the positions of the galaxies in the diagram; the diagram itself is schematic.<br><b>Understand it.</b> The universe’s size is described by a scale factor a(t), with a = 1 today. Physical distance = a × comoving distance (galaxies keep fixed comoving coordinates). Differentiating: v = ȧ·χ = (ȧ/a)(aχ) = H·d, which is why speed is exactly proportional to distance. H(t) = ȧ/a changes over cosmic time; H₀ is its value today [PDG-BB eq 22.5, 22.12]. Redshift: 1 + z = 1/a(t<sub>emit</sub>).<br><b>If asked</b> “Do distant galaxies recede faster than light?”: beyond the Hubble distance c/H₀ ≈ 4,400 Mpc the recession speed exceeds c. That is allowed, because space is stretching. Nothing moves through space faster than light. The Hubble sphere is not a causal edge [Ord p.17–18].</aside>
+  </section>
+
+  <!-- 3 ─────────────────────────────────────────────── Redshift is the easy half -->
+  <section class="slide" id="redshift" data-name="Redshift: the easy half">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="A laboratory absorption spectrum and a galaxy spectrum with the same lines shifted to longer wavelengths">
+      <!--SVG:spectrum-->
+    </svg>
+    <div class="abs eqcol" data-step="2" style="left:420px;top:840px;width:1100px;text-align:center">
+      <div class="eq" data-tex="z = \frac{\Delta\lambda}{\lambda} = 0.0243 \quad\Rightarrow\quad v \approx c\,z \approx \warm{7{,}300\ \text{km/s}}"></div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> This is a lab spectrum: dark absorption lines from hydrogen, magnesium and sodium. Every atom of these elements absorbs at exactly these wavelengths.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> This is a galaxy's spectrum. It has the same pattern of lines, all shifted toward the red by the same fraction.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> That fraction is the redshift, z = 0.0243. Multiply by the speed of light and you get about 7,300 km/s. Spectra pin down z very precisely, so speed is the easy half of Hubble's law. Keep 7,300 in mind; we'll use it on the next slide.</aside>
+    <aside class="notes"><b>Understand it.</b> z = (λ<sub>observed</sub> − λ<sub>emitted</sub>)/λ<sub>emitted</sub>. Exactly, 1 + z = λ<sub>obs</sub>/λ<sub>emit</sub> = 1/a(t<sub>emit</sub>): the light was stretched by the same factor as space while it travelled. v ≈ cz only works at small z [PDG-BB p.2]. Rest wavelengths: Hβ 486.1 nm, Mg b 517.5 nm, Na D 589.3 nm, Hα 656.3 nm. Each one is multiplied by 1.0243. This galaxy is illustrative: its redshift is typical of a Hubble-flow supernova host just above SH0ES’s z = 0.023 cut. c·z = 0.0243 × 299,792 km/s = 7,285 km/s.<br><b>If asked</b> “Isn’t it just a Doppler shift?”: at small z it looks numerically like one. Physically it is the stretching of space while the light travels. Galaxies also have real “peculiar” motions of a few hundred km/s, which add a true Doppler shift on top. That is why very nearby galaxies are avoided (slide 10).</aside>
+  </section>
+
+  <!-- 4 ─────────────────────────────────────────────── Hubble's law slider -->
+  <section class="slide" id="hubble-law" data-name="H₀ converts redshift into distance">
+    <canvas class="full" width="3840" height="2160" aria-label="Recession speed against distance with the line v = H0 d; a galaxy at 7,300 km/s and its implied distance"></canvas>
+    <div class="abs panel">
+      <label class="label ink" for="h0-slider">H₀ (km/s per Mpc)</label>
+      <div class="readout warm" id="h0-val">73.0</div>
+      <input id="h0-slider" type="range" min="60" max="80" step="0.1" value="73">
+      <div class="label">distance</div>
+      <div class="readout" id="d-val">100 Mpc</div>
+      <div class="label">1 / H₀</div>
+      <div class="readout" id="t-val">13.4 billion yr</div>
+    </div>
+        <aside class="notes" data-step="0"><b>Say:</b> Here's v = H₀ d. The galaxy from the last slide recedes at 7,300 km/s. Watch its distance as H₀ changes. <i>(The slider sweeps by itself, pauses at 67.4, then ends at 73.)</i> At 67.4 it is 108 Mpc away; at 73 it is 100 Mpc away. Same redshift, different distance.</aside>
+    <aside class="notes" data-step="0"><b>Say:</b> So H₀ is the exchange rate between redshift, which is easy to measure, and distance, which is hard. Change H₀ by 9% and every cosmic distance, and the time scale 1/H₀, changes by 9%. Flip it around: measure a distance independently and you get H₀. That's the whole game today.</aside>
+    <aside class="notes"><b>Understand it.</b> 1 Mpc = 3.26 million light-years = 3.086 × 10¹⁹ km. 1/H₀ has units of time: 977.8/H₀ Gyr, which is 14.5 Gyr at 67.4 and 13.4 Gyr at 73 [calc]. The actual age also depends on the mix of matter and dark energy: ΛCDM with Planck gives 13.8 Gyr. “Little h” = H₀/100 appears in many formulas. Distances: 7,285/73.0 = 99.8 Mpc and 7,285/67.4 = 108.1 Mpc.<br><b>Tip:</b> you can grab the slider to answer questions. Arrow keys move it while it has focus. PageDown/clicker still advances.</aside>
+  </section>
+
+  <!-- 5 ─────────────────────────────────────────────── The ladder (Manim) -->
+  <section class="slide" id="ladder" data-name="The distance ladder">
+    <figure class="manim-clip" data-manim-clip="Ladder" data-steps-from="1" style="left:0;top:0;width:1920px;height:1080px"></figure>
+    <aside class="notes" data-step="0"><b>Say:</b> We can't lay a ruler out to 100 Mpc. So astronomers build a ladder: each rung calibrates the next. This axis is distance on a log scale; each labelled tick is a factor of 100.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Rung 1 is pure geometry. Parallax gives distances to stars in our own galaxy. Eclipsing binary stars do it for the Large and Small Magellanic Clouds. Water masers orbiting the black hole in the galaxy NGC 4258 do it there. All of these places contain Cepheid variable stars.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Rung 2. Once we know how bright Cepheids truly are, we find Cepheids in 37 more distant galaxies that also hosted a Type Ia supernova.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> Rung 3. Knowing those supernovae's true brightness, we use supernovae far enough away, 100 to 650 Mpc, that the cosmic expansion dominates.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> Divide speed by distance for hundreds of those supernovae and you get H₀ = 73.04 ± 1.04. That's the SH0ES team, Riess et al. 2022. Next, each rung in turn.</aside>
+    <aside class="notes"><b>Understand it.</b> SH0ES 2022 used 3 anchors (Milky Way, LMC, NGC 4258), 37 hosts with 42 SNe Ia, and the Pantheon+ Hubble flow at 0.023 &lt; z &lt; 0.15 [guide §6]. Adding the SMC as a 4th anchor gives 73.17 ± 0.86 [CW26 p.12]. NGC 4258 is ≈ 7.6 Mpc away. Its distance comes from VLBI maps of water masers in a disk orbiting its black hole: rotation speed plus acceleration give the disk’s true size, and comparing with its angular size gives distance. Errors can enter at each hand-off: anchor distances, whether Cepheids behave the same in different galaxies (metallicity, dust, crowding), and supernova standardization. Day 3 tests each one.<br><b>If asked</b> “Why not use Cepheids all the way?”: they are too faint beyond ~40–50 Mpc. A Type Ia supernova at peak (M ≈ −19.3) is about 14 magnitudes, ≈ 400,000×, brighter than a typical Cepheid (M ≈ −5).</aside>
+  </section>
+
+  <!-- 6 ─────────────────────────────────────────────── Parallax (Manim) -->
+  <section class="slide" id="parallax" data-name="Rung 1: parallax">
+    <figure class="manim-clip" data-manim-clip="Parallax" data-steps-from="1" style="left:0;top:0;width:1920px;height:1080px"></figure>
+        <aside class="notes" data-step="0"><b>Say:</b> The bottom rung: how do you measure a distance with no assumptions at all? With triangles.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> In January we see the nearby star lined up with one patch of distant background stars.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Six months later Earth is on the other side of its orbit, 2 AU away. The star appears to have shifted against the background.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> The parallax angle p is the angle that 1 AU (the Earth–Sun distance) makes at the star. Knowing the baseline and the angle gives the distance: d = 1 AU / p.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> The unit “parsec” is defined by this: parallax of one arcsecond. For Milky Way Cepheids the angles are tiny, about a milliarcsecond, like a coin seen from 5,000 km. The Gaia satellite and the Hubble Space Telescope measure these.</aside>
+    <aside class="notes"><b>Understand it.</b> Small angle: p (radians) = 1 AU / d, so d[pc] = 1/p[arcsec]. 1 mas = 4.85 × 10⁻⁹ rad; a 2.4 cm coin at 4,950 km subtends 1 mas [calc]. The drawing is not to scale: real parallaxes are millions of times smaller than drawn. The other anchors are also geometric. Detached eclipsing binaries (LMC, SMC) give stellar radii from eclipse timing and orbital speeds. Masers (NGC 4258) give a disk’s physical size from its rotation [guide §6].<br><b>If asked</b> “Why not use parallax further out?”: beyond a few thousand parsecs the angles become too small to measure precisely, and other galaxies are far beyond reach. That’s why we need “standard candles”, objects of known brightness.</aside>
+  </section>
+
+  <!-- 7 ─────────────────────────────────────────────── Cepheids -->
+  <section class="slide" id="cepheids" data-name="Rung 2: Cepheids and the Leavitt law">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="Left: a Cepheid light curve with a 30-day period. Right: the period-luminosity relation reading off absolute magnitude minus 5.2">
+      <!--SVG:cepheid-->
+    </svg>
+    <div class="abs" data-step="2" style="left:180px;top:830px;width:1560px">
+      <div class="eq" style="font-size:50px" data-tex="\mu = m - M = 26.0 - (-5.2) = 31.2 \;\;\Rightarrow\;\; d = 10^{\,\mu/5 + 1}\ \text{pc} = \warm{17.5\ \text{Mpc}}"></div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> Cepheids are giant pulsating stars. This light curve shows one brightening and dimming. Its period is 30 days.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> In 1912 Henrietta Leavitt found that brighter Cepheids pulse more slowly. Once it's calibrated with parallaxes, the period tells you the star's true brightness: a 30-day Cepheid has absolute magnitude about −5.2.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Compare that true brightness with how bright it looks. The difference, called the distance modulus, is 31.2, which works out to 17.5 megaparsecs.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Things that could fool you here: dust dims stars, the amount of metals changes their brightness slightly, and in crowded galaxies neighbouring stars can blend into the Cepheid's light. We'll test these on Wednesday.</aside>
+    <aside class="notes"><b>Understand it.</b> Magnitudes are logarithmic and run backwards: 5 mag = a factor 100 in flux, and smaller is brighter. Absolute magnitude M is how bright the star would look from 10 pc. μ = m − M = 5 log₁₀(d / 10 pc) [PDG-BB eq 22.25]. The calibration drawn is the V-band Leavitt law from HST parallaxes (Benedict et al. 2007): M<sub>V</sub> = −2.43 (log P − 1) − 4.05. For P = 30 d: log P = 1.477, so M = −5.21 [calc]. With m = 26.0, μ = 31.21 and d = 10<sup>7.24</sup> pc = 17.5 Mpc [calc]. The star is illustrative, not a real catalogue object. SH0ES actually uses near-infrared HST/JWST photometry and “Wesenheit” magnitudes that largely cancel dust [guide §11]. Rule of thumb: a 0.1 mag error in M is a ≈ 4.7% error in distance, and so in H₀.</aside>
+  </section>
+
+  <!-- 8 ─────────────────────────────────────────────── Standardizable supernovae (Manim) -->
+  <section class="slide" id="standardize" data-name="Rung 3: standardizable supernovae">
+    <figure class="manim-clip" data-manim-clip="Standardize" data-steps-from="1" style="left:0;top:0;width:1920px;height:1080px"></figure>
+    <aside class="notes" data-step="0"><b>Say:</b> Rung 3 uses Type Ia supernovae: exploding white dwarf stars, briefly as bright as a whole galaxy. This axis is true brightness against time from peak.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> They're not identical. These three peak brightnesses differ by 0.7 magnitudes. But there's a pattern: the brighter ones fade more slowly, so their light curves are broader.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Correct each one for its width (and its colour) and they line up to about a tenth of a magnitude. That's why they're called standardizable candles.</aside>
+    <aside class="notes"><b>Understand it.</b> A carbon–oxygen white dwarf approaching ≈ 1.4 solar masses ignites a thermonuclear runaway. Similar fuel gives similar peaks [guide §6]. The width–brightness pattern is the Phillips relation (1993). Standardization corrects for light-curve stretch, colour and host-galaxy mass [CW26 p.11, p.43]. The curves on this slide are computed illustrations, not real supernovae. Real scatter after standardization is ≈ 0.1–0.15 mag, ≈ 5–7% in distance per supernova. Averaged over hundreds, the result is very precise.</aside>
+  </section>
+
+  <!-- 9 ─────────────────────────────────────────────── Calibrating supernovae -->
+  <section class="slide" id="calibrate" data-name="Calibrating supernova brightness">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="A supernova light curve in the galaxy whose Cepheid distance modulus is 31.21; peak apparent magnitude 12.0">
+      <!--SVG:calibrate-->
+    </svg>
+    <div class="abs" style="left:1130px;top:260px;width:700px">
+      <div class="eq" data-tex="\mu = 31.21"></div>
+      <div class="eq" data-step="1" data-tex="m_B = 12.0"></div>
+      <div class="eq" data-step="2" data-tex="\warm{M_B} = m_B - \mu = -19.21"></div>
+      <div class="eq" data-step="3" style="margin-top:60px" data-tex="\langle \warm{M_B} \rangle_{42\ \text{SNe}} = -19.25 \pm 0.03"></div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> Now join rungs 2 and 3 in a single galaxy. From its Cepheids we know its distance modulus: 31.21, the 17.5 Mpc from before.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> The same galaxy hosted a Type Ia supernova that peaked at apparent magnitude 12.0.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> So that supernova's true peak brightness is 12.0 − 31.21 = −19.21.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> Do this for 42 supernovae in 37 galaxies and you get M<sub>B</sub> = −19.25 ± 0.03. That one number carries the whole ladder out to the Hubble flow. Remember it; it comes back on Thursday.</aside>
+    <aside class="notes"><b>Understand it.</b> SH0ES 2022: M<sub>B</sub> = −19.253 ± 0.027. The example galaxy is illustrative. The ladder quietly assumes three things [CW26 p.12]: (1) Cepheids in the anchors behave like Cepheids in supernova hosts; (2) supernovae in nearby calibrator hosts behave like those in the Hubble flow; (3) the statistical error on the Hubble-diagram intercept is small. It is, because the sample is large.</aside>
+  </section>
+
+  <!-- 10 ────────────────────────────────────────────── Hubble flow: M_B and H0 locked -->
+  <section class="slide" id="hubble-flow" data-name="Hubble flow: H₀ and supernova brightness are locked">
+    <canvas class="full" width="3840" height="2160" aria-label="Simulated supernova Hubble diagram: apparent magnitude against redshift, with a fitted line and a distance scale that slides with the supernova calibration"></canvas>
+    <div class="abs panel" data-step="2">
+      <label class="label ink" for="mb-slider">M<sub>B</sub></label>
+      <div class="readout warm" id="mb-val">−19.25</div>
+      <input id="mb-slider" type="range" min="-19.6" max="-19.0" step="0.005" value="-19.25">
+      <div class="readout" id="h0b-val" style="margin-top:40px">H₀ = 73.0</div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> Here are supernovae out in the Hubble flow. Across the bottom is redshift, which is measured precisely. Upward is how faint each one looks. (These points are simulated with the same scatter as the real data.)</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Below z = 0.023, the shaded region, galaxies' own motions add noise to the redshift, so SH0ES leaves those out. Beyond that, the supernovae fall on one line with slope 5: farther means fainter. The data fix the height of that line, its intercept, very precisely.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> But this line is in redshift, not distance. Turning it into distance needs the supernova brightness M<sub>B</sub>. Watch the distance scale along the top. Brighter supernovae must be farther away, which means a smaller H₀. <i>(Sweep pauses at −19.43.)</i> To get Planck's 67, supernovae would have to be 0.18 magnitudes brighter than the Cepheids say. <i>(It ends at −19.25.)</i> With the Cepheid calibration you get 73.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> So H₀ and the supernova brightness are locked together. Tell me M<sub>B</sub> and I'll tell you H₀.</aside>
+    <aside class="notes"><b>Understand it.</b> m = 5 log₁₀(cz) + M<sub>B</sub> − 5 log₁₀ H₀ + 25 at low z, with a small q₀ correction [CW26 eq 2.6, 3.1]. The Hubble-flow supernovae measure only the intercept −5a<sub>B</sub> = M<sub>B</sub> + 5 log₁₀(c/H₀) + 25 [guide §6], so H₀ = 73.04 × 10<sup>(M<sub>B</sub> + 19.253)/5</sup>. 5 log₁₀(73.04/67.27) = 0.18 mag [calc]. This is why Day 4 calls the Hubble tension an “M<sub>B</sub> tension” too.<br><b>Data:</b> simulated, not real. 180 SNe at 0.023–0.15 and 35 below 0.023, intrinsic scatter 0.13 mag, peculiar velocities σ = 250 km/s, generated with H₀ = 73.04, M<sub>B</sub> = −19.253, q₀ = −0.55. You can grab the slider during questions.</aside>
+  </section>
+
+  <section class="slide" id="real-ladder" data-name="The real SH0ES ladder">
+    <img class="paper" src="media/r22_fig12_ladder.png" alt="SH0ES 2022 complete distance ladder: three linked panels climbing from geometry to Cepheids, Cepheids to supernovae, and supernovae to redshift, each a tight straight line with small residuals" style="left:395px;top:30px;height:1020px">
+    <div class="credit">Riess et al. 2022, Fig. 12</div>
+    <aside class="notes" data-step="0"><b>Say:</b> Here's the real ladder, from the SH0ES paper. Read it as a staircase from bottom left. Rung one: geometric distances against Cepheid distances, Milky Way, LMC, M31, NGC 4258. Rung two: Cepheid distances against supernova distances, the 42 calibrators. Rung three: supernovae against redshift, out in the Hubble flow. Each rung is a straight line with small scatter underneath. Fit all three at once and out comes 73.</aside>
+    <aside class="notes"><b>Understand it.</b> Riess et al. 2022 (ApJL 934, L7; arXiv:2112.04510), Fig. 12, “Complete distance ladder”. Each panel plots a distance modulus from one method against another; the line is the global fit, and the small panels show residuals (Δ mag). Rung 2 scatter is σ = 0.130 mag for N = 42 supernovae; rung 3 scatter is σ = 0.135 mag. Red points in the top panel are the Hubble-flow supernovae used in the baseline fit (0.0233 &lt; z &lt; 0.15). The y-axis of the top panel is μ(z, H₀ = 73), the distance modulus implied by redshift. The paper notes the figure is an approximation to the full simultaneous fit.<br><b>If asked</b> “Why do the last points spread more?”: per supernova the scatter is ≈ 0.13 mag (≈ 6% in distance), but there are hundreds of them, so the average is very precise.</aside>
+  </section>
+
+  <!-- 11 ────────────────────────────────────────────── Nearly model-independent -->
+  <section class="slide" id="model-independent" data-name="Why the local value barely needs a model">
+    <div class="abs" style="left:200px;top:250px;width:1520px">
+      <div class="eq" style="font-size:66px" data-tex="D_L(z) \approx \frac{c\,z}{\warm{H_0}}\left[\,1 + \tfrac{1}{2}\,(1 - \muted{q_0})\,z\,\right]"></div>
+    </div>
+    <div class="abs" data-step="1" style="left:200px;top:560px;width:1520px">
+      <div class="eq" style="font-size:56px" data-tex="\delta q_0 = 0.1 \;\Rightarrow\; \delta H_0 / H_0 < 0.5\%"></div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> One more property of this method. Here is the distance to a supernova at low redshift, written out.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> The leading term is just redshift divided by H₀. The cosmological model (how much matter, how much dark energy) only enters through the deceleration parameter q₀, in a small correction.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> At these redshifts, even changing q₀ by 0.1 moves H₀ by less than half a percent. So the local value barely depends on our cosmological model. Tomorrow's number is the opposite: it is a prediction of the model.</aside>
+    <aside class="notes"><b>Understand it.</b> D<sub>L</sub>(z) = (cz/H₀)[1 + ½(1 − q₀)z + …] with q₀ = Ω<sub>m</sub>/2 − Ω<sub>Λ</sub> ≈ −0.53 for Planck values [CW26 p.11; PDG-BB eq 22.22]. Sensitivity: δ ln D<sub>L</sub> ≈ −(z/2) δq₀. At a typical z ≈ 0.07, δq₀ = 0.1 gives ≈ 0.35% [calc]. Why not go even closer? Below z ≈ 0.01 peculiar velocities swamp the expansion. Beyond z = 0.023 the “cosmic variance” from local structures is &lt; 1% [CW26 p.44–45].</aside>
+  </section>
+
+  <!-- 12 ────────────────────────────────────────────── Late-universe results -->
+  <section class="slide" id="late-results" data-name="Late-universe measurements">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="Late-universe H0 measurements as points with error bars; most cluster near 73, the CCHP TRGB value near 70">
+      <!--SVG:late-->
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> Here's the main result again: SH0ES 2022, 73.04 ± 1.04. The faint red band is the early-universe prediction, which we'll explain tomorrow.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Variations on the Cepheid ladder: add the Small Magellanic Cloud as a fourth anchor, re-check Hubble's Cepheids with JWST in an almost star-free host galaxy, add 35 red-giant calibrations. All land at 73.2 to 73.5.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Methods that drop a rung: no supernovae at all (the two-rung ladder); water megamasers, which are pure geometry; surface-brightness fluctuations calibrated without Cepheids. All give 73 to 74, with bigger error bars.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> Methods with no ladder at all. Gravitational lenses: a quasar's multiple images flicker with time delays that depend on H₀. The newest result (TDCOSMO, October 2026) is 71.1. One gravitational-wave “standard siren” gives 70, with big errors. These are consistent with both camps for now.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> In 2025–26 a community network, H0DN, combined every first-rank method with all their correlations: 73.50 ± 0.81.</aside>
+    <aside class="notes" data-step="5"><b>Say:</b> One team, Wendy Freedman's CCHP, uses red giants and carbon stars observed with JWST instead of Cepheids, and gets 70.4 ± 1.9. That's the main live dispute, and it's Wednesday's topic.</aside>
+    <aside class="notes"><b>Understand it: sources.</b> SH0ES 2022 73.04 ± 1.04 [arXiv:2112.04510]; SMC anchor 73.17 ± 0.86 [CW26 p.12]; JWST “perfect host” + HST 73.49 ± 0.93 [arXiv:2509.01667]; + 35 TRGB calibrations 73.18 ± 0.88 [guide §10.1]; two-rung ladder 73.1 +2.6/−2.3 [CW26 p.14]; megamasers 73.9 ± 3.0 [CW26 p.15]; SBF 73.8 ± 2.4 [CW26 p.12]; TDCOSMO 2026 71.1 +2.4/−2.3 [arXiv:2610.14781]; GW170817 70 +12/−8 [CW26 p.16]; H0DN 73.50 ± 0.81 [arXiv:2510.23823; a Jul 2026 update gives 73.26 ± 0.81]; CCHP JWST 70.39 ± 1.22 (stat) ± 1.33 (sys) ± 0.70 (SN), ≈ 1.9 total [arXiv:2408.06153].<br><b>One line per method.</b> Masers: radio interferometry maps water masers orbiting a black hole in an edge-on disk; speed and acceleration give the disk’s true size. SBF: an elliptical galaxy looks “grainier” when nearer, because fewer stars fill each pixel. Time delays: Δt ∝ 1/H₀. Sirens: the gravitational waveform gives distance directly.<br><b>Be honest if asked:</b> not every late method is high. The lensed supernova Refsdal gives ≈ 65 [CW26 p.16]. CW26 calls the high values a “systematic tendency”.</aside>
+  </section>
+
+  <!-- 13 ────────────────────────────────────────────── Close -->
+  <section class="slide" id="close" data-name="Summary and tomorrow">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="The H0 axis again: 73.0 now explained by the distance ladder; 67.4 still to be explained">
+      <!--SVG:close-->
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> So, the 73. Geometry, then Cepheids, then supernovae, then the Hubble flow. It makes almost no assumptions about cosmology, and it has been cross-checked many ways.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Tomorrow: the 67. It doesn't come from measuring distances at all. It comes from a picture of the universe at 380,000 years old, plus our standard model.</aside>
+    <aside class="notes"><b>Three sentences to have ready.</b> (1) H₀ converts redshift (easy) into distance (hard), so measuring any distance in the Hubble flow measures H₀. (2) The ladder: parallax → Cepheids → supernovae; supernovae fix the intercept, Cepheids fix their brightness M<sub>B</sub> ≈ −19.25. (3) The result, ≈ 73, is nearly model-independent and holds up when you drop supernovae or Cepheids.</aside>
+  </section>
+
+  <!-- 14 ────────────────────────────────────────────── References -->
+  <section class="slide" id="references" data-name="References and credits" data-transition="fade">
+    <div class="references">
+      <p><b>Course sources.</b> Cai &amp; Wang 2026, “The Hubble tension: A decade review”, arXiv:2606.20434 (CW26). Di Valentino et al. 2021, CQG 38, 153001 (DV21). PDG Reviews 22 (Big-Bang Cosmology) and 25 (Cosmological Parameters), 2025. Ord, “The edges of our universe”. Presenter’s study guide (Oct 2026), sections 1, 3, 6, 10.</p>
+      <p><b>Measurements.</b> Riess et al. 2022, ApJL 934, L7 (SH0ES, 73.04 ± 1.04; M<sub>B</sub> = −19.253 ± 0.027). Planck Collaboration 2020, A&amp;A 641, A6. Riess et al. 2024, ApJL 962, L17 and 2025, ApJL 992, L34 (JWST Cepheids). H0DN Collaboration 2026, A&amp;A 708, A166. Freedman et al. 2025, ApJ 985, 203 (CCHP). TDCOSMO 2026, arXiv:2610.14781. Values on slide 13 as compiled in CW26 and the study guide §10.</p>
+      <p><b>Deep field (slide 2):</b> Hubble Ultra Deep Field, NASA, ESA, S. Beckwith (STScI) and the HUDF Team (Hubble ACS); crop of the NASA 2024 HUDF poster image. The 35 galaxies that fly into the diagram are cut from the same crop.</p>
+      <p><b>Reproduced figure (slide 11):</b> Riess et al. 2022, “A Comprehensive Measurement of the Local Value of the Hubble Constant…”, ApJL 934, L7, arXiv:2112.04510, Fig. 12 (complete distance ladder), cropped, shown for classroom use with credit.</p>
+      <p><b>Leavitt law (slide 7):</b> V-band calibration from HST parallaxes, Benedict et al. 2007, AJ 133, 1810: M<sub>V</sub> = −2.43 (log P − 1) − 4.05. The 30-day Cepheid, its light curve and its host galaxy are illustrative examples, not catalogue objects.</p>
+      <p><b>Computed visuals (author’s own, Manim Community v0.22.1):</b> uniform expansion with a 30% stretch (scenes/expansion.py); the three-rung ladder on a log distance axis, with distances from the study guide §6 (scenes/ladder.py); parallax geometry, schematic and not to scale (scenes/parallax.py); supernova standardization with Bazin-shaped light curves and an assumed brightness–width slope of 2 mag per unit stretch, illustrative (scenes/standardize.py).</p>
+      <p><b>Simulated data:</b> the galaxy spectrum on slide 3 (lab lines × 1.0243); the supernova Hubble diagram on slide 10 (seeded random sample: H₀ = 73.04, M<sub>B</sub> = −19.253, q₀ = −0.55, 0.13 mag scatter, 250 km/s peculiar velocities). Both are drawn in the browser.</p>
+      <p>Typeset with KaTeX (MIT License). Set in Fira Sans (SIL Open Font License 1.1). Talk engine from the immersive-science-talks skill. Prepared with AI assistance (Claude); cite AI use per the course policy.</p>
+    </div>
+  </section>
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var K = HT.c(), F = HT.FONT;
+
+  /* ---------------------------------------------- slide 4: v = H0 d slider */
+  (function () {
+    var ctx, slider, out = {}, V = 7285;
+    var X0 = 200, X1 = 1150, Y0 = 860, Y1 = 170, DMAX = 140, VMAX = 10000;
+    var px = function (d) { return X0 + (X1 - X0) * d / DMAX; };
+    var py = function (v) { return Y0 - (Y0 - Y1) * v / VMAX; };
+    function draw() {
+      var H = +slider.value, d = V / H;
+      out.h.textContent = H.toFixed(1);
+      out.d.textContent = d.toFixed(0) + " Mpc";
+      out.t.textContent = (977.8 / H).toFixed(1) + " billion yr";
+      ctx.clearRect(0, 0, 1920, 1080);
+      [2000, 4000, 6000, 8000, 10000].forEach(function (v) {
+        HT.line(ctx, X0, py(v), X1, py(v), K.rule, 1.5);
+        HT.text(ctx, v.toLocaleString("en-US"), X0 - 18, py(v) + 9, { align: "right" });
+      });
+      [0, 20, 40, 60, 80, 100, 120, 140].forEach(function (x) { HT.text(ctx, String(x), px(x), Y0 + 44, { align: "center" }); });
+      HT.line(ctx, X0, Y0, X1, Y0, K.muted, 3); HT.line(ctx, X0, Y0, X0, Y1, K.muted, 3);
+      HT.text(ctx, "distance d (Mpc)", (X0 + X1) / 2, Y0 + 92, { align: "center" });
+      HT.text(ctx, "speed v (km/s)", X0, Y1 - 30, { align: "left" });
+      // the law
+      var dEnd = Math.min(DMAX, VMAX / H);
+      ctx.strokeStyle = K.warm; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(px(0), py(0)); ctx.lineTo(px(dEnd), py(H * dEnd)); ctx.stroke();
+      HT.text(ctx, "v = H₀ d", px(dEnd) - 10, py(H * dEnd) - 22, { align: "right", color: K.warm, size: 32 });
+      // the galaxy
+      HT.line(ctx, X0, py(V), px(d), py(V), K.cool, 3, [12, 10]);
+      HT.line(ctx, px(d), py(V), px(d), Y0, K.cool, 3, [12, 10]);
+      ctx.fillStyle = K.cool; ctx.beginPath(); ctx.arc(px(d), py(V), 13, 0, 2 * Math.PI); ctx.fill();
+      HT.text(ctx, "7,300 km/s", X0 + 20, py(V) - 20, { color: K.cool, size: 32 });
+      HT.text(ctx, d.toFixed(0) + " Mpc", px(d) + 14, Y0 - 18, { color: K.cool, size: 32 });
+    }
+    Talk.define("hubble-law", {
+      steps: 0,
+      enter: function (c) {
+        ctx = HT.prep(c.slide.querySelector("canvas"));
+        slider = c.slide.querySelector("#h0-slider");
+        out.h = c.slide.querySelector("#h0-val"); out.d = c.slide.querySelector("#d-val"); out.t = c.slide.querySelector("#t-val");
+        slider.oninput = draw;
+        HT.afterFonts(function () {
+          if (c.dir === "forward" && c.step === 0) Talk.sweep(slider, { from: 60, pauseAt: 67.4, to: 73.0, duration: 3600, hold: 1400 });
+          else { slider.value = 73.0; draw(); }
+        });
+      },
+      update: function () { draw(); }
+    });
+  })();
+
+  /* ---------------------------------------------- slide 10: Hubble flow */
+  (function () {
+    var ctx, slider, mbOut, h0Out, step = 0;
+    var c = 299792.458, H0T = 73.04, MBT = -19.253, Q0 = -0.55;
+    var X0 = 200, X1 = 1250, Y0 = 860, Y1 = 250, LX0 = Math.log10(2500), LX1 = Math.log10(50000), M0 = 13.0, M1 = 20.5;
+    var px = function (cz) { return X0 + (X1 - X0) * (Math.log10(cz) - LX0) / (LX1 - LX0); };
+    var py = function (m) { return Y0 - (Y0 - Y1) * (m - M0) / (M1 - M0); };
+    function mTrue(z, H, MB) { return 5 * Math.log10(c * z * (1 + 0.5 * (1 - Q0) * z)) + MB - 5 * Math.log10(H) + 25; }
+    // simulated sample (seeded): true z log-uniform, observed z includes peculiar velocity
+    var r = HT.rng(20261204), SN = [];
+    function add(n, zlo, zhi) {
+      for (var i = 0; i < n; i++) {
+        var z = Math.exp(Math.log(zlo) + r() * (Math.log(zhi) - Math.log(zlo)));
+        var m = mTrue(z, H0T, MBT) + 0.13 * HT.gauss(r);
+        var zo = z + 250 * HT.gauss(r) / c;
+        SN.push([zo, m]);
+      }
+    }
+    add(35, 0.008, 0.023); add(180, 0.023, 0.15);
+    function h0From(MB) { return H0T * Math.pow(10, (MB - MBT) / 5); }
+    function draw() {
+      var MB = +slider.value, H = h0From(MB);
+      mbOut.textContent = MB.toFixed(2).replace("-", "−");
+      h0Out.textContent = "H₀ = " + H.toFixed(1);
+      ctx.clearRect(0, 0, 1920, 1080);
+      // excluded low-z region
+      var zc = px(0.023 * c);
+      ctx.fillStyle = "rgba(255,255,255,0.05)"; ctx.fillRect(X0, Y1, zc - X0, Y0 - Y1);
+      // axes
+      [14, 16, 18, 20].forEach(function (m) {
+        HT.line(ctx, X0, py(m), X1, py(m), K.rule, 1.5);
+        HT.text(ctx, String(m), X0 - 18, py(m) + 9, { align: "right" });
+      });
+      HT.line(ctx, X0, Y0, X1, Y0, K.muted, 3); HT.line(ctx, X0, Y0, X0, Y1, K.muted, 3);
+      [0.01, 0.023, 0.05, 0.1, 0.15].forEach(function (z) {
+        HT.line(ctx, px(z * c), Y0, px(z * c), Y0 + 12, K.muted, 3);
+        HT.text(ctx, String(z), px(z * c), Y0 + 44, { align: "center" });
+      });
+      HT.text(ctx, "redshift z (measured)", (X0 + X1) / 2, Y0 + 92, { align: "center" });
+      HT.text(ctx, "apparent magnitude", X0, Y1 - 112, { align: "left" });
+      if (step >= 1) HT.text(ctx, "z < 0.023", X0 + 14, Y1 + 40, { size: 26 });
+      // points
+      SN.forEach(function (p) {
+        var low = p[0] < 0.023;
+        ctx.fillStyle = low ? K.muted : K.cool; ctx.globalAlpha = low ? 0.55 : 0.8;
+        ctx.beginPath(); ctx.arc(px(p[0] * c), py(p[1]), 6, 0, 2 * Math.PI); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      // fitted line (slope 5): drawn from the true intercept the sample was built with
+      if (step >= 1) {
+        ctx.strokeStyle = K.ink; ctx.lineWidth = 4; ctx.beginPath();
+        for (var lz = LX0; lz <= LX1 + 1e-9; lz += 0.02) {
+          var z = Math.pow(10, lz) / c, X = px(z * c), Y = py(mTrue(z, H0T, MBT));
+          lz === LX0 ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y);
+        }
+        ctx.stroke();
+      }
+      // distance axis on top: depends on H0, which depends on M_B
+      if (step >= 2) {
+        HT.line(ctx, X0, Y1 - 40, X1, Y1 - 40, K.warm, 3);
+        [25, 50, 100, 200, 400].forEach(function (d) {
+          var X = px(H * d);
+          if (X < X0 - 1 || X > X1 + 1) return;
+          HT.line(ctx, X, Y1 - 40, X, Y1 - 52, K.warm, 3);
+          HT.text(ctx, d + " Mpc", X, Y1 - 62, { align: "center", color: K.warm });
+        });
+      }
+    }
+    Talk.define("hubble-flow", {
+      steps: 2,
+      enter: function (cx) {
+        ctx = HT.prep(cx.slide.querySelector("canvas"));
+        slider = cx.slide.querySelector("#mb-slider"); mbOut = cx.slide.querySelector("#mb-val"); h0Out = cx.slide.querySelector("#h0b-val");
+        slider.oninput = draw; step = cx.step; slider.value = MBT;
+        HT.afterFonts(draw);
+      },
+      update: function (cx) {
+        step = cx.step;
+        if (cx.step === 2 && ((cx.dir === "forward" && cx.prev === 1) || cx.dir === "replay")) {
+          Talk.sweep(slider, { from: -19.6, pauseAt: -19.43, to: MBT, duration: 4200, hold: 1500 });
+        } else { slider.value = MBT; draw(); }
+      }
+    });
+  })();
+})();
+</script>
+</body>
+</html>

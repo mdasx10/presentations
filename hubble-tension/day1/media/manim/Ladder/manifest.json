@@ -1,0 +1,56 @@
+{
+  "scene": "Ladder",
+  "source": "../../scenes/ladder.py",
+  "manim_version": "0.22.1",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "region": [
+    1920,
+    1080
+  ],
+  "sections": [
+    {
+      "name": "Rung 1: geometric distances to the Milky Way, LMC/SMC and NGC 4258",
+      "src": "s00.mp4",
+      "duration": 2.0
+    },
+    {
+      "name": "Rung 2: calibrated Cepheids give distances to 37 supernova host galaxies",
+      "src": "s01.mp4",
+      "duration": 2.2
+    },
+    {
+      "name": "Rung 3: calibrated supernovae reach the Hubble flow at 100 to 650 Mpc",
+      "src": "s02.mp4",
+      "duration": 2.2
+    },
+    {
+      "name": "Hubble flow: speed over distance gives H0 = 73.04 plus or minus 1.04",
+      "src": "s03.mp4",
+      "duration": 1.5
+    }
+  ],
+  "states": [
+    {
+      "still": "state00.png",
+      "label": "Before: Rung 1: geometric distances to the Milky Way, LMC/SMC and NGC 4258"
+    },
+    {
+      "still": "state01.png",
+      "label": "Rung 1: geometric distances to the Milky Way, LMC/SMC and NGC 4258"
+    },
+    {
+      "still": "state02.png",
+      "label": "Rung 2: calibrated Cepheids give distances to 37 supernova host galaxies"
+    },
+    {
+      "still": "state03.png",
+      "label": "Rung 3: calibrated supernovae reach the Hubble flow at 100 to 650 Mpc"
+    },
+    {
+      "still": "state04.png",
+      "label": "Hubble flow: speed over distance gives H0 = 73.04 plus or minus 1.04"
+    }
+  ]
+}

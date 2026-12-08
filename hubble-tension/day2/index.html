@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hubble tension, Day 2: the universe model (H₀ ≈ 67)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Built from src/index.src.html by ../build/build_day2.py (generated SVG plots). Edit the source, then rebuild. -->
+<link rel="stylesheet" href="lib/talk.css">
+<script src="lib/katex/katex.min.js"></script>
+<script src="media/manim/SoundWave/manifest.js"></script>
+<script src="media/manim/AngleGeometry/manifest.js"></script>
+<script src="lib/manim-steps.js"></script>
+<script src="lib/talk.js"></script>
+<script src="lib/hubble.js"></script>
+<style>
+  svg.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  canvas.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .abs { position: absolute; }
+  .readout { font-size: 60px; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.1; }
+  .readout.warm { color: var(--warm); }
+  input[type=range] { width: 100%; accent-color: var(--warm); }
+  .strip { position: absolute; left: 0; right: 0; background: rgba(17,17,17,.88); padding: 22px 140px; }
+  #chain .rows { position: absolute; left: 200px; top: 0; bottom: 0; display: grid; grid-template-columns: 1520px;
+                 align-content: center; row-gap: 50px; align-items: center; }
+  #chain .eq { font-size: 62px; }
+  #chain .eq .katex-display, #chain .eq .katex-display > .katex { text-align: left; }
+  #chain .eq.wide { font-size: 50px; }
+  #params .grid { position: absolute; left: 150px; top: 290px; display: grid; grid-template-columns: repeat(3, 520px);
+                  column-gap: 40px; row-gap: 34px; }
+  #params .chip { border: 2px solid var(--rule); border-radius: 14px; padding: 20px 26px; }
+  #params .chip .eq { font-size: 54px; }
+  #theta-h0 .panel { left: 1330px; top: 200px; width: 480px; }
+  #theta-h0 .panel .label { margin-top: 30px; }
+  img.paper { position: absolute; background: #fff; border-radius: 6px; }
+  .credit { position: absolute; right: 40px; bottom: 30px; font-size: 24px; color: var(--muted); }
+  /* Day 2 slide 1: fly into the marked square (registered on the box), then the sharp patch fades in */
+  #cmbzoom { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
+             transition: transform 2.2s cubic-bezier(.55,0,.25,1), opacity .7s ease 1.6s; }
+  #cmbzoom.dimmed svg { opacity: 0; transition: opacity .6s ease; }
+  #cmbzoom.dimmed { opacity: 0; transform: translate(-19822px, -10605px) scale(15.5); }
+  #cmb .patch.shown { transition-delay: 1.5s; transition-duration: .8s; }
+  #cmb .patch-marks.shown { transition-delay: 2.4s; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 ─────────────────────────────────────────────── The CMB -->
+  <section class="slide" id="cmb" data-name="The cosmic microwave background" data-transition="fade">
+    <div id="cmbzoom" data-dim-at="2">
+    <img class="abs" src="media/planck_smica_map.jpg" alt="Planck 2018 map of the whole microwave sky in an oval projection: mottled hot (orange) and cold (blue) spots" style="left:60px;top:90px;width:1800px">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="A small square on the map marks the 10-degree patch shown next" data-step="1">
+      <polygon points="1354.3,748.1 1303.5,748.1 1325.6,690.0 1379.7,690.0" fill="none" stroke="#111" stroke-width="9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      <polygon points="1354.3,748.1 1303.5,748.1 1325.6,690.0 1379.7,690.0" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+    </div>
+    <img class="abs patch" data-enter="none" src="media/planck_patch_10deg.jpg" alt="A 10 by 10 degree patch of the Planck map, enlarged: blotches of hot and cold, many about one degree across" data-step="2" style="left:510px;top:90px;width:900px;height:900px">
+    <svg class="full patch-marks" viewBox="0 0 1920 1080" aria-label="A one-degree circle drawn on the patch" data-step="2">
+      <circle cx="801" cy="414" r="45" fill="none" stroke="#111" stroke-width="10"/>
+      <circle cx="801" cy="414" r="45" fill="none" stroke="#fff" stroke-width="5"/>
+      <rect x="859" y="383" width="80" height="58" rx="8" fill="rgba(17,17,17,.85)"/>
+      <text x="899" y="426" font-size="38" fill="#fff" text-anchor="middle">1°</text>
+      <text x="510" y="1030" font-size="26" fill="var(--muted)">10° × 10°</text>
+    </svg>
+    <div class="credit">Planck Collaboration 2018 · ESA</div>
+    <aside class="notes" data-step="0"><b>Say:</b> This is the oldest light in the universe: the cosmic microwave background, or CMB, mapped over the whole sky by the Planck satellite. It left the hot gas 380,000 years after the Big Bang. Hot spots are orange, cold spots blue. The differences are tiny: about one part in 100,000 of 2.7 kelvin.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Let's zoom into one small square of sky, ten degrees on a side.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Here's a one-degree circle, about twice the width of the full Moon. Look at the blotches: lots of them are about this size. The spots have a preferred size. That size is the key to today's number. Why would the baby universe have a preferred size?</aside>
+    <aside class="notes"><b>Understand it.</b> Before ≈ 380,000 years, the universe was a hot plasma: photons, electrons and protons coupled into one fluid. At “last scattering” (z<sub>*</sub> ≈ 1090) electrons joined protons, the gas became transparent, and the light has travelled freely ever since. Today it is microwaves at T<sub>0</sub> = 2.7255 K, with fluctuations of ≈ 10<sup>−5</sup> [PDG-BB p.17; CW26 p.5]. The preferred scale shows up as the first acoustic peak at multipole ℓ ≈ 220, roughly a degree [PDG-CP p.10].<br><b>These are real Planck data.</b> The full sky is the 2018 SMICA temperature map in Galactic coordinates (Planck 2018 I, Fig. 6); the band along the middle was masked and filled in where our own Galaxy’s emission dominates, so it looks smoother. The zoom is the 10° × 10° patch centred on the south ecliptic pole, smoothed to 20′ (Fig. 7 of the same paper). The white square on the full map marks where that patch sits (drawn by us). 1° is 90 pixels in the zoom; the full Moon is ≈ 0.5°.</aside>
+  </section>
+
+  <!-- 2 ─────────────────────────────────────────────── Sound waves (Manim) -->
+  <section class="slide" id="sound-waves" data-name="Sound waves in the early universe">
+    <figure class="manim-clip" data-manim-clip="SoundWave" data-steps-from="1" style="left:0;top:0;width:1920px;height:1080px"></figure>
+    <aside class="notes" data-step="0"><b>Say:</b> Go back to before 380,000 years. The universe is a hot plasma that light can't cross. Here's one spot with a bit of extra dark matter: gravity pulls the plasma toward it.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> But photons push back with enormous pressure. The plasma bounces outward as a spherical sound wave, moving at more than half the speed of light.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> At 380,000 years the gas cools enough to become transparent. Light escapes (that's the CMB we just saw), and with no photon pressure the sound wave stops dead.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> The distance the wave travelled is called the sound horizon, r<sub>s</sub>. Stretched to today's size, it's about 144 megaparsecs.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> The universe had countless overdensities, and every one left a ring of the same size. That's why the CMB has a preferred spot size. It's a standard ruler, and its length comes from physics we can calculate.</aside>
+    <aside class="notes"><b>Understand it.</b> Sound speed in the photon–baryon fluid: c<sub>s</sub> = c / √(3(1 + R)), with R = 3ρ<sub>b</sub>/4ρ<sub>γ</sub>. Baryons add inertia, so the wave is a bit slower than c/√3 ≈ 0.58c. The sound horizon is r<sub>s</sub> = ∫ c<sub>s</sub> dz / H(z) from z<sub>*</sub> to ∞ [CW26 eq 2.1]. It depends only on physics before recombination: the baryon density (sound speed), the matter and radiation densities (how fast H was), and when recombination happened [guide §4]. “Comoving” means stretched to today’s scale. The actual physical size at the time was ≈ 1090× smaller.<br><b>Schematic:</b> one wave, drawn in 2D. In reality the pattern is the sum of waves of every size. The ring scale shows up as peaks in the CMB power spectrum.</aside>
+  </section>
+
+  <!-- 3 ─────────────────────────────────────────────── The angle (Manim) -->
+  <section class="slide" id="angle" data-name="The CMB measures an angle">
+    <figure class="manim-clip" data-manim-clip="AngleGeometry" data-steps-from="1" style="left:0;top:0;width:1920px;height:1080px"></figure>
+    <aside class="notes" data-step="0"><b>Say:</b> Now look at it from Earth.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> The CMB light reaching us today all set out from a sphere around us. Its distance, in today's units, is D<sub>M</sub>, about 13,900 megaparsecs (45 billion light-years).</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> On that sphere sits our ruler, the frozen sound wave, 144 Mpc long.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> From Earth we see the ruler under a small angle: θ<sub>*</sub> = r<sub>s</sub> / D<sub>M</sub>. Size divided by distance.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> And Planck measures that angle incredibly well: 0.03%. So if you know the ruler's length from physics, the angle hands you the distance to the CMB.</aside>
+    <aside class="notes"><b>Understand it.</b> θ<sub>*</sub> = r<sub>s</sub>(z<sub>*</sub>) / D<sub>M</sub>(z<sub>*</sub>), 100θ<sub>*</sub> = 1.0411 ± 0.0003 (Planck) [CW26 eq 2.1, p.5]. That is 0.596°. The numerator depends only on early physics. The denominator D<sub>M</sub> = ∫ c dz/H depends only on the expansion after recombination. The CMB measures their ratio. That clean early/late split is the backbone of every argument on Days 3 and 4 [guide §4].<br><b>Scale check:</b> D<sub>M</sub> ≈ 13.9 Gpc ≈ 45 billion light-years, matching Ord’s last-scattering surface inside the 46.4 Gly observable universe [Ord p.9].</aside>
+  </section>
+
+  <!-- 4 ─────────────────────────────────────────────── The five-step chain -->
+  <section class="slide" id="chain" data-name="From an angle to H₀: the five-step chain">
+    <div class="rows">
+      <div class="eq" data-tex="\warm{\theta_*} = \frac{\rose{r_s}}{\green{D_M}} \qquad 100\,\warm{\theta_*} = 1.0411"></div>
+      <div class="eq" data-step="1" data-tex="\rose{r_s} = \int_{z_*}^{\infty} \frac{c_s(z)\,dz}{H(z)} = 144.4\ \text{Mpc}"></div>
+      <div class="eq" data-step="2" data-tex="\green{D_M} = \rose{r_s}\,/\,\warm{\theta_*} = 13{,}870\ \text{Mpc}"></div>
+      <div class="eq wide" data-step="3" data-tex="\green{D_M} = \int_0^{z_*}\!\frac{c\,dz}{100\,h\sqrt{\omega_m(1+z)^3 + \omega_r(1+z)^4 + h^2 - \omega_m - \omega_r}}"></div>
+      <div class="eq" data-step="4" data-enter="spring" data-tex="\Rightarrow\; h = 0.674 \;\Rightarrow\; \warm{H_0 = 67.4}"></div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> Here's how “Planck measures H₀”, in five steps. Step one: the measured angle is the ruler divided by the distance.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Step two: compute the ruler. That needs only early-universe physics: how much ordinary and dark matter there is, which the CMB gets from the heights of its peaks, plus standard assumptions like three neutrino species. Answer: 144 Mpc.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Step three: ruler divided by angle gives the distance to the CMB, 13,870 Mpc.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> Step four: in our standard model, a flat universe of matter, radiation and dark energy, that distance is an integral over the expansion history. We already know the physical matter density, so the only unknown left is h.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> Step five: solve for h. You get 0.674, H₀ = 67.4.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> So the CMB doesn't measure H₀ directly. It measures an angle, and the standard model ΛCDM converts that angle into H₀. Remember this: it's the opening for new physics on Thursday.</aside>
+    <aside class="notes"><b>Understand it.</b> Physical densities ω = Ω h² (so ω<sub>m</sub> = Ω<sub>m</sub> h²). Flatness means Ω<sub>Λ</sub> = 1 − Ω<sub>m</sub> − Ω<sub>r</sub>, so H(z) = 100 h √(ω<sub>m</sub>(1+z)³ + ω<sub>r</sub>(1+z)⁴ + ω<sub>Λ</sub>) with ω<sub>Λ</sub> = h² − ω<sub>m</sub> − ω<sub>r</sub>. At z = 0 this gives h² = ω<sub>Λ</sub> + ω<sub>m</sub> + ω<sub>r</sub> [CW26 p.5]. Numbers: CAMB with Planck 2018 values (ω<sub>b</sub> = 0.02237, ω<sub>c</sub> = 0.1200) gives r<sub>s</sub> = 144.4 Mpc, z<sub>*</sub> = 1089.9, D<sub>M</sub> = 13,873 Mpc [calc]. The guide’s Python code (Appendix A) gets H₀ = 67.6 with simpler approximations [guide §4.2]. Planck’s full fit gives 67.4.<br><b>Watch out:</b> “Planck measured H₀ = 67.4” is shorthand. Planck measured θ<sub>*</sub>, ω<sub>b</sub> and ω<sub>c</sub>; ΛCDM predicts 67.4 [guide §4].</aside>
+  </section>
+
+  <!-- 5 ─────────────────────────────────────────────── theta*(H0) slider -->
+  <section class="slide" id="theta-h0" data-name="Why the CMB cannot accept 73">
+    <canvas class="full" width="3840" height="2160" aria-label="Predicted CMB angle 100 theta-star against H0 at fixed matter densities, with Planck's measured value as a horizontal line"></canvas>
+    <div class="abs panel">
+      <label class="label ink" for="th-slider">H₀</label>
+      <div class="readout warm" id="th-h0">73.0</div>
+      <input id="th-slider" type="range" min="55" max="85" step="0.1" value="73">
+      <div class="label">100 θ*</div>
+      <div class="readout" id="th-pred">1.0578</div>
+      <div class="label">vs Planck</div>
+      <div class="readout" id="th-sig">56σ</div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> Let's test that. Keep the matter densities the CMB measures, and try different values of H₀. The curve is the angle each one predicts; the orange line is what Planck measures. <i>(The slider sweeps, pausing at 67.4, then ending at 73.)</i> At 67.4 the prediction sits right on the measurement. At 73 it's way off.</aside>
+    <aside class="notes" data-step="0"><b>Say:</b> At H₀ = 73 the CMB spots would look 1.6% bigger. That sounds small, but Planck measures the angle to 0.03%, so 73 is ruled out about 56 times over. Within the standard model, the CMB simply can't accept 73.</aside>
+    <aside class="notes"><b>Understand it.</b> Curve computed with CAMB, holding ω<sub>b</sub> = 0.02237 and ω<sub>c</sub> = 0.1200 fixed, flat, Σm<sub>ν</sub> = 0.06 eV [calc]: 100θ<sub>*</sub> = 1.0412 at H₀ = 67.36 and 1.0578 at 73.0. (1.0578 − 1.0411)/0.0003 ≈ 56. Why hold ω<sub>b</sub> and ω<sub>c</sub> fixed? Because the peak heights measure them; changing them to rescue θ<sub>*</sub> would spoil the peak heights. The CMB alone pins the combination Ω<sub>m</sub>h³ = 0.09633 ± 0.00029 [PDG-BB p.24].<br><b>The way out</b> (Thursday): change the physics so that r<sub>s</sub> itself is smaller. Then a bigger H₀ (smaller D<sub>M</sub>) keeps the same angle.<br><b>Tip:</b> grab the slider during questions.</aside>
+  </section>
+
+  <!-- 6 ─────────────────────────────────────────────── H0 is derived -->
+  <section class="slide" id="params" data-name="H₀ is derived, not fitted">
+    <div class="grid">
+      <div class="chip"><div class="eq" data-tex="\omega_b = 0.02237"></div></div>
+      <div class="chip"><div class="eq" data-tex="\omega_c = 0.1200"></div></div>
+      <div class="chip"><div class="eq" data-tex="100\,\warm{\theta_*} = 1.0411"></div></div>
+      <div class="chip"><div class="eq" data-tex="\tau = 0.054"></div></div>
+      <div class="chip"><div class="eq" data-tex="\ln(10^{10}A_s) = 3.044"></div></div>
+      <div class="chip"><div class="eq" data-tex="n_s = 0.965"></div></div>
+    </div>
+    <div class="abs" data-step="1" style="left:150px;top:710px;width:1640px">
+      <div class="eq" data-tex="h^2 = \omega_\Lambda + \omega_m + \omega_r \quad\Rightarrow\quad \warm{H_0 = 67.4 \pm 0.5}\ \text{(derived)}"></div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> These are the six numbers the CMB actually fits in the standard model: the amounts of ordinary and dark matter, the ruler angle, how much the CMB light was re-scattered later, and two numbers describing the initial ripples.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Notice H₀ isn't one of them. It's derived: once the fit has the matter densities and the angle, the model's equation spits out H₀.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> So whenever you hear “Planck measured 67.4”, it really means: Planck measured these six numbers, and ΛCDM predicts 67.4.</aside>
+    <aside class="notes"><b>Understand it.</b> Base ΛCDM parameters: ω<sub>b</sub>, ω<sub>c</sub>, θ<sub>*</sub>, τ, A<sub>s</sub>, n<sub>s</sub> [CW26 p.5; PDG-CP p.14]. Values shown are Planck 2018 (TT,TE,EE+lowE+lensing); PDG-CP Table 25.1 lists ω<sub>b</sub> = 0.02237, ω<sub>c</sub> = 0.1200, h = 0.674 ± 0.005. τ is the optical depth to reionization (fixed mainly by large-angle polarization, “lowE”). A<sub>s</sub> and n<sub>s</sub> describe the primordial spectrum from inflation; n<sub>s</sub> = 1 would be perfectly scale-invariant (Harrison–Zeldovich). This matters on Thursday, because early-universe fixes push n<sub>s</sub> toward 1.<br><b>Self-check question from the guide:</b> “Name the six base ΛCDM parameters. Is H₀ one?” No, it is derived.</aside>
+  </section>
+
+  <!-- 7 ─────────────────────────────────────────────── Early results -->
+  <section class="slide" id="early-results" data-name="Early-universe results">
+    <img class="paper" src="media/cw26_fig1_early.png" alt="Cai and Wang 2026, Figure 1: early-universe H0 measurements; Planck, other CMB experiments and BAO plus BBN cluster at 67 to 68.5, far from the local H0DN band near 73.5" style="left:492px;top:30px;height:1000px">
+    <div class="credit">Cai &amp; Wang 2026, Fig. 1</div>
+    <aside class="notes" data-step="0"><b>Say:</b> Is this just a Planck thing? This figure from the Cai &amp; Wang review collects every early-universe value. Green rows at the top: Planck in different combinations. Orange: CMB telescopes other than Planck (WMAP, the Atacama Cosmology Telescope, the South Pole Telescope); SPT alone gives 66.7. Brown at the bottom: no CMB at all, galaxy clustering (BAO) plus Big Bang chemistry (BBN); the newest, DESI, gives 68.5. The red band is all three CMB telescopes combined, 67.19 ± 0.38. The blue band on the right is yesterday's local value. Everything early sits at 67 to 68.5, nowhere near the blue band.</aside>
+    <aside class="notes"><b>Reading the figure</b> [CW26 Fig. 1, p.9; guide §5]: green = Planck combinations; orange = CMB without Planck; purple = Planck's low-ℓ / high-ℓ split (70.0 ± 1.9 and 64.2 ± 1.3, a known curiosity, probably a fluctuation [CW26 p.7]); brown = BAO + BBN without CMB. Red band = Planck+ACT+SPT 67.19 ± 0.38; blue band = H0DN 73.50 ± 0.81.<br><b>Numbers to quote:</b> Planck 2018 67.27 ± 0.60; + lensing 67.36 ± 0.54 [CW26 Table 1 p.6]; ACT DR6 + Planck 67.62 ± 0.50 [Louis et al. 2025]; SPT-3G alone 66.66 ± 0.60 [CW26 p.7]; DESI DR2 BAO + BBN 68.51 ± 0.58 [CW26 p.8–9]; DESI Ly-α + BBN 66.5 ± 1.3 (Jul 2026, not in the figure) [arXiv:2607.27410].<br><b>Key idea: it’s not a Planck bug.</b> One space telescope and two ground telescopes agree, and BAO + BBN agrees with no CMB at all. Caveat: some “non-Planck” CMB results borrow Planck’s τ prior or calibration [CW26 p.7]. What every early route shares is standard physics before recombination, which sets r<sub>s</sub> or r<sub>d</sub>. That is where early-universe fixes aim.</aside>
+  </section>
+
+  <!-- 8 ─────────────────────────────────────────────── BAO + BBN -->
+  <section class="slide" id="bao" data-name="BAO + BBN: the same ruler without the CMB">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="The linear-theory galaxy correlation function with a bump near 147 Mpc">
+      <line x1="180" y1="682.0" x2="980" y2="682.0" stroke="var(--rule)" stroke-width="2"/>
+<polyline points="180.0,273.0 185.0,278.2 190.0,283.4 195.0,288.7 200.0,294.1 205.0,299.5 210.0,304.9 215.0,310.3 220.0,315.8 225.0,321.2 230.0,326.7 235.0,332.1 240.0,337.5 245.0,342.9 250.0,348.3 255.0,353.7 260.0,359.0 265.0,364.3 270.0,369.6 275.0,374.8 280.0,380.0 285.0,385.2 290.0,390.3 295.0,395.4 300.0,400.4 305.0,405.4 310.0,410.3 315.0,415.2 320.0,420.0 325.0,424.8 330.0,429.5 335.0,434.2 340.0,438.8 345.0,443.4 350.0,448.0 355.0,452.5 360.0,456.9 365.0,461.3 370.0,465.6 375.0,469.9 380.0,474.1 385.0,478.3 390.0,482.4 395.0,486.5 400.0,490.6 405.0,494.6 410.0,498.5 415.0,502.5 420.0,506.3 425.0,510.2 430.0,513.9 435.0,517.7 440.0,521.4 445.0,525.1 450.0,528.7 455.0,532.3 460.0,535.9 465.0,539.5 470.0,543.0 475.0,546.5 480.0,549.9 485.0,553.4 490.0,556.8 495.0,560.1 500.0,563.5 505.0,566.8 510.0,570.0 515.0,573.2 520.0,576.4 525.0,579.5 530.0,582.5 535.0,585.5 540.0,588.4 545.0,591.1 550.0,593.7 555.0,596.2 560.0,598.5 565.0,600.7 570.0,602.5 575.0,604.2 580.0,605.6 585.0,606.6 590.0,607.4 595.0,607.7 600.0,607.7 605.0,607.3 610.0,606.4 615.0,605.1 620.0,603.3 625.0,601.0 630.0,598.3 635.0,595.0 640.0,591.4 645.0,587.3 650.0,582.9 655.0,578.1 660.0,573.0 665.0,567.7 670.0,562.3 675.0,556.7 680.0,551.2 685.0,545.8 690.0,540.5 695.0,535.5 700.0,530.9 705.0,526.6 710.0,522.8 715.0,519.6 720.0,517.0 725.0,515.1 730.0,513.8 735.0,513.3 740.0,513.5 745.0,514.4 750.0,516.1 755.0,518.4 760.0,521.5 765.0,525.2 770.0,529.5 775.0,534.4 780.0,539.8 785.0,545.7 790.0,551.9 795.0,558.5 800.0,565.4 805.0,572.5 810.0,579.8 815.0,587.2 820.0,594.6 825.0,602.0 830.0,609.5 835.0,616.8 840.0,624.1 845.0,631.2 850.0,638.2 855.0,645.0 860.0,651.6 865.0,658.0 870.0,664.2 875.0,670.1 880.0,675.8 885.0,681.3 890.0,686.5 895.0,691.4 900.0,696.2 905.0,700.7 910.0,705.0 915.0,709.0 920.0,712.9 925.0,716.5 930.0,719.9 935.0,723.1 940.0,726.2 945.0,729.0 950.0,731.7 955.0,734.3 960.0,736.6 965.0,738.9 970.0,741.0 975.0,742.9 980.0,744.7" fill="none" stroke="var(--ink)" stroke-width="5"/>
+<line x1="180" y1="760" x2="980" y2="760" stroke="var(--muted)" stroke-width="3"/>
+<line x1="180" y1="760" x2="180" y2="220" stroke="var(--muted)" stroke-width="3"/>
+<line x1="230.0" y1="760" x2="230.0" y2="772" stroke="var(--muted)" stroke-width="3"/><text x="230.0" y="804" font-size="26" fill="var(--muted)" text-anchor="middle">50</text>
+<line x1="480.0" y1="760" x2="480.0" y2="772" stroke="var(--muted)" stroke-width="3"/><text x="480.0" y="804" font-size="26" fill="var(--muted)" text-anchor="middle">100</text>
+<line x1="730.0" y1="760" x2="730.0" y2="772" stroke="var(--muted)" stroke-width="3"/><text x="730.0" y="804" font-size="26" fill="var(--muted)" text-anchor="middle">150</text>
+<line x1="980.0" y1="760" x2="980.0" y2="772" stroke="var(--muted)" stroke-width="3"/><text x="980.0" y="804" font-size="26" fill="var(--muted)" text-anchor="middle">200</text>
+<text x="580.0" y="850" font-size="26" fill="var(--muted)" text-anchor="middle">separation between two galaxies (Mpc)</text>
+<text x="180" y="194" font-size="26" fill="var(--muted)">extra pairs above random, r² ξ(r)</text>
+<g data-step="1"><line x1="715.0" y1="483.3" x2="715.0" y2="760" stroke="var(--rose)" stroke-width="3" stroke-dasharray="10 8"/><text x="715.0" y="465.3" font-size="34" fill="var(--rose)" text-anchor="middle">r<tspan font-size="24" dy="8">d</tspan><tspan dy="-8"> ≈ 147 Mpc</tspan></text></g>
+    </svg>
+    <div class="abs" data-step="2" style="left:1110px;top:200px;width:740px">
+      <div class="eq" style="font-size:46px" data-tex="\frac{D_M(z)}{\rose{r_d}} = \frac{c}{\warm{H_0}\,\rose{r_d}}\int_0^z\frac{dz'}{E(z')}"></div>
+    </div>
+    <div class="abs" data-step="3" style="left:1110px;top:560px;width:740px">
+      <div class="eq" style="font-size:46px" data-tex="\omega_b = 0.0220 \pm 0.0004 \;\Rightarrow\; \rose{r_d}"></div>
+      <div class="eq" style="font-size:46px" data-tex="\Rightarrow\; \warm{H_0 = 68.51 \pm 0.58}"></div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> The same sound waves left a fingerprint in where galaxies formed. This curve counts how many more pairs of galaxies than random sit at each separation.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> There's a bump at about 147 megaparsecs: a slight excess of galaxy pairs at exactly the sound-wave distance. That's called baryon acoustic oscillations, BAO.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Surveys like DESI measure that bump at many redshifts. But they measure distances in units of the ruler, so on its own BAO only gives H₀ times r<sub>d</sub>.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> To break that, use Big Bang nucleosynthesis: the amount of deuterium made in the first three minutes tells us the density of ordinary matter. That fixes the ruler, and BAO then gives H₀ = 68.5, with no CMB data at all. Still low.</aside>
+    <aside class="notes"><b>Understand it.</b> r<sub>d</sub> ≈ 147 Mpc is the sound horizon at the “drag epoch”, slightly later than last scattering because baryons are released a bit after photons; that’s why it’s bigger than r<sub>s</sub> = 144 [CW26 p.8]. BAO equations: D<sub>M</sub>/r<sub>d</sub> = (c/H₀r<sub>d</sub>)∫dz/E and D<sub>H</sub>/r<sub>d</sub> = (c/H₀r<sub>d</sub>)/E(z) [CW26 eq 2.3–2.4]. The shape gives Ω<sub>m</sub>; BBN gives ω<sub>b</sub> = 0.0220 ± 0.0004 [PDG-CP p.14]; together they give r<sub>d</sub> and hence H₀ = 68.51 ± 0.58 [CW26 p.8–9].<br><b>Curve:</b> linear-theory ΛCDM correlation function computed from the CAMB matter power spectrum (Planck 2018 parameters), lightly smoothed. Real survey data are noisier and the bump is broadened by galaxy motions. In r²ξ the peak sits at ≈ 150 Mpc, close to r<sub>d</sub> = 147 Mpc.<br><b>Keep for Thursday:</b> the “inverse distance ladder” uses BAO anchored to r<sub>d</sub> to calibrate supernovae from the top down, giving M<sub>B</sub> ≈ −19.4.</aside>
+  </section>
+
+  <!-- 9 ─────────────────────────────────────────────── How big is the gap -->
+  <section class="slide" id="sigma" data-name="How big is the gap? n-sigma">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="Two probability curves for H0: early 67.19 plus or minus 0.38 and local 73.50 plus or minus 0.81, separated by 6.31">
+      <path d="M160.0,600.0 L164.3,600.0 L168.5,600.0 L172.8,600.0 L177.1,600.0 L181.3,600.0 L185.6,600.0 L189.9,600.0 L194.1,600.0 L198.4,600.0 L202.7,600.0 L206.9,600.0 L211.2,600.0 L215.5,600.0 L219.7,600.0 L224.0,600.0 L228.3,600.0 L232.6,600.0 L236.8,600.0 L241.1,600.0 L245.4,600.0 L249.6,600.0 L253.9,600.0 L258.2,600.0 L262.4,600.0 L266.7,600.0 L271.0,600.0 L275.2,600.0 L279.5,600.0 L283.8,600.0 L288.0,600.0 L292.3,600.0 L296.6,599.9 L300.8,599.9 L305.1,599.8 L309.4,599.7 L313.6,599.4 L317.9,599.1 L322.2,598.6 L326.4,597.8 L330.7,596.7 L335.0,595.0 L339.2,592.7 L343.5,589.4 L347.8,585.0 L352.1,579.1 L356.3,571.3 L360.6,561.4 L364.9,548.9 L369.1,533.6 L373.4,515.1 L377.7,493.4 L381.9,468.5 L386.2,440.6 L390.5,410.0 L394.7,377.6 L399.0,344.1 L403.3,310.7 L407.5,278.5 L411.8,249.0 L416.1,223.4 L420.3,202.9 L424.6,188.5 L428.9,181.0 L433.1,180.8 L437.4,187.8 L441.7,201.7 L445.9,221.8 L450.2,247.1 L454.5,276.4 L458.7,308.4 L463.0,341.8 L467.3,375.3 L471.5,407.9 L475.8,438.6 L480.1,466.7 L484.4,491.8 L488.6,513.7 L492.9,532.4 L497.2,547.9 L501.4,560.6 L505.7,570.7 L510.0,578.6 L514.2,584.6 L518.5,589.2 L522.8,592.5 L527.0,594.9 L531.3,596.6 L535.6,597.7 L539.8,598.5 L544.1,599.1 L548.4,599.4 L552.6,599.6 L556.9,599.8 L561.2,599.9 L565.4,599.9 L569.7,600.0 L574.0,600.0 L578.2,600.0 L582.5,600.0 L586.8,600.0 L591.0,600.0 L595.3,600.0 L599.6,600.0 L603.8,600.0 L608.1,600.0 L612.4,600.0 L616.7,600.0 L620.9,600.0 L625.2,600.0 L629.5,600.0 L633.7,600.0 L638.0,600.0 L642.3,600.0 L646.5,600.0 L650.8,600.0 L655.1,600.0 L659.3,600.0 L663.6,600.0 L667.9,600.0 L672.1,600.0 L676.4,600.0 L680.7,600.0 L684.9,600.0 L689.2,600.0 L693.5,600.0 L697.7,600.0 L702.0,600.0 L706.3,600.0 L710.5,600.0 L714.8,600.0 L719.1,600.0 L723.3,600.0 L727.6,600.0 L731.9,600.0 L736.2,600.0 L740.4,600.0 L744.7,600.0 L749.0,600.0 L753.2,600.0 L757.5,600.0 L761.8,600.0 L766.0,600.0 L770.3,600.0 L774.6,600.0 L778.8,600.0 L783.1,600.0 L787.4,600.0 L791.6,600.0 L795.9,600.0 L800.2,600.0 L804.4,600.0 L808.7,600.0 L813.0,600.0 L817.2,600.0 L821.5,600.0 L825.8,600.0 L830.0,600.0 L834.3,600.0 L838.6,600.0 L842.8,600.0 L847.1,600.0 L851.4,600.0 L855.6,600.0 L859.9,600.0 L864.2,600.0 L868.5,600.0 L872.7,600.0 L877.0,600.0 L881.3,600.0 L885.5,600.0 L889.8,600.0 L894.1,600.0 L898.3,600.0 L902.6,600.0 L906.9,600.0 L911.1,600.0 L915.4,600.0 L919.7,600.0 L923.9,600.0 L928.2,600.0 L932.5,600.0 L936.7,600.0 L941.0,600.0 L945.3,600.0 L949.5,600.0 L953.8,600.0 L958.1,600.0 L962.3,600.0 L966.6,600.0 L970.9,600.0 L975.1,600.0 L979.4,600.0 L983.7,600.0 L987.9,600.0 L992.2,600.0 L996.5,600.0 L1000.8,600.0 L1005.0,600.0 L1009.3,600.0 L1013.6,600.0 L1017.8,600.0 L1022.1,600.0 L1026.4,600.0 L1030.6,600.0 L1034.9,600.0 L1039.2,600.0 L1043.4,600.0 L1047.7,600.0 L1052.0,600.0 L1056.2,600.0 L1060.5,600.0 L1064.8,600.0 L1069.0,600.0 L1073.3,600.0 L1077.6,600.0 L1081.8,600.0 L1086.1,600.0 L1090.4,600.0 L1094.6,600.0 L1098.9,600.0 L1103.2,600.0 L1107.4,600.0 L1111.7,600.0 L1116.0,600.0 L1120.3,600.0 L1124.5,600.0 L1128.8,600.0 L1133.1,600.0 L1137.3,600.0 L1141.6,600.0 L1145.9,600.0 L1150.1,600.0 L1154.4,600.0 L1158.7,600.0 L1162.9,600.0 L1167.2,600.0 L1171.5,600.0 L1175.7,600.0 L1180.0,600.0 L1180.0,600 L160.0,600 Z" fill="var(--rose)" opacity="0.18"/>
+<path d="M160.0,600.0 L164.3,600.0 L168.5,600.0 L172.8,600.0 L177.1,600.0 L181.3,600.0 L185.6,600.0 L189.9,600.0 L194.1,600.0 L198.4,600.0 L202.7,600.0 L206.9,600.0 L211.2,600.0 L215.5,600.0 L219.7,600.0 L224.0,600.0 L228.3,600.0 L232.6,600.0 L236.8,600.0 L241.1,600.0 L245.4,600.0 L249.6,600.0 L253.9,600.0 L258.2,600.0 L262.4,600.0 L266.7,600.0 L271.0,600.0 L275.2,600.0 L279.5,600.0 L283.8,600.0 L288.0,600.0 L292.3,600.0 L296.6,599.9 L300.8,599.9 L305.1,599.8 L309.4,599.7 L313.6,599.4 L317.9,599.1 L322.2,598.6 L326.4,597.8 L330.7,596.7 L335.0,595.0 L339.2,592.7 L343.5,589.4 L347.8,585.0 L352.1,579.1 L356.3,571.3 L360.6,561.4 L364.9,548.9 L369.1,533.6 L373.4,515.1 L377.7,493.4 L381.9,468.5 L386.2,440.6 L390.5,410.0 L394.7,377.6 L399.0,344.1 L403.3,310.7 L407.5,278.5 L411.8,249.0 L416.1,223.4 L420.3,202.9 L424.6,188.5 L428.9,181.0 L433.1,180.8 L437.4,187.8 L441.7,201.7 L445.9,221.8 L450.2,247.1 L454.5,276.4 L458.7,308.4 L463.0,341.8 L467.3,375.3 L471.5,407.9 L475.8,438.6 L480.1,466.7 L484.4,491.8 L488.6,513.7 L492.9,532.4 L497.2,547.9 L501.4,560.6 L505.7,570.7 L510.0,578.6 L514.2,584.6 L518.5,589.2 L522.8,592.5 L527.0,594.9 L531.3,596.6 L535.6,597.7 L539.8,598.5 L544.1,599.1 L548.4,599.4 L552.6,599.6 L556.9,599.8 L561.2,599.9 L565.4,599.9 L569.7,600.0 L574.0,600.0 L578.2,600.0 L582.5,600.0 L586.8,600.0 L591.0,600.0 L595.3,600.0 L599.6,600.0 L603.8,600.0 L608.1,600.0 L612.4,600.0 L616.7,600.0 L620.9,600.0 L625.2,600.0 L629.5,600.0 L633.7,600.0 L638.0,600.0 L642.3,600.0 L646.5,600.0 L650.8,600.0 L655.1,600.0 L659.3,600.0 L663.6,600.0 L667.9,600.0 L672.1,600.0 L676.4,600.0 L680.7,600.0 L684.9,600.0 L689.2,600.0 L693.5,600.0 L697.7,600.0 L702.0,600.0 L706.3,600.0 L710.5,600.0 L714.8,600.0 L719.1,600.0 L723.3,600.0 L727.6,600.0 L731.9,600.0 L736.2,600.0 L740.4,600.0 L744.7,600.0 L749.0,600.0 L753.2,600.0 L757.5,600.0 L761.8,600.0 L766.0,600.0 L770.3,600.0 L774.6,600.0 L778.8,600.0 L783.1,600.0 L787.4,600.0 L791.6,600.0 L795.9,600.0 L800.2,600.0 L804.4,600.0 L808.7,600.0 L813.0,600.0 L817.2,600.0 L821.5,600.0 L825.8,600.0 L830.0,600.0 L834.3,600.0 L838.6,600.0 L842.8,600.0 L847.1,600.0 L851.4,600.0 L855.6,600.0 L859.9,600.0 L864.2,600.0 L868.5,600.0 L872.7,600.0 L877.0,600.0 L881.3,600.0 L885.5,600.0 L889.8,600.0 L894.1,600.0 L898.3,600.0 L902.6,600.0 L906.9,600.0 L911.1,600.0 L915.4,600.0 L919.7,600.0 L923.9,600.0 L928.2,600.0 L932.5,600.0 L936.7,600.0 L941.0,600.0 L945.3,600.0 L949.5,600.0 L953.8,600.0 L958.1,600.0 L962.3,600.0 L966.6,600.0 L970.9,600.0 L975.1,600.0 L979.4,600.0 L983.7,600.0 L987.9,600.0 L992.2,600.0 L996.5,600.0 L1000.8,600.0 L1005.0,600.0 L1009.3,600.0 L1013.6,600.0 L1017.8,600.0 L1022.1,600.0 L1026.4,600.0 L1030.6,600.0 L1034.9,600.0 L1039.2,600.0 L1043.4,600.0 L1047.7,600.0 L1052.0,600.0 L1056.2,600.0 L1060.5,600.0 L1064.8,600.0 L1069.0,600.0 L1073.3,600.0 L1077.6,600.0 L1081.8,600.0 L1086.1,600.0 L1090.4,600.0 L1094.6,600.0 L1098.9,600.0 L1103.2,600.0 L1107.4,600.0 L1111.7,600.0 L1116.0,600.0 L1120.3,600.0 L1124.5,600.0 L1128.8,600.0 L1133.1,600.0 L1137.3,600.0 L1141.6,600.0 L1145.9,600.0 L1150.1,600.0 L1154.4,600.0 L1158.7,600.0 L1162.9,600.0 L1167.2,600.0 L1171.5,600.0 L1175.7,600.0 L1180.0,600.0" fill="none" stroke="var(--rose)" stroke-width="5"/>
+<path d="M160.0,600.0 L164.3,600.0 L168.5,600.0 L172.8,600.0 L177.1,600.0 L181.3,600.0 L185.6,600.0 L189.9,600.0 L194.1,600.0 L198.4,600.0 L202.7,600.0 L206.9,600.0 L211.2,600.0 L215.5,600.0 L219.7,600.0 L224.0,600.0 L228.3,600.0 L232.6,600.0 L236.8,600.0 L241.1,600.0 L245.4,600.0 L249.6,600.0 L253.9,600.0 L258.2,600.0 L262.4,600.0 L266.7,600.0 L271.0,600.0 L275.2,600.0 L279.5,600.0 L283.8,600.0 L288.0,600.0 L292.3,600.0 L296.6,600.0 L300.8,600.0 L305.1,600.0 L309.4,600.0 L313.6,600.0 L317.9,600.0 L322.2,600.0 L326.4,600.0 L330.7,600.0 L335.0,600.0 L339.2,600.0 L343.5,600.0 L347.8,600.0 L352.1,600.0 L356.3,600.0 L360.6,600.0 L364.9,600.0 L369.1,600.0 L373.4,600.0 L377.7,600.0 L381.9,600.0 L386.2,600.0 L390.5,600.0 L394.7,600.0 L399.0,600.0 L403.3,600.0 L407.5,600.0 L411.8,600.0 L416.1,600.0 L420.3,600.0 L424.6,600.0 L428.9,600.0 L433.1,600.0 L437.4,600.0 L441.7,600.0 L445.9,600.0 L450.2,600.0 L454.5,600.0 L458.7,600.0 L463.0,600.0 L467.3,600.0 L471.5,600.0 L475.8,600.0 L480.1,600.0 L484.4,600.0 L488.6,600.0 L492.9,600.0 L497.2,600.0 L501.4,600.0 L505.7,600.0 L510.0,600.0 L514.2,600.0 L518.5,600.0 L522.8,600.0 L527.0,600.0 L531.3,600.0 L535.6,600.0 L539.8,600.0 L544.1,600.0 L548.4,600.0 L552.6,600.0 L556.9,600.0 L561.2,600.0 L565.4,600.0 L569.7,600.0 L574.0,600.0 L578.2,600.0 L582.5,600.0 L586.8,600.0 L591.0,600.0 L595.3,600.0 L599.6,600.0 L603.8,600.0 L608.1,600.0 L612.4,600.0 L616.7,600.0 L620.9,600.0 L625.2,600.0 L629.5,600.0 L633.7,600.0 L638.0,600.0 L642.3,600.0 L646.5,600.0 L650.8,600.0 L655.1,600.0 L659.3,600.0 L663.6,600.0 L667.9,600.0 L672.1,600.0 L676.4,600.0 L680.7,600.0 L684.9,600.0 L689.2,599.9 L693.5,599.9 L697.7,599.9 L702.0,599.9 L706.3,599.9 L710.5,599.8 L714.8,599.8 L719.1,599.7 L723.3,599.6 L727.6,599.5 L731.9,599.4 L736.2,599.3 L740.4,599.1 L744.7,599.0 L749.0,598.7 L753.2,598.4 L757.5,598.1 L761.8,597.7 L766.0,597.3 L770.3,596.7 L774.6,596.1 L778.8,595.4 L783.1,594.5 L787.4,593.6 L791.6,592.5 L795.9,591.2 L800.2,589.7 L804.4,588.1 L808.7,586.2 L813.0,584.1 L817.2,581.8 L821.5,579.2 L825.8,576.3 L830.0,573.1 L834.3,569.7 L838.6,565.9 L842.8,561.7 L847.1,557.3 L851.4,552.5 L855.6,547.3 L859.9,541.9 L864.2,536.1 L868.5,530.0 L872.7,523.6 L877.0,517.0 L881.3,510.1 L885.5,503.0 L889.8,495.8 L894.1,488.4 L898.3,481.1 L902.6,473.7 L906.9,466.3 L911.1,459.1 L915.4,452.0 L919.7,445.2 L923.9,438.7 L928.2,432.6 L932.5,426.9 L936.7,421.7 L941.0,417.0 L945.3,413.0 L949.5,409.6 L953.8,406.8 L958.1,404.8 L962.3,403.5 L966.6,403.0 L970.9,403.2 L975.1,404.2 L979.4,405.9 L983.7,408.3 L987.9,411.5 L992.2,415.3 L996.5,419.7 L1000.8,424.7 L1005.0,430.2 L1009.3,436.1 L1013.6,442.5 L1017.8,449.2 L1022.1,456.1 L1026.4,463.3 L1030.6,470.6 L1034.9,478.0 L1039.2,485.4 L1043.4,492.7 L1047.7,500.0 L1052.0,507.2 L1056.2,514.1 L1060.5,520.9 L1064.8,527.4 L1069.0,533.6 L1073.3,539.5 L1077.6,545.1 L1081.8,550.4 L1086.1,555.3 L1090.4,559.9 L1094.6,564.2 L1098.9,568.1 L1103.2,571.7 L1107.4,575.0 L1111.7,578.0 L1116.0,580.7 L1120.3,583.2 L1124.5,585.4 L1128.8,587.3 L1133.1,589.1 L1137.3,590.6 L1141.6,591.9 L1145.9,593.1 L1150.1,594.2 L1154.4,595.1 L1158.7,595.8 L1162.9,596.5 L1167.2,597.1 L1171.5,597.6 L1175.7,598.0 L1180.0,598.3 L1180.0,600 L160.0,600 Z" fill="var(--cool)" opacity="0.18"/>
+<path d="M160.0,600.0 L164.3,600.0 L168.5,600.0 L172.8,600.0 L177.1,600.0 L181.3,600.0 L185.6,600.0 L189.9,600.0 L194.1,600.0 L198.4,600.0 L202.7,600.0 L206.9,600.0 L211.2,600.0 L215.5,600.0 L219.7,600.0 L224.0,600.0 L228.3,600.0 L232.6,600.0 L236.8,600.0 L241.1,600.0 L245.4,600.0 L249.6,600.0 L253.9,600.0 L258.2,600.0 L262.4,600.0 L266.7,600.0 L271.0,600.0 L275.2,600.0 L279.5,600.0 L283.8,600.0 L288.0,600.0 L292.3,600.0 L296.6,600.0 L300.8,600.0 L305.1,600.0 L309.4,600.0 L313.6,600.0 L317.9,600.0 L322.2,600.0 L326.4,600.0 L330.7,600.0 L335.0,600.0 L339.2,600.0 L343.5,600.0 L347.8,600.0 L352.1,600.0 L356.3,600.0 L360.6,600.0 L364.9,600.0 L369.1,600.0 L373.4,600.0 L377.7,600.0 L381.9,600.0 L386.2,600.0 L390.5,600.0 L394.7,600.0 L399.0,600.0 L403.3,600.0 L407.5,600.0 L411.8,600.0 L416.1,600.0 L420.3,600.0 L424.6,600.0 L428.9,600.0 L433.1,600.0 L437.4,600.0 L441.7,600.0 L445.9,600.0 L450.2,600.0 L454.5,600.0 L458.7,600.0 L463.0,600.0 L467.3,600.0 L471.5,600.0 L475.8,600.0 L480.1,600.0 L484.4,600.0 L488.6,600.0 L492.9,600.0 L497.2,600.0 L501.4,600.0 L505.7,600.0 L510.0,600.0 L514.2,600.0 L518.5,600.0 L522.8,600.0 L527.0,600.0 L531.3,600.0 L535.6,600.0 L539.8,600.0 L544.1,600.0 L548.4,600.0 L552.6,600.0 L556.9,600.0 L561.2,600.0 L565.4,600.0 L569.7,600.0 L574.0,600.0 L578.2,600.0 L582.5,600.0 L586.8,600.0 L591.0,600.0 L595.3,600.0 L599.6,600.0 L603.8,600.0 L608.1,600.0 L612.4,600.0 L616.7,600.0 L620.9,600.0 L625.2,600.0 L629.5,600.0 L633.7,600.0 L638.0,600.0 L642.3,600.0 L646.5,600.0 L650.8,600.0 L655.1,600.0 L659.3,600.0 L663.6,600.0 L667.9,600.0 L672.1,600.0 L676.4,600.0 L680.7,600.0 L684.9,600.0 L689.2,599.9 L693.5,599.9 L697.7,599.9 L702.0,599.9 L706.3,599.9 L710.5,599.8 L714.8,599.8 L719.1,599.7 L723.3,599.6 L727.6,599.5 L731.9,599.4 L736.2,599.3 L740.4,599.1 L744.7,599.0 L749.0,598.7 L753.2,598.4 L757.5,598.1 L761.8,597.7 L766.0,597.3 L770.3,596.7 L774.6,596.1 L778.8,595.4 L783.1,594.5 L787.4,593.6 L791.6,592.5 L795.9,591.2 L800.2,589.7 L804.4,588.1 L808.7,586.2 L813.0,584.1 L817.2,581.8 L821.5,579.2 L825.8,576.3 L830.0,573.1 L834.3,569.7 L838.6,565.9 L842.8,561.7 L847.1,557.3 L851.4,552.5 L855.6,547.3 L859.9,541.9 L864.2,536.1 L868.5,530.0 L872.7,523.6 L877.0,517.0 L881.3,510.1 L885.5,503.0 L889.8,495.8 L894.1,488.4 L898.3,481.1 L902.6,473.7 L906.9,466.3 L911.1,459.1 L915.4,452.0 L919.7,445.2 L923.9,438.7 L928.2,432.6 L932.5,426.9 L936.7,421.7 L941.0,417.0 L945.3,413.0 L949.5,409.6 L953.8,406.8 L958.1,404.8 L962.3,403.5 L966.6,403.0 L970.9,403.2 L975.1,404.2 L979.4,405.9 L983.7,408.3 L987.9,411.5 L992.2,415.3 L996.5,419.7 L1000.8,424.7 L1005.0,430.2 L1009.3,436.1 L1013.6,442.5 L1017.8,449.2 L1022.1,456.1 L1026.4,463.3 L1030.6,470.6 L1034.9,478.0 L1039.2,485.4 L1043.4,492.7 L1047.7,500.0 L1052.0,507.2 L1056.2,514.1 L1060.5,520.9 L1064.8,527.4 L1069.0,533.6 L1073.3,539.5 L1077.6,545.1 L1081.8,550.4 L1086.1,555.3 L1090.4,559.9 L1094.6,564.2 L1098.9,568.1 L1103.2,571.7 L1107.4,575.0 L1111.7,578.0 L1116.0,580.7 L1120.3,583.2 L1124.5,585.4 L1128.8,587.3 L1133.1,589.1 L1137.3,590.6 L1141.6,591.9 L1145.9,593.1 L1150.1,594.2 L1154.4,595.1 L1158.7,595.8 L1162.9,596.5 L1167.2,597.1 L1171.5,597.6 L1175.7,598.0 L1180.0,598.3" fill="none" stroke="var(--cool)" stroke-width="5"/>
+<text x="401" y="160" font-size="32" fill="var(--rose)" text-anchor="end">early: 67.19 ± 0.38</text>
+<text x="1038" y="370" font-size="32" fill="var(--cool)">local: 73.50 ± 0.81</text>
+<line x1="160" y1="600" x2="1180" y2="600" stroke="var(--muted)" stroke-width="3"/>
+<line x1="160.0" y1="600" x2="160.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="160.0" y="642" fill="var(--muted)" font-size="26" text-anchor="middle">64</text>
+<line x1="330.0" y1="600" x2="330.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="330.0" y="642" fill="var(--muted)" font-size="26" text-anchor="middle">66</text>
+<line x1="500.0" y1="600" x2="500.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="500.0" y="642" fill="var(--muted)" font-size="26" text-anchor="middle">68</text>
+<line x1="670.0" y1="600" x2="670.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="670.0" y="642" fill="var(--muted)" font-size="26" text-anchor="middle">70</text>
+<line x1="840.0" y1="600" x2="840.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="840.0" y="642" fill="var(--muted)" font-size="26" text-anchor="middle">72</text>
+<line x1="1010.0" y1="600" x2="1010.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="1010.0" y="642" fill="var(--muted)" font-size="26" text-anchor="middle">74</text>
+<line x1="1180.0" y1="600" x2="1180.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="1180.0" y="642" fill="var(--muted)" font-size="26" text-anchor="middle">76</text>
+<text x="670.0" y="680" fill="var(--muted)" font-size="26" text-anchor="middle">H₀  (km/s per Mpc)</text>
+<g data-step="1"><line x1="431.1" y1="594" x2="431.1" y2="752" stroke="var(--warm)" stroke-width="2" stroke-dasharray="6 6"/><line x1="967.5" y1="594" x2="967.5" y2="752" stroke="var(--warm)" stroke-width="2" stroke-dasharray="6 6"/><path d="M447.1 730 L431.1 740 L447.1 750 M431.1 740 H967.5 M951.5 730 L967.5 740 L951.5 750" fill="none" stroke="var(--warm)" stroke-width="4"/><text x="699.3" y="792" font-size="36" fill="var(--warm)" text-anchor="middle">Δ = 6.31</text></g>
+<g data-step="3"><text x="1250" y="500" font-size="30" fill="var(--ink)">SH0ES 2020 vs Planck</text><text x="1840" y="500" font-size="30" fill="var(--ink)" text-anchor="end">4.1σ</text><text x="1250" y="562" font-size="30" fill="var(--ink)">SH0ES 2022 vs Planck</text><text x="1840" y="562" font-size="30" fill="var(--ink)" text-anchor="end">4.8σ</text><text x="1250" y="624" font-size="30" fill="var(--ink)">H0DN vs Planck+ACT+SPT</text><text x="1840" y="624" font-size="30" fill="var(--ink)" text-anchor="end">7.1σ</text><text x="1250" y="686" font-size="30" fill="var(--violet)">CCHP (Freedman) vs Planck</text><text x="1840" y="686" font-size="30" fill="var(--violet)" text-anchor="end">1.5σ</text></g>
+    </svg>
+    <div class="abs" data-step="2" style="left:1250px;top:150px;width:620px">
+      <div class="eq" style="font-size:48px" data-tex="n_\sigma = \frac{|\warm{\Delta}|}{\sqrt{\sigma_1^2 + \sigma_2^2}} = \frac{6.31}{0.89} = \warm{7.1}"></div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> Now put the best of each side together. Red: early universe, Planck + ACT + SPT, 67.19 ± 0.38. Blue: the local distance network, 73.50 ± 0.81. Each curve shows where the true value probably lies.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> The gap between them is 6.31.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Divide the gap by the combined uncertainty (add the errors in quadrature) and you get 7.1 standard deviations. By chance alone that essentially never happens.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> That's why papers quote different numbers, 4.2σ, 5σ, 7σ: they compare different pairs. Always say which two numbers you're comparing. And notice the bottom row: Freedman's value sits only 1.5σ from Planck. That's tomorrow.</aside>
+    <aside class="notes"><b>Understand it.</b> n<sub>σ</sub> = |H<sub>late</sub> − H<sub>early</sub>| / √(σ²<sub>late</sub> + σ²<sub>early</sub>). It reproduces every number in the papers [guide §7]: R20 73.2 ± 1.3 vs Planck 67.27 ± 0.60 → 4.1σ (“4.2σ”, DV21 p.12); SH0ES 2022 73.04 ± 1.04 vs 67.27 ± 0.60 → 4.8σ (“5σ”, CW26 p.3); H0DN 73.50 ± 0.81 vs SPA 67.19 ± 0.38 → 7.1σ (CW26 p.3); CCHP 70.39 ± 1.9 vs Planck 67.4 ± 0.5 → 1.5σ.<br><b>Watch out.</b> 5σ (about 1 in 3.5 million by chance) is the usual discovery threshold, but it only means “not a statistical fluke”. It does not rule out a systematic error. A “reduced tension” in a new model often comes from bigger error bars rather than a shifted central value [DV21 p.3, p.85].</aside>
+  </section>
+
+  <!-- 10 ────────────────────────────────────────────── Age check -->
+  <section class="slide" id="age" data-name="What 73 would mean for the age of the universe">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="Age of the universe against H0 at fixed matter density: 13.80 billion years at 67.4 and 13.31 at 73">
+      <line x1="200" y1="800.0" x2="1180" y2="800.0" stroke="var(--rule)" stroke-width="1.5"/><text x="182" y="809.0" font-size="26" fill="var(--muted)" text-anchor="end">12</text>
+<line x1="200" y1="634.3" x2="1180" y2="634.3" stroke="var(--rule)" stroke-width="1.5"/><text x="182" y="643.3" font-size="26" fill="var(--muted)" text-anchor="end">13</text>
+<line x1="200" y1="468.6" x2="1180" y2="468.6" stroke="var(--rule)" stroke-width="1.5"/><text x="182" y="477.6" font-size="26" fill="var(--muted)" text-anchor="end">14</text>
+<line x1="200" y1="302.9" x2="1180" y2="302.9" stroke="var(--rule)" stroke-width="1.5"/><text x="182" y="311.9" font-size="26" fill="var(--muted)" text-anchor="end">15</text>
+<line x1="200" y1="800" x2="1180" y2="800" stroke="var(--muted)" stroke-width="3"/>
+<text x="200.0" y="844" font-size="26" fill="var(--muted)" text-anchor="middle">55</text>
+<text x="363.3" y="844" font-size="26" fill="var(--muted)" text-anchor="middle">60</text>
+<text x="526.7" y="844" font-size="26" fill="var(--muted)" text-anchor="middle">65</text>
+<text x="690.0" y="844" font-size="26" fill="var(--muted)" text-anchor="middle">70</text>
+<text x="853.3" y="844" font-size="26" fill="var(--muted)" text-anchor="middle">75</text>
+<text x="1016.7" y="844" font-size="26" fill="var(--muted)" text-anchor="middle">80</text>
+<text x="1180.0" y="844" font-size="26" fill="var(--muted)" text-anchor="middle">85</text>
+<text x="690.0" y="892" font-size="26" fill="var(--muted)" text-anchor="middle">H₀ (km/s per Mpc)</text>
+<text x="200" y="186" font-size="26" fill="var(--muted)">age (billion years)</text>
+<polyline points="200.0,299.8 208.2,304.2 216.3,308.6 224.5,313.1 232.7,317.5 240.8,322.0 249.0,326.4 257.2,330.8 265.3,335.3 273.5,339.7 281.7,344.1 289.8,348.4 298.0,352.6 306.2,356.9 314.3,361.1 322.5,365.4 330.7,369.6 338.8,373.9 347.0,378.1 355.2,382.4 363.3,386.6 371.5,390.7 379.7,394.8 387.8,398.9 396.0,403.0 404.2,407.0 412.3,411.1 420.5,415.2 428.7,419.3 436.8,423.4 445.0,427.4 453.2,431.4 461.3,435.3 469.5,439.2 477.7,443.1 485.8,447.0 494.0,451.0 502.2,454.9 510.3,458.8 518.5,462.7 526.7,466.6 534.8,470.4 543.0,474.2 551.2,477.9 559.3,481.7 567.5,485.5 575.7,489.3 583.8,493.0 592.0,496.8 600.2,500.6 608.3,504.3 616.5,507.9 624.7,511.5 632.8,515.2 641.0,518.8 649.2,522.4 657.3,526.0 665.5,529.7 673.7,533.3 681.8,536.9 690.0,540.6 698.2,544.1 706.3,547.6 714.5,551.0 722.7,554.5 730.8,558.0 739.0,561.5 747.2,565.0 755.3,568.5 763.5,572.0 771.7,575.5 779.8,578.9 788.0,582.3 796.2,585.7 804.3,589.0 812.5,592.4 820.7,595.7 828.8,599.1 837.0,602.5 845.2,605.8 853.3,609.2 861.5,612.4 869.7,615.7 877.8,618.9 886.0,622.2 894.2,625.4 902.3,628.7 910.5,631.9 918.7,635.1 926.8,638.4 935.0,641.6 943.2,644.8 951.3,647.9 959.5,651.1 967.7,654.2 975.8,657.3 984.0,660.5 992.2,663.6 1000.3,666.7 1008.5,669.9 1016.7,673.0 1024.8,676.0 1033.0,679.1 1041.2,682.1 1049.3,685.1 1057.5,688.2 1065.7,691.2 1073.8,694.2 1082.0,697.2 1090.2,700.3 1098.3,703.3 1106.5,706.2 1114.7,709.2 1122.8,712.1 1131.0,715.0 1139.2,718.0 1147.3,720.9 1155.5,723.8 1163.7,726.7 1171.8,729.7 1180.0,732.6" fill="none" stroke="var(--ink)" stroke-width="5"/>
+<circle cx="603.8" cy="502.2" r="14" fill="var(--rose)"/><text x="627.8" y="480.2" font-size="34" fill="var(--rose)">67.4 → 13.8 billion yr</text>
+<g data-step="1"><circle cx="788.0" cy="582.3" r="14" fill="var(--cool)"/><text x="812.0" y="560.3" font-size="34" fill="var(--cool)">73 → 13.3 billion yr</text></g>
+<g data-step="2"><line x1="200" y1="634.3" x2="1180" y2="634.3" stroke="var(--warm)" stroke-width="4" stroke-dasharray="14 10"/><text x="1200" y="644.3" font-size="32" fill="var(--warm)">oldest stars ≈ 13</text></g>
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> One consequence you can feel. Keep the CMB's matter density and ask how old the universe is for each H₀. At 67.4: 13.8 billion years.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> At 73: 13.3 billion years. A faster expansion means less time to get here.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> The oldest stars are about 13 billion years old, so 73 still works, but it's getting tight. Age is one more cross-check any solution has to respect.</aside>
+    <aside class="notes"><b>Understand it.</b> H₀t₀ = ∫₀^∞ dz / [(1+z)E(z)] [PDG-BB eq 22.29]. For Ω<sub>Λ</sub> = 0.685, H₀t₀ = 0.951, so t₀ = 0.951 × 14.5 Gyr ≈ 13.8 Gyr [guide §2]. Curve computed with CAMB at fixed ω<sub>b</sub>, ω<sub>c</sub>: 13.80 Gyr at 67.36 and 13.31 Gyr at 73.0, matching the guide’s ≈ 13.3 [calc]. Oldest stars ≈ 13 Gyr (guide §18).<br><b>History:</b> Hubble’s original H₀ ≈ 500 implied a universe ≈ 2 billion years old, younger than Earth. That was the “first Hubble tension” [CW26 p.2]. More on that tomorrow.</aside>
+  </section>
+
+  <!-- 11 ────────────────────────────────────────────── Close -->
+  <section class="slide" id="close" data-name="Summary and tomorrow">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="The H0 axis: early universe 67.19 and local 73.50, 7.1 sigma apart">
+      <line x1="260" y1="600" x2="1660" y2="600" stroke="var(--muted)" stroke-width="3"/>
+<line x1="260.0" y1="600" x2="260.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="260.0" y="644" fill="var(--muted)" font-size="28" text-anchor="middle">62</text>
+<line x1="435.0" y1="600" x2="435.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="435.0" y="644" fill="var(--muted)" font-size="28" text-anchor="middle">64</text>
+<line x1="610.0" y1="600" x2="610.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="610.0" y="644" fill="var(--muted)" font-size="28" text-anchor="middle">66</text>
+<line x1="785.0" y1="600" x2="785.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="785.0" y="644" fill="var(--muted)" font-size="28" text-anchor="middle">68</text>
+<line x1="960.0" y1="600" x2="960.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="960.0" y="644" fill="var(--muted)" font-size="28" text-anchor="middle">70</text>
+<line x1="1135.0" y1="600" x2="1135.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="1135.0" y="644" fill="var(--muted)" font-size="28" text-anchor="middle">72</text>
+<line x1="1310.0" y1="600" x2="1310.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="1310.0" y="644" fill="var(--muted)" font-size="28" text-anchor="middle">74</text>
+<line x1="1485.0" y1="600" x2="1485.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="1485.0" y="644" fill="var(--muted)" font-size="28" text-anchor="middle">76</text>
+<line x1="1660.0" y1="600" x2="1660.0" y2="612" stroke="var(--muted)" stroke-width="3"/>
+<text x="1660.0" y="644" fill="var(--muted)" font-size="28" text-anchor="middle">78</text>
+<text x="960.0" y="696" fill="var(--muted)" font-size="28" text-anchor="middle">H₀  (km/s per Mpc)</text>
+<line x1="680.9" y1="470" x2="747.4" y2="470" stroke="var(--rose)" stroke-width="7" stroke-linecap="round"/>
+<line x1="680.9" y1="457.0" x2="680.9" y2="483.0" stroke="var(--rose)" stroke-width="6"/>
+<line x1="747.4" y1="457.0" x2="747.4" y2="483.0" stroke="var(--rose)" stroke-width="6"/>
+<circle cx="714.1" cy="470" r="17" fill="var(--rose)"/>
+<text x="714" y="420" fill="var(--rose)" font-size="46" text-anchor="middle">67.19 ± 0.38</text>
+<line x1="1195.4" y1="470" x2="1337.1" y2="470" stroke="var(--cool)" stroke-width="7" stroke-linecap="round"/>
+<line x1="1195.4" y1="457.0" x2="1195.4" y2="483.0" stroke="var(--cool)" stroke-width="6"/>
+<line x1="1337.1" y1="457.0" x2="1337.1" y2="483.0" stroke="var(--cool)" stroke-width="6"/>
+<circle cx="1266.2" cy="470" r="17" fill="var(--cool)"/>
+<text x="1266" y="420" fill="var(--cool)" font-size="46" text-anchor="middle">73.50 ± 0.81</text>
+<path d="M714 332 V310 H1266 V332" fill="none" stroke="var(--warm)" stroke-width="4"/><text x="990" y="288" fill="var(--warm)" font-size="44" text-anchor="middle">7.1σ</text>
+<text x="754" y="770" fill="var(--rose)" font-size="34" text-anchor="end">CMB angle + ΛCDM</text>
+<text x="1226" y="770" fill="var(--cool)" font-size="34">distance ladder</text>
+<g data-step="1"><text x="960" y="950" font-size="40" fill="var(--ink)" text-anchor="middle">measurement error?   ·   new physics?</text></g>
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> So now both numbers are explained. Early: an angle on the CMB plus the standard model gives 67. Late: a ladder of distances gives 73. They're 7 standard deviations apart.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Two possibilities. Either one of the measurements has a hidden error, which is tomorrow, or the standard model is missing something, which is Thursday.</aside>
+    <aside class="notes"><b>Three sentences to have ready.</b> (1) “The CMB doesn’t measure H₀. It measures an angle, and ΛCDM converts that angle into H₀.” (2) The ruler r<sub>s</sub> depends only on early physics; the distance D<sub>M</sub> only on later expansion; the CMB measures their ratio to 0.03%. (3) Three independent CMB telescopes and CMB-free BAO + BBN all give 67–68.5.</aside>
+  </section>
+
+  <!-- 12 ────────────────────────────────────────────── References -->
+  <section class="slide" id="references" data-name="References and credits" data-transition="fade">
+    <div class="references">
+      <p><b>Course sources.</b> Cai &amp; Wang 2026, arXiv:2606.20434 (CW26). Di Valentino et al. 2021, CQG 38, 153001 (DV21). PDG Reviews 22 and 25 (2025). Ord, “The edges of our universe”. Presenter’s study guide (Oct 2026), sections 2, 4, 5, 7, 9.</p>
+      <p><b>Measurements.</b> Planck Collaboration 2020, A&amp;A 641, A6. Louis et al. (ACT DR6) 2025, JCAP 11, 062. Camphuis et al. (SPT-3G) 2026, PRD 113, 083504. DESI Collaboration 2025, PRD 112, 083515 (DR2), and arXiv:2607.27410 (Ly-α). H0DN Collaboration 2026, A&amp;A 708, A166. Freedman et al. 2025, ApJ 985, 203.</p>
+      <p><b>CMB maps (slide 1):</b> Planck Collaboration 2020, “Planck 2018 results. I. Overview and the cosmological legacy of Planck”, A&amp;A 641, A1, arXiv:1807.06205: Fig. 6 (2018 SMICA temperature map, white background replaced by the slide colour) and Fig. 7 (10° × 10° patch at the south ecliptic pole, 20′ smoothing). © ESA and the Planck Collaboration. The square marking the patch was added by the author.</p>
+      <p><b>Reproduced figure (slide 7):</b> Cai &amp; Wang 2026, “The Hubble tension: A decade review”, arXiv:2606.20434, Fig. 1 (early-universe H₀ measurements), shown unaltered for classroom use; taken from the presenter’s study guide.</p>
+      <p><b>Computed curves:</b> θ<sub>*</sub>(H₀) and age(H₀) on slides 5 and 10 from CAMB at fixed ω<sub>b</sub>, ω<sub>c</sub>; BAO correlation function on slide 8 from the CAMB linear matter power spectrum (z = 0), smoothed with exp(−(6 Mpc·k)²).</p>
+      <p><b>Manim (author’s own, v0.22.1):</b> a sound wave in the early plasma, schematic 2D (scenes/soundwave.py); the CMB angle θ<sub>*</sub> = r<sub>s</sub>/D<sub>M</sub>, angles exaggerated (scenes/angle.py).</p>
+      <p>Typeset with KaTeX (MIT). Set in Fira Sans (OFL 1.1). Talk engine from the immersive-science-talks skill. Prepared with AI assistance (Claude); cite AI use per the course policy.</p>
+    </div>
+  </section>
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var K = HT.c();
+  /* ------------------------------------------ slide 5: theta*(H0) slider (CAMB grid) */
+  (function () {
+    var G = [[55, 1.00276, 15.0186], [57.5, 1.01079, 14.7509], [60, 1.01868, 14.4944], [62.5, 1.02645, 14.2482], [65, 1.03409, 14.0117], [67.36, 1.0412, 13.7969], [70, 1.04903, 13.5655], [72.5, 1.05634, 13.3548], [73, 1.05779, 13.3135], [75, 1.06354, 13.1516], [77.5, 1.07064, 12.9556], [80, 1.07764, 12.7663], [82.5, 1.08456, 12.5835], [85, 1.09138, 12.4067]];
+    var ctx, slider, o = {};
+    var X0 = 200, X1 = 1200, Y0 = 860, Y1 = 200, HMIN = 55, HMAX = 85, TMIN = 1.00, TMAX = 1.10, MEAS = 1.0411, ERR = 0.0003;
+    var px = function (h) { return X0 + (X1 - X0) * (h - HMIN) / (HMAX - HMIN); };
+    var py = function (t) { return Y0 - (Y0 - Y1) * (t - TMIN) / (TMAX - TMIN); };
+    function theta(h) {
+      for (var i = 0; i < G.length - 1; i++) if (h <= G[i + 1][0]) {
+        var u = (h - G[i][0]) / (G[i + 1][0] - G[i][0]); return G[i][1] * (1 - u) + G[i + 1][1] * u;
+      }
+      return G[G.length - 1][1];
+    }
+    function draw() {
+      var h = +slider.value, t = theta(h), ns = Math.abs(t - MEAS) / ERR;
+      o.h.textContent = h.toFixed(1); o.p.textContent = t.toFixed(4);
+      o.s.textContent = ns < 1 ? "agrees" : Math.round(ns) + "σ";
+      ctx.clearRect(0, 0, 1920, 1080);
+      [1.00, 1.02, 1.04, 1.06, 1.08, 1.10].forEach(function (v) {
+        HT.line(ctx, X0, py(v), X1, py(v), K.rule, 1.5); HT.text(ctx, v.toFixed(2), X0 - 18, py(v) + 9, { align: "right" });
+      });
+      [55, 60, 65, 70, 75, 80, 85].forEach(function (v) { HT.text(ctx, String(v), px(v), Y0 + 44, { align: "center" }); });
+      HT.line(ctx, X0, Y0, X1, Y0, K.muted, 3); HT.line(ctx, X0, Y0, X0, Y1, K.muted, 3);
+      HT.text(ctx, "H₀ (km/s per Mpc)", (X0 + X1) / 2, Y0 + 92, { align: "center" });
+      HT.text(ctx, "100 θ*", X0, Y1 - 30);
+      // Planck line (band thinner than the line)
+      HT.line(ctx, X0, py(MEAS), X1, py(MEAS), K.warm, 5);
+      HT.text(ctx, "Planck", X1 - 10, py(MEAS) + 44, { align: "right", color: K.warm, size: 30 });
+      // curve
+      ctx.strokeStyle = K.rose; ctx.lineWidth = 5; ctx.beginPath();
+      for (var hh = HMIN; hh <= HMAX + 1e-9; hh += 0.25) { var X = px(hh), Y = py(theta(hh)); hh === HMIN ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y); }
+      ctx.stroke();
+      HT.text(ctx, "ΛCDM", px(80), py(theta(80)) - 28, { align: "center", color: K.rose, size: 30 });
+      // marker
+      HT.line(ctx, px(h), Y0, px(h), py(t), K.ink, 2, [8, 8]);
+      ctx.fillStyle = K.ink; ctx.beginPath(); ctx.arc(px(h), py(t), 12, 0, 2 * Math.PI); ctx.fill();
+    }
+    Talk.define("theta-h0", {
+      steps: 0,
+      enter: function (c) {
+        ctx = HT.prep(c.slide.querySelector("canvas"));
+        slider = c.slide.querySelector("#th-slider");
+        o.h = c.slide.querySelector("#th-h0"); o.p = c.slide.querySelector("#th-pred"); o.s = c.slide.querySelector("#th-sig");
+        slider.oninput = draw;
+        HT.afterFonts(function () {
+          if (c.dir === "forward" && c.step === 0) Talk.sweep(slider, { from: 58, pauseAt: 67.4, to: 73.0, duration: 3600, hold: 1400 });
+          else { slider.value = 73.0; draw(); }
+        });
+      },
+      update: function () { draw(); }
+    });
+  })();
+})();
+</script>
+</body>
+</html>

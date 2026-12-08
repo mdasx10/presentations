@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hubble tension, Day 2: the universe model (H₀ ≈ 67)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Built from src/index.src.html by ../build/build_day2.py (generated SVG plots). Edit the source, then rebuild. -->
+<link rel="stylesheet" href="lib/talk.css">
+<script src="lib/katex/katex.min.js"></script>
+<script src="media/manim/SoundWave/manifest.js"></script>
+<script src="media/manim/AngleGeometry/manifest.js"></script>
+<script src="lib/manim-steps.js"></script>
+<script src="lib/talk.js"></script>
+<script src="lib/hubble.js"></script>
+<style>
+  svg.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  canvas.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .abs { position: absolute; }
+  .readout { font-size: 60px; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.1; }
+  .readout.warm { color: var(--warm); }
+  input[type=range] { width: 100%; accent-color: var(--warm); }
+  .strip { position: absolute; left: 0; right: 0; background: rgba(17,17,17,.88); padding: 22px 140px; }
+  #chain .rows { position: absolute; left: 200px; top: 0; bottom: 0; display: grid; grid-template-columns: 1520px;
+                 align-content: center; row-gap: 50px; align-items: center; }
+  #chain .eq { font-size: 62px; }
+  #chain .eq .katex-display, #chain .eq .katex-display > .katex { text-align: left; }
+  #chain .eq.wide { font-size: 50px; }
+  #params .grid { position: absolute; left: 150px; top: 290px; display: grid; grid-template-columns: repeat(3, 520px);
+                  column-gap: 40px; row-gap: 34px; }
+  #params .chip { border: 2px solid var(--rule); border-radius: 14px; padding: 20px 26px; }
+  #params .chip .eq { font-size: 54px; }
+  #theta-h0 .panel { left: 1330px; top: 200px; width: 480px; }
+  #theta-h0 .panel .label { margin-top: 30px; }
+  img.paper { position: absolute; background: #fff; border-radius: 6px; }
+  .credit { position: absolute; right: 40px; bottom: 30px; font-size: 24px; color: var(--muted); }
+  /* Day 2 slide 1: fly into the marked square (registered on the box), then the sharp patch fades in */
+  #cmbzoom { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
+             transition: transform 2.2s cubic-bezier(.55,0,.25,1), opacity .7s ease 1.6s; }
+  #cmbzoom.dimmed svg { opacity: 0; transition: opacity .6s ease; }
+  #cmbzoom.dimmed { opacity: 0; transform: translate(-19822px, -10605px) scale(15.5); }
+  #cmb .patch.shown { transition-delay: 1.5s; transition-duration: .8s; }
+  #cmb .patch-marks.shown { transition-delay: 2.4s; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 ─────────────────────────────────────────────── The CMB -->
+  <section class="slide" id="cmb" data-name="The cosmic microwave background" data-transition="fade">
+    <div id="cmbzoom" data-dim-at="2">
+    <img class="abs" src="media/planck_smica_map.jpg" alt="Planck 2018 map of the whole microwave sky in an oval projection: mottled hot (orange) and cold (blue) spots" style="left:60px;top:90px;width:1800px">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="A small square on the map marks the 10-degree patch shown next" data-step="1">
+      <polygon points="1354.3,748.1 1303.5,748.1 1325.6,690.0 1379.7,690.0" fill="none" stroke="#111" stroke-width="9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      <polygon points="1354.3,748.1 1303.5,748.1 1325.6,690.0 1379.7,690.0" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+    </div>
+    <img class="abs patch" data-enter="none" src="media/planck_patch_10deg.jpg" alt="A 10 by 10 degree patch of the Planck map, enlarged: blotches of hot and cold, many about one degree across" data-step="2" style="left:510px;top:90px;width:900px;height:900px">
+    <svg class="full patch-marks" viewBox="0 0 1920 1080" aria-label="A one-degree circle drawn on the patch" data-step="2">
+      <circle cx="801" cy="414" r="45" fill="none" stroke="#111" stroke-width="10"/>
+      <circle cx="801" cy="414" r="45" fill="none" stroke="#fff" stroke-width="5"/>
+      <rect x="859" y="383" width="80" height="58" rx="8" fill="rgba(17,17,17,.85)"/>
+      <text x="899" y="426" font-size="38" fill="#fff" text-anchor="middle">1°</text>
+      <text x="510" y="1030" font-size="26" fill="var(--muted)">10° × 10°</text>
+    </svg>
+    <div class="credit">Planck Collaboration 2018 · ESA</div>
+    <aside class="notes" data-step="0"><b>Say:</b> This is the oldest light in the universe: the cosmic microwave background, or CMB, mapped over the whole sky by the Planck satellite. It left the hot gas 380,000 years after the Big Bang. Hot spots are orange, cold spots blue. The differences are tiny: about one part in 100,000 of 2.7 kelvin.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Let's zoom into one small square of sky, ten degrees on a side.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Here's a one-degree circle, about twice the width of the full Moon. Look at the blotches: lots of them are about this size. The spots have a preferred size. That size is the key to today's number. Why would the baby universe have a preferred size?</aside>
+    <aside class="notes"><b>Understand it.</b> Before ≈ 380,000 years, the universe was a hot plasma: photons, electrons and protons coupled into one fluid. At “last scattering” (z<sub>*</sub> ≈ 1090) electrons joined protons, the gas became transparent, and the light has travelled freely ever since. Today it is microwaves at T<sub>0</sub> = 2.7255 K, with fluctuations of ≈ 10<sup>−5</sup> [PDG-BB p.17; CW26 p.5]. The preferred scale shows up as the first acoustic peak at multipole ℓ ≈ 220, roughly a degree [PDG-CP p.10].<br><b>These are real Planck data.</b> The full sky is the 2018 SMICA temperature map in Galactic coordinates (Planck 2018 I, Fig. 6); the band along the middle was masked and filled in where our own Galaxy’s emission dominates, so it looks smoother. The zoom is the 10° × 10° patch centred on the south ecliptic pole, smoothed to 20′ (Fig. 7 of the same paper). The white square on the full map marks where that patch sits (drawn by us). 1° is 90 pixels in the zoom; the full Moon is ≈ 0.5°.</aside>
+  </section>
+
+  <!-- 2 ─────────────────────────────────────────────── Sound waves (Manim) -->
+  <section class="slide" id="sound-waves" data-name="Sound waves in the early universe">
+    <figure class="manim-clip" data-manim-clip="SoundWave" data-steps-from="1" style="left:0;top:0;width:1920px;height:1080px"></figure>
+    <aside class="notes" data-step="0"><b>Say:</b> Go back to before 380,000 years. The universe is a hot plasma that light can't cross. Here's one spot with a bit of extra dark matter: gravity pulls the plasma toward it.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> But photons push back with enormous pressure. The plasma bounces outward as a spherical sound wave, moving at more than half the speed of light.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> At 380,000 years the gas cools enough to become transparent. Light escapes (that's the CMB we just saw), and with no photon pressure the sound wave stops dead.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> The distance the wave travelled is called the sound horizon, r<sub>s</sub>. Stretched to today's size, it's about 144 megaparsecs.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> The universe had countless overdensities, and every one left a ring of the same size. That's why the CMB has a preferred spot size. It's a standard ruler, and its length comes from physics we can calculate.</aside>
+    <aside class="notes"><b>Understand it.</b> Sound speed in the photon–baryon fluid: c<sub>s</sub> = c / √(3(1 + R)), with R = 3ρ<sub>b</sub>/4ρ<sub>γ</sub>. Baryons add inertia, so the wave is a bit slower than c/√3 ≈ 0.58c. The sound horizon is r<sub>s</sub> = ∫ c<sub>s</sub> dz / H(z) from z<sub>*</sub> to ∞ [CW26 eq 2.1]. It depends only on physics before recombination: the baryon density (sound speed), the matter and radiation densities (how fast H was), and when recombination happened [guide §4]. “Comoving” means stretched to today’s scale. The actual physical size at the time was ≈ 1090× smaller.<br><b>Schematic:</b> one wave, drawn in 2D. In reality the pattern is the sum of waves of every size. The ring scale shows up as peaks in the CMB power spectrum.</aside>
+  </section>
+
+  <!-- 3 ─────────────────────────────────────────────── The angle (Manim) -->
+  <section class="slide" id="angle" data-name="The CMB measures an angle">
+    <figure class="manim-clip" data-manim-clip="AngleGeometry" data-steps-from="1" style="left:0;top:0;width:1920px;height:1080px"></figure>
+    <aside class="notes" data-step="0"><b>Say:</b> Now look at it from Earth.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> The CMB light reaching us today all set out from a sphere around us. Its distance, in today's units, is D<sub>M</sub>, about 13,900 megaparsecs (45 billion light-years).</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> On that sphere sits our ruler, the frozen sound wave, 144 Mpc long.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> From Earth we see the ruler under a small angle: θ<sub>*</sub> = r<sub>s</sub> / D<sub>M</sub>. Size divided by distance.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> And Planck measures that angle incredibly well: 0.03%. So if you know the ruler's length from physics, the angle hands you the distance to the CMB.</aside>
+    <aside class="notes"><b>Understand it.</b> θ<sub>*</sub> = r<sub>s</sub>(z<sub>*</sub>) / D<sub>M</sub>(z<sub>*</sub>), 100θ<sub>*</sub> = 1.0411 ± 0.0003 (Planck) [CW26 eq 2.1, p.5]. That is 0.596°. The numerator depends only on early physics. The denominator D<sub>M</sub> = ∫ c dz/H depends only on the expansion after recombination. The CMB measures their ratio. That clean early/late split is the backbone of every argument on Days 3 and 4 [guide §4].<br><b>Scale check:</b> D<sub>M</sub> ≈ 13.9 Gpc ≈ 45 billion light-years, matching Ord’s last-scattering surface inside the 46.4 Gly observable universe [Ord p.9].</aside>
+  </section>
+
+  <!-- 4 ─────────────────────────────────────────────── The five-step chain -->
+  <section class="slide" id="chain" data-name="From an angle to H₀: the five-step chain">
+    <div class="rows">
+      <div class="eq" data-tex="\warm{\theta_*} = \frac{\rose{r_s}}{\green{D_M}} \qquad 100\,\warm{\theta_*} = 1.0411"></div>
+      <div class="eq" data-step="1" data-tex="\rose{r_s} = \int_{z_*}^{\infty} \frac{c_s(z)\,dz}{H(z)} = 144.4\ \text{Mpc}"></div>
+      <div class="eq" data-step="2" data-tex="\green{D_M} = \rose{r_s}\,/\,\warm{\theta_*} = 13{,}870\ \text{Mpc}"></div>
+      <div class="eq wide" data-step="3" data-tex="\green{D_M} = \int_0^{z_*}\!\frac{c\,dz}{100\,h\sqrt{\omega_m(1+z)^3 + \omega_r(1+z)^4 + h^2 - \omega_m - \omega_r}}"></div>
+      <div class="eq" data-step="4" data-enter="spring" data-tex="\Rightarrow\; h = 0.674 \;\Rightarrow\; \warm{H_0 = 67.4}"></div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> Here's how “Planck measures H₀”, in five steps. Step one: the measured angle is the ruler divided by the distance.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Step two: compute the ruler. That needs only early-universe physics: how much ordinary and dark matter there is, which the CMB gets from the heights of its peaks, plus standard assumptions like three neutrino species. Answer: 144 Mpc.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Step three: ruler divided by angle gives the distance to the CMB, 13,870 Mpc.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> Step four: in our standard model, a flat universe of matter, radiation and dark energy, that distance is an integral over the expansion history. We already know the physical matter density, so the only unknown left is h.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> Step five: solve for h. You get 0.674, H₀ = 67.4.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> So the CMB doesn't measure H₀ directly. It measures an angle, and the standard model ΛCDM converts that angle into H₀. Remember this: it's the opening for new physics on Thursday.</aside>
+    <aside class="notes"><b>Understand it.</b> Physical densities ω = Ω h² (so ω<sub>m</sub> = Ω<sub>m</sub> h²). Flatness means Ω<sub>Λ</sub> = 1 − Ω<sub>m</sub> − Ω<sub>r</sub>, so H(z) = 100 h √(ω<sub>m</sub>(1+z)³ + ω<sub>r</sub>(1+z)⁴ + ω<sub>Λ</sub>) with ω<sub>Λ</sub> = h² − ω<sub>m</sub> − ω<sub>r</sub>. At z = 0 this gives h² = ω<sub>Λ</sub> + ω<sub>m</sub> + ω<sub>r</sub> [CW26 p.5]. Numbers: CAMB with Planck 2018 values (ω<sub>b</sub> = 0.02237, ω<sub>c</sub> = 0.1200) gives r<sub>s</sub> = 144.4 Mpc, z<sub>*</sub> = 1089.9, D<sub>M</sub> = 13,873 Mpc [calc]. The guide’s Python code (Appendix A) gets H₀ = 67.6 with simpler approximations [guide §4.2]. Planck’s full fit gives 67.4.<br><b>Watch out:</b> “Planck measured H₀ = 67.4” is shorthand. Planck measured θ<sub>*</sub>, ω<sub>b</sub> and ω<sub>c</sub>; ΛCDM predicts 67.4 [guide §4].</aside>
+  </section>
+
+  <!-- 5 ─────────────────────────────────────────────── theta*(H0) slider -->
+  <section class="slide" id="theta-h0" data-name="Why the CMB cannot accept 73">
+    <canvas class="full" width="3840" height="2160" aria-label="Predicted CMB angle 100 theta-star against H0 at fixed matter densities, with Planck's measured value as a horizontal line"></canvas>
+    <div class="abs panel">
+      <label class="label ink" for="th-slider">H₀</label>
+      <div class="readout warm" id="th-h0">73.0</div>
+      <input id="th-slider" type="range" min="55" max="85" step="0.1" value="73">
+      <div class="label">100 θ*</div>
+      <div class="readout" id="th-pred">1.0578</div>
+      <div class="label">vs Planck</div>
+      <div class="readout" id="th-sig">56σ</div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> Let's test that. Keep the matter densities the CMB measures, and try different values of H₀. The curve is the angle each one predicts; the orange line is what Planck measures. <i>(The slider sweeps, pausing at 67.4, then ending at 73.)</i> At 67.4 the prediction sits right on the measurement. At 73 it's way off.</aside>
+    <aside class="notes" data-step="0"><b>Say:</b> At H₀ = 73 the CMB spots would look 1.6% bigger. That sounds small, but Planck measures the angle to 0.03%, so 73 is ruled out about 56 times over. Within the standard model, the CMB simply can't accept 73.</aside>
+    <aside class="notes"><b>Understand it.</b> Curve computed with CAMB, holding ω<sub>b</sub> = 0.02237 and ω<sub>c</sub> = 0.1200 fixed, flat, Σm<sub>ν</sub> = 0.06 eV [calc]: 100θ<sub>*</sub> = 1.0412 at H₀ = 67.36 and 1.0578 at 73.0. (1.0578 − 1.0411)/0.0003 ≈ 56. Why hold ω<sub>b</sub> and ω<sub>c</sub> fixed? Because the peak heights measure them; changing them to rescue θ<sub>*</sub> would spoil the peak heights. The CMB alone pins the combination Ω<sub>m</sub>h³ = 0.09633 ± 0.00029 [PDG-BB p.24].<br><b>The way out</b> (Thursday): change the physics so that r<sub>s</sub> itself is smaller. Then a bigger H₀ (smaller D<sub>M</sub>) keeps the same angle.<br><b>Tip:</b> grab the slider during questions.</aside>
+  </section>
+
+  <!-- 6 ─────────────────────────────────────────────── H0 is derived -->
+  <section class="slide" id="params" data-name="H₀ is derived, not fitted">
+    <div class="grid">
+      <div class="chip"><div class="eq" data-tex="\omega_b = 0.02237"></div></div>
+      <div class="chip"><div class="eq" data-tex="\omega_c = 0.1200"></div></div>
+      <div class="chip"><div class="eq" data-tex="100\,\warm{\theta_*} = 1.0411"></div></div>
+      <div class="chip"><div class="eq" data-tex="\tau = 0.054"></div></div>
+      <div class="chip"><div class="eq" data-tex="\ln(10^{10}A_s) = 3.044"></div></div>
+      <div class="chip"><div class="eq" data-tex="n_s = 0.965"></div></div>
+    </div>
+    <div class="abs" data-step="1" style="left:150px;top:710px;width:1640px">
+      <div class="eq" data-tex="h^2 = \omega_\Lambda + \omega_m + \omega_r \quad\Rightarrow\quad \warm{H_0 = 67.4 \pm 0.5}\ \text{(derived)}"></div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> These are the six numbers the CMB actually fits in the standard model: the amounts of ordinary and dark matter, the ruler angle, how much the CMB light was re-scattered later, and two numbers describing the initial ripples.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Notice H₀ isn't one of them. It's derived: once the fit has the matter densities and the angle, the model's equation spits out H₀.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> So whenever you hear “Planck measured 67.4”, it really means: Planck measured these six numbers, and ΛCDM predicts 67.4.</aside>
+    <aside class="notes"><b>Understand it.</b> Base ΛCDM parameters: ω<sub>b</sub>, ω<sub>c</sub>, θ<sub>*</sub>, τ, A<sub>s</sub>, n<sub>s</sub> [CW26 p.5; PDG-CP p.14]. Values shown are Planck 2018 (TT,TE,EE+lowE+lensing); PDG-CP Table 25.1 lists ω<sub>b</sub> = 0.02237, ω<sub>c</sub> = 0.1200, h = 0.674 ± 0.005. τ is the optical depth to reionization (fixed mainly by large-angle polarization, “lowE”). A<sub>s</sub> and n<sub>s</sub> describe the primordial spectrum from inflation; n<sub>s</sub> = 1 would be perfectly scale-invariant (Harrison–Zeldovich). This matters on Thursday, because early-universe fixes push n<sub>s</sub> toward 1.<br><b>Self-check question from the guide:</b> “Name the six base ΛCDM parameters. Is H₀ one?” No, it is derived.</aside>
+  </section>
+
+  <!-- 7 ─────────────────────────────────────────────── Early results -->
+  <section class="slide" id="early-results" data-name="Early-universe results">
+    <img class="paper" src="media/cw26_fig1_early.png" alt="Cai and Wang 2026, Figure 1: early-universe H0 measurements; Planck, other CMB experiments and BAO plus BBN cluster at 67 to 68.5, far from the local H0DN band near 73.5" style="left:492px;top:30px;height:1000px">
+    <div class="credit">Cai &amp; Wang 2026, Fig. 1</div>
+    <aside class="notes" data-step="0"><b>Say:</b> Is this just a Planck thing? This figure from the Cai &amp; Wang review collects every early-universe value. Green rows at the top: Planck in different combinations. Orange: CMB telescopes other than Planck (WMAP, the Atacama Cosmology Telescope, the South Pole Telescope); SPT alone gives 66.7. Brown at the bottom: no CMB at all, galaxy clustering (BAO) plus Big Bang chemistry (BBN); the newest, DESI, gives 68.5. The red band is all three CMB telescopes combined, 67.19 ± 0.38. The blue band on the right is yesterday's local value. Everything early sits at 67 to 68.5, nowhere near the blue band.</aside>
+    <aside class="notes"><b>Reading the figure</b> [CW26 Fig. 1, p.9; guide §5]: green = Planck combinations; orange = CMB without Planck; purple = Planck's low-ℓ / high-ℓ split (70.0 ± 1.9 and 64.2 ± 1.3, a known curiosity, probably a fluctuation [CW26 p.7]); brown = BAO + BBN without CMB. Red band = Planck+ACT+SPT 67.19 ± 0.38; blue band = H0DN 73.50 ± 0.81.<br><b>Numbers to quote:</b> Planck 2018 67.27 ± 0.60; + lensing 67.36 ± 0.54 [CW26 Table 1 p.6]; ACT DR6 + Planck 67.62 ± 0.50 [Louis et al. 2025]; SPT-3G alone 66.66 ± 0.60 [CW26 p.7]; DESI DR2 BAO + BBN 68.51 ± 0.58 [CW26 p.8–9]; DESI Ly-α + BBN 66.5 ± 1.3 (Jul 2026, not in the figure) [arXiv:2607.27410].<br><b>Key idea: it’s not a Planck bug.</b> One space telescope and two ground telescopes agree, and BAO + BBN agrees with no CMB at all. Caveat: some “non-Planck” CMB results borrow Planck’s τ prior or calibration [CW26 p.7]. What every early route shares is standard physics before recombination, which sets r<sub>s</sub> or r<sub>d</sub>. That is where early-universe fixes aim.</aside>
+  </section>
+
+  <!-- 8 ─────────────────────────────────────────────── BAO + BBN -->
+  <section class="slide" id="bao" data-name="BAO + BBN: the same ruler without the CMB">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="The linear-theory galaxy correlation function with a bump near 147 Mpc">
+      <!--SVG:bao-->
+    </svg>
+    <div class="abs" data-step="2" style="left:1110px;top:200px;width:740px">
+      <div class="eq" style="font-size:46px" data-tex="\frac{D_M(z)}{\rose{r_d}} = \frac{c}{\warm{H_0}\,\rose{r_d}}\int_0^z\frac{dz'}{E(z')}"></div>
+    </div>
+    <div class="abs" data-step="3" style="left:1110px;top:560px;width:740px">
+      <div class="eq" style="font-size:46px" data-tex="\omega_b = 0.0220 \pm 0.0004 \;\Rightarrow\; \rose{r_d}"></div>
+      <div class="eq" style="font-size:46px" data-tex="\Rightarrow\; \warm{H_0 = 68.51 \pm 0.58}"></div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> The same sound waves left a fingerprint in where galaxies formed. This curve counts how many more pairs of galaxies than random sit at each separation.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> There's a bump at about 147 megaparsecs: a slight excess of galaxy pairs at exactly the sound-wave distance. That's called baryon acoustic oscillations, BAO.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Surveys like DESI measure that bump at many redshifts. But they measure distances in units of the ruler, so on its own BAO only gives H₀ times r<sub>d</sub>.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> To break that, use Big Bang nucleosynthesis: the amount of deuterium made in the first three minutes tells us the density of ordinary matter. That fixes the ruler, and BAO then gives H₀ = 68.5, with no CMB data at all. Still low.</aside>
+    <aside class="notes"><b>Understand it.</b> r<sub>d</sub> ≈ 147 Mpc is the sound horizon at the “drag epoch”, slightly later than last scattering because baryons are released a bit after photons; that’s why it’s bigger than r<sub>s</sub> = 144 [CW26 p.8]. BAO equations: D<sub>M</sub>/r<sub>d</sub> = (c/H₀r<sub>d</sub>)∫dz/E and D<sub>H</sub>/r<sub>d</sub> = (c/H₀r<sub>d</sub>)/E(z) [CW26 eq 2.3–2.4]. The shape gives Ω<sub>m</sub>; BBN gives ω<sub>b</sub> = 0.0220 ± 0.0004 [PDG-CP p.14]; together they give r<sub>d</sub> and hence H₀ = 68.51 ± 0.58 [CW26 p.8–9].<br><b>Curve:</b> linear-theory ΛCDM correlation function computed from the CAMB matter power spectrum (Planck 2018 parameters), lightly smoothed. Real survey data are noisier and the bump is broadened by galaxy motions. In r²ξ the peak sits at ≈ 150 Mpc, close to r<sub>d</sub> = 147 Mpc.<br><b>Keep for Thursday:</b> the “inverse distance ladder” uses BAO anchored to r<sub>d</sub> to calibrate supernovae from the top down, giving M<sub>B</sub> ≈ −19.4.</aside>
+  </section>
+
+  <!-- 9 ─────────────────────────────────────────────── How big is the gap -->
+  <section class="slide" id="sigma" data-name="How big is the gap? n-sigma">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="Two probability curves for H0: early 67.19 plus or minus 0.38 and local 73.50 plus or minus 0.81, separated by 6.31">
+      <!--SVG:sigma-->
+    </svg>
+    <div class="abs" data-step="2" style="left:1250px;top:150px;width:620px">
+      <div class="eq" style="font-size:48px" data-tex="n_\sigma = \frac{|\warm{\Delta}|}{\sqrt{\sigma_1^2 + \sigma_2^2}} = \frac{6.31}{0.89} = \warm{7.1}"></div>
+    </div>
+    <aside class="notes" data-step="0"><b>Say:</b> Now put the best of each side together. Red: early universe, Planck + ACT + SPT, 67.19 ± 0.38. Blue: the local distance network, 73.50 ± 0.81. Each curve shows where the true value probably lies.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> The gap between them is 6.31.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Divide the gap by the combined uncertainty (add the errors in quadrature) and you get 7.1 standard deviations. By chance alone that essentially never happens.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> That's why papers quote different numbers, 4.2σ, 5σ, 7σ: they compare different pairs. Always say which two numbers you're comparing. And notice the bottom row: Freedman's value sits only 1.5σ from Planck. That's tomorrow.</aside>
+    <aside class="notes"><b>Understand it.</b> n<sub>σ</sub> = |H<sub>late</sub> − H<sub>early</sub>| / √(σ²<sub>late</sub> + σ²<sub>early</sub>). It reproduces every number in the papers [guide §7]: R20 73.2 ± 1.3 vs Planck 67.27 ± 0.60 → 4.1σ (“4.2σ”, DV21 p.12); SH0ES 2022 73.04 ± 1.04 vs 67.27 ± 0.60 → 4.8σ (“5σ”, CW26 p.3); H0DN 73.50 ± 0.81 vs SPA 67.19 ± 0.38 → 7.1σ (CW26 p.3); CCHP 70.39 ± 1.9 vs Planck 67.4 ± 0.5 → 1.5σ.<br><b>Watch out.</b> 5σ (about 1 in 3.5 million by chance) is the usual discovery threshold, but it only means “not a statistical fluke”. It does not rule out a systematic error. A “reduced tension” in a new model often comes from bigger error bars rather than a shifted central value [DV21 p.3, p.85].</aside>
+  </section>
+
+  <!-- 10 ────────────────────────────────────────────── Age check -->
+  <section class="slide" id="age" data-name="What 73 would mean for the age of the universe">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="Age of the universe against H0 at fixed matter density: 13.80 billion years at 67.4 and 13.31 at 73">
+      <!--SVG:age-->
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> One consequence you can feel. Keep the CMB's matter density and ask how old the universe is for each H₀. At 67.4: 13.8 billion years.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> At 73: 13.3 billion years. A faster expansion means less time to get here.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> The oldest stars are about 13 billion years old, so 73 still works, but it's getting tight. Age is one more cross-check any solution has to respect.</aside>
+    <aside class="notes"><b>Understand it.</b> H₀t₀ = ∫₀^∞ dz / [(1+z)E(z)] [PDG-BB eq 22.29]. For Ω<sub>Λ</sub> = 0.685, H₀t₀ = 0.951, so t₀ = 0.951 × 14.5 Gyr ≈ 13.8 Gyr [guide §2]. Curve computed with CAMB at fixed ω<sub>b</sub>, ω<sub>c</sub>: 13.80 Gyr at 67.36 and 13.31 Gyr at 73.0, matching the guide’s ≈ 13.3 [calc]. Oldest stars ≈ 13 Gyr (guide §18).<br><b>History:</b> Hubble’s original H₀ ≈ 500 implied a universe ≈ 2 billion years old, younger than Earth. That was the “first Hubble tension” [CW26 p.2]. More on that tomorrow.</aside>
+  </section>
+
+  <!-- 11 ────────────────────────────────────────────── Close -->
+  <section class="slide" id="close" data-name="Summary and tomorrow">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="The H0 axis: early universe 67.19 and local 73.50, 7.1 sigma apart">
+      <!--SVG:close-->
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> So now both numbers are explained. Early: an angle on the CMB plus the standard model gives 67. Late: a ladder of distances gives 73. They're 7 standard deviations apart.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Two possibilities. Either one of the measurements has a hidden error, which is tomorrow, or the standard model is missing something, which is Thursday.</aside>
+    <aside class="notes"><b>Three sentences to have ready.</b> (1) “The CMB doesn’t measure H₀. It measures an angle, and ΛCDM converts that angle into H₀.” (2) The ruler r<sub>s</sub> depends only on early physics; the distance D<sub>M</sub> only on later expansion; the CMB measures their ratio to 0.03%. (3) Three independent CMB telescopes and CMB-free BAO + BBN all give 67–68.5.</aside>
+  </section>
+
+  <!-- 12 ────────────────────────────────────────────── References -->
+  <section class="slide" id="references" data-name="References and credits" data-transition="fade">
+    <div class="references">
+      <p><b>Course sources.</b> Cai &amp; Wang 2026, arXiv:2606.20434 (CW26). Di Valentino et al. 2021, CQG 38, 153001 (DV21). PDG Reviews 22 and 25 (2025). Ord, “The edges of our universe”. Presenter’s study guide (Oct 2026), sections 2, 4, 5, 7, 9.</p>
+      <p><b>Measurements.</b> Planck Collaboration 2020, A&amp;A 641, A6. Louis et al. (ACT DR6) 2025, JCAP 11, 062. Camphuis et al. (SPT-3G) 2026, PRD 113, 083504. DESI Collaboration 2025, PRD 112, 083515 (DR2), and arXiv:2607.27410 (Ly-α). H0DN Collaboration 2026, A&amp;A 708, A166. Freedman et al. 2025, ApJ 985, 203.</p>
+      <p><b>CMB maps (slide 1):</b> Planck Collaboration 2020, “Planck 2018 results. I. Overview and the cosmological legacy of Planck”, A&amp;A 641, A1, arXiv:1807.06205: Fig. 6 (2018 SMICA temperature map, white background replaced by the slide colour) and Fig. 7 (10° × 10° patch at the south ecliptic pole, 20′ smoothing). © ESA and the Planck Collaboration. The square marking the patch was added by the author.</p>
+      <p><b>Reproduced figure (slide 7):</b> Cai &amp; Wang 2026, “The Hubble tension: A decade review”, arXiv:2606.20434, Fig. 1 (early-universe H₀ measurements), shown unaltered for classroom use; taken from the presenter’s study guide.</p>
+      <p><b>Computed curves:</b> θ<sub>*</sub>(H₀) and age(H₀) on slides 5 and 10 from CAMB at fixed ω<sub>b</sub>, ω<sub>c</sub>; BAO correlation function on slide 8 from the CAMB linear matter power spectrum (z = 0), smoothed with exp(−(6 Mpc·k)²).</p>
+      <p><b>Manim (author’s own, v0.22.1):</b> a sound wave in the early plasma, schematic 2D (scenes/soundwave.py); the CMB angle θ<sub>*</sub> = r<sub>s</sub>/D<sub>M</sub>, angles exaggerated (scenes/angle.py).</p>
+      <p>Typeset with KaTeX (MIT). Set in Fira Sans (OFL 1.1). Talk engine from the immersive-science-talks skill. Prepared with AI assistance (Claude); cite AI use per the course policy.</p>
+    </div>
+  </section>
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var K = HT.c();
+  /* ------------------------------------------ slide 5: theta*(H0) slider (CAMB grid) */
+  (function () {
+    var G = <!--SVG:thetagrid-->;
+    var ctx, slider, o = {};
+    var X0 = 200, X1 = 1200, Y0 = 860, Y1 = 200, HMIN = 55, HMAX = 85, TMIN = 1.00, TMAX = 1.10, MEAS = 1.0411, ERR = 0.0003;
+    var px = function (h) { return X0 + (X1 - X0) * (h - HMIN) / (HMAX - HMIN); };
+    var py = function (t) { return Y0 - (Y0 - Y1) * (t - TMIN) / (TMAX - TMIN); };
+    function theta(h) {
+      for (var i = 0; i < G.length - 1; i++) if (h <= G[i + 1][0]) {
+        var u = (h - G[i][0]) / (G[i + 1][0] - G[i][0]); return G[i][1] * (1 - u) + G[i + 1][1] * u;
+      }
+      return G[G.length - 1][1];
+    }
+    function draw() {
+      var h = +slider.value, t = theta(h), ns = Math.abs(t - MEAS) / ERR;
+      o.h.textContent = h.toFixed(1); o.p.textContent = t.toFixed(4);
+      o.s.textContent = ns < 1 ? "agrees" : Math.round(ns) + "σ";
+      ctx.clearRect(0, 0, 1920, 1080);
+      [1.00, 1.02, 1.04, 1.06, 1.08, 1.10].forEach(function (v) {
+        HT.line(ctx, X0, py(v), X1, py(v), K.rule, 1.5); HT.text(ctx, v.toFixed(2), X0 - 18, py(v) + 9, { align: "right" });
+      });
+      [55, 60, 65, 70, 75, 80, 85].forEach(function (v) { HT.text(ctx, String(v), px(v), Y0 + 44, { align: "center" }); });
+      HT.line(ctx, X0, Y0, X1, Y0, K.muted, 3); HT.line(ctx, X0, Y0, X0, Y1, K.muted, 3);
+      HT.text(ctx, "H₀ (km/s per Mpc)", (X0 + X1) / 2, Y0 + 92, { align: "center" });
+      HT.text(ctx, "100 θ*", X0, Y1 - 30);
+      // Planck line (band thinner than the line)
+      HT.line(ctx, X0, py(MEAS), X1, py(MEAS), K.warm, 5);
+      HT.text(ctx, "Planck", X1 - 10, py(MEAS) + 44, { align: "right", color: K.warm, size: 30 });
+      // curve
+      ctx.strokeStyle = K.rose; ctx.lineWidth = 5; ctx.beginPath();
+      for (var hh = HMIN; hh <= HMAX + 1e-9; hh += 0.25) { var X = px(hh), Y = py(theta(hh)); hh === HMIN ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y); }
+      ctx.stroke();
+      HT.text(ctx, "ΛCDM", px(80), py(theta(80)) - 28, { align: "center", color: K.rose, size: 30 });
+      // marker
+      HT.line(ctx, px(h), Y0, px(h), py(t), K.ink, 2, [8, 8]);
+      ctx.fillStyle = K.ink; ctx.beginPath(); ctx.arc(px(h), py(t), 12, 0, 2 * Math.PI); ctx.fill();
+    }
+    Talk.define("theta-h0", {
+      steps: 0,
+      enter: function (c) {
+        ctx = HT.prep(c.slide.querySelector("canvas"));
+        slider = c.slide.querySelector("#th-slider");
+        o.h = c.slide.querySelector("#th-h0"); o.p = c.slide.querySelector("#th-pred"); o.s = c.slide.querySelector("#th-sig");
+        slider.oninput = draw;
+        HT.afterFonts(function () {
+          if (c.dir === "forward" && c.step === 0) Talk.sweep(slider, { from: 58, pauseAt: 67.4, to: 73.0, duration: 3600, hold: 1400 });
+          else { slider.value = 73.0; draw(); }
+        });
+      },
+      update: function () { draw(); }
+    });
+  })();
+})();
+</script>
+</body>
+</html>

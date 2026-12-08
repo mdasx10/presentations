@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hubble tension, Day 4: explanation 2, new physics?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Built from src/index.src.html by ../build/build_day4.py (generated SVG plots). Edit the source, then rebuild. -->
+<link rel="stylesheet" href="lib/talk.css">
+<script src="lib/katex/katex.min.js"></script>
+<script src="media/manim/RulerShrink/manifest.js"></script>
+<script src="lib/manim-steps.js"></script>
+<script src="lib/talk.js"></script>
+<script src="lib/hubble.js"></script>
+<style>
+  svg.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  canvas.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .abs { position: absolute; }
+  .readout { font-size: 60px; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.1; }
+  .readout.warm { color: var(--warm); }
+  input[type=range] { width: 100%; accent-color: var(--warm); }
+  .rows { position: absolute; display: grid; column-gap: 46px; row-gap: 40px; align-items: center; }
+  .rows .eq .katex-display, .rows .eq .katex-display > .katex { text-align: left; }
+  #derivation .rows { left: 130px; top: 120px; grid-template-columns: 1120px 520px; }
+  #derivation .eq { font-size: 48px; }
+  #price .rows { left: 130px; top: 150px; grid-template-columns: 980px; }
+  #price .eq { font-size: 46px; }
+  #ede .panel { left: 1340px; top: 190px; width: 470px; }
+  #ede .panel .label { margin-top: 30px; }
+  #rules ol { position: absolute; left: 200px; top: 330px; width: 1520px; font-size: 46px; line-height: 1.3;
+              columns: 2; column-gap: 90px; margin: 0; padding-left: 40px; }
+  #rules li { margin-bottom: 26px; break-inside: avoid; }
+  #rules li::marker { color: var(--warm); }
+  img.paper { position: absolute; background: #fff; border-radius: 6px; }
+  .credit { position: absolute; right: 40px; bottom: 30px; font-size: 24px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 ─────────────────────────────────────────────── What has to change (Manim) -->
+  <section class="slide" id="ruler" data-name="What new physics would have to do">
+    <figure class="manim-clip" data-manim-clip="RulerShrink" data-steps-from="1" style="left:0;top:0;width:1920px;height:1080px"></figure>
+    <aside class="notes" data-step="0"><b>Say:</b> Yesterday: no measurement error big enough has been found. So suppose both measurements are right. What would have to be different about the universe? Back to Tuesday's picture: the measured angle, the ruler, the distance to the CMB.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Suppose the true H₀ is 73 and nothing else changes about the later expansion. Then everything is 8% closer, including the CMB sphere. Our ruler, unchanged, would now look too big: the angle wouldn't match what Planck measures.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> The only way to keep the measured angle is a shorter ruler: about 7% shorter, 134 Mpc instead of 144.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> That gives a simple rule: H₀ times the sound horizon is fixed by the data. Raise one, and you must lower the other.</aside>
+    <aside class="notes"><b>Understand it.</b> With the late-time shape E(z) unchanged, D<sub>M</sub> = (c/H₀)·d<sub>M</sub> scales as 1/H₀: 13,870 × 67.4/73 ≈ 12,810 Mpc [calc]. To keep θ<sub>*</sub> = r<sub>s</sub>/D<sub>M</sub>, r<sub>s</sub> must scale the same way. 144.4 × 67.4/73 ≈ 133 Mpc. The guide’s numerical check (Ω<sub>m</sub> fixed by BAO/SNe) says r<sub>s</sub> must drop by 7.3% to ≈ 134 Mpc [guide §12.1; Appendix A]. For the BAO ruler: r<sub>d</sub> 147 → 147 × 67.4/73 ≈ 136 Mpc (DV21 says ≈ 137) [DV21 p.19].<br>The angles in the drawing are exaggerated (real θ<sub>*</sub> = 0.6°). The 8% change in distance is drawn to scale relative to the arc.</aside>
+  </section>
+
+  <!-- 2 ─────────────────────────────────────────────── Derivation -->
+  <section class="slide" id="derivation" data-name="The same gap, three ways">
+    <img class="paper" src="media/cw26_fig3_master.png" alt="Cai and Wang 2026, Figure 3: H(z) against redshift; the CMB-calibrated LambdaCDM line lands at H0 = 67, the Cepheid plus supernova line at 73; the same mismatch appears as a sound-horizon tension (147 vs 136 Mpc) and a supernova absolute-magnitude tension (-19.4 vs -19.2)" style="left:259px;top:40px;height:1000px">
+    <div class="credit">Cai &amp; Wang 2026, Fig. 3</div>
+    <aside class="notes" data-step="0"><b>Say:</b> This one figure, from the Cai &amp; Wang review, sums up the whole week. Across is redshift: today on the left, the CMB at z ≈ 1,000 in the middle, the first three minutes on the right. Up is the expansion rate. The red line starts from the CMB and runs forward with ΛCDM: it lands at 67 today. The blue line comes up the distance ladder: 73. The same gap shows up three ways, in the orange circles. At the left it's the H₀ tension, 67 vs 73. In the middle it's the sound horizon: to get 73 the ruler would have to be 136 Mpc, not 147. And near us it's the supernova brightness, −19.2 vs −19.4. Any solution has to fix all three at once.</aside>
+    <aside class="notes"><b>The rule behind it.</b> θ<sub>*</sub> = r<sub>s</sub>/D<sub>M</sub> = H₀ r<sub>s</sub> / (c × d<sub>M</sub>), with d<sub>M</sub> = ∫ dz/E a pure number [guide §12.1]. An early-only fix leaves E(z) after recombination alone, so d<sub>M</sub> is fixed, H₀ r<sub>s</sub> is constant, and so is H₀ r<sub>d</sub>, which BAO measure [CW26 p.18–19]. For 73: r<sub>d</sub> = 147 × 67.4/73 ≈ 136 Mpc, about 7–8% smaller than ΛCDM predicts (DV21 says ≈ 137) [DV21 p.19].<br><b>Two levers to shrink r<sub>s</sub> = ∫ c<sub>s</sub> dz / H:</b> (1) make H bigger before recombination (early dark energy, extra radiation); (2) make recombination earlier (a heavier electron, primordial magnetic fields) [CW26 p.20–21]. <b>The other end</b>: keep r<sub>s</sub> and change E(z) after recombination, which runs into the M<sub>B</sub> circle on the left (slides 5–6).<br><b>Reading the figure</b> [CW26 Fig. 3, p.18; guide §12, p.11]: green dashed lines mark where M<sub>B</sub> (z ≈ 0.01) and r<sub>s</sub> (z ≈ 1,100) are set; “M = R” is matter–radiation equality; BBN at z ∼ 10⁸.</aside>
+  </section>
+
+  <!-- 3 ─────────────────────────────────────────────── EDE toy slider -->
+  <section class="slide" id="ede" data-name="Early dark energy (toy model)">
+    <canvas class="full" width="3840" height="2160" aria-label="Fraction of the universe's energy in early dark energy against redshift, peaking near z = 3500 before recombination"></canvas>
+    <div class="abs panel">
+      <label class="label ink" for="ede-slider">EDE peak</label>
+      <div class="readout warm" id="ede-f">22%</div>
+      <input id="ede-slider" type="range" min="0" max="0.30" step="0.002" value="0.22">
+      <div class="label">r<sub>s</sub></div>
+      <div class="readout" id="ede-rs">134.1 Mpc</div>
+      <div class="label">H₀</div>
+      <div class="readout" id="ede-h0">72.6</div>
+    </div>
+    <div class="credit">toy model</div>
+    <aside class="notes" data-step="0"><b>Say:</b> The most popular early fix: early dark energy. A new field that briefly holds about a tenth of the universe's energy, a few thousand years before recombination, then fades away fast. More energy means faster expansion, which means a shorter sound horizon. <i>(Slider sweeps: pauses at 10%, ends at 22%.)</i> At 10% the ruler shrinks enough for H₀ ≈ 70. To reach 73 you need about 22%.</aside>
+    <aside class="notes" data-step="0"><b>Say:</b> So early dark energy can move the prediction toward 73, but a ~10% boost gets only about halfway. And as we'll see, the extra energy has side effects.</aside>
+    <aside class="notes"><b>Understand it.</b> EDE: a scalar field frozen by Hubble friction acts like a mini cosmological constant, reaches ≈ 10% of the total energy around z ≈ 3,000–5,000, then decays faster than radiation [CW26 p.21–24; DV21 p.21–28]. Problems: fine-tuning, and a coincidence (why right at matter–radiation equality, z ≈ 3,400?). It needs more dark matter, so S<sub>8</sub> goes up. It pushes n<sub>s</sub> toward 1. The CMB damping tail (SPT, Planck) and DESI + lensing show no evidence for it. Still the most developed, “least bad” option.<br><b>This slider is a toy, computed in the browser:</b> extra energy density ρ<sub>EDE</sub> ∝ 2/(1 + (a/a<sub>c</sub>)<sup>4.5</sup>) with z<sub>c</sub> = 3,500 and peak fraction f, added to ΛCDM (Planck ω<sub>b</sub>, ω<sub>c</sub>). It recomputes r<sub>s</sub> = ∫c<sub>s</sub>dz/H and applies H₀r<sub>s</sub> = const from 67.4 and 144.3 Mpc. It holds every other parameter fixed, while real fits re-adjust ω<sub>c</sub>, n<sub>s</sub> and others. Toy results: f = 10% gives H₀ ≈ 69.7; f ≈ 22% gives ≈ 73. The realistic statement: with current data, the best EDE models reach ≈ 70 (H0 World Cup 2026, slide 7).</aside>
+  </section>
+
+  <!-- 4 ─────────────────────────────────────────────── The price of early fixes -->
+  <section class="slide" id="price" data-name="The price of early fixes">
+    <img class="paper" src="media/cw26_fig4_early.png" alt="Cai and Wang 2026, Figure 4: an early dark energy bump before recombination shrinks the sound horizon; arrows show the cost: the primordial spectrum must change (n_s to 1) and the late universe (S8 and growth-index tensions)" style="left:263px;top:50px;height:980px">
+    <div class="credit">Cai &amp; Wang 2026, Fig. 4</div>
+    <aside class="notes" data-step="0"><b>Say:</b> Here's what an early fix costs, in the review's own figure. The dashed red line is the expansion rate with an early-dark-energy bump just before the CMB: that bump shrinks the ruler to 136 and lifts the prediction to 73 on the left. But follow the arrows. To keep fitting the CMB, the primordial ripples must change: n<sub>s</sub> goes to about 1. And because the dark matter density has to rise by about 17%, matter clumps more: the S<sub>8</sub> and growth problems at the bottom. The simplest early fix, extra radiation, is already ruled out: it needs about 4 neutrino-like species and ACT measures 2.86 ± 0.13.</aside>
+    <aside class="notes"><b>Understand it.</b> S<sub>8</sub> no-go, model-independent [CW26 p.22–23]: BAO/SNe fix Ω<sub>m</sub> = ω<sub>m</sub>/h², so raising h from 0.674 to 0.73 forces ω<sub>c</sub> up by (0.73/0.674)² = 1.17 [calc]. More clustering, higher S<sub>8</sub> = σ<sub>8</sub>(Ω<sub>m</sub>/0.3)<sup>1/2</sup>, from background geometry alone. The old S<sub>8</sub> tension has largely faded (KiDS-Legacy 0.815, 0.73σ from Planck; PDG: “essentially disappeared”) [CW26 p.23; PDG-CP p.13], but early fixes push it back up. Spectral index: δn<sub>s</sub> ≈ 0.4 δH₀/H₀, so a 9% rise takes n<sub>s</sub> from 0.965 to ≈ 1.0 (Harrison–Zeldovich) [CW26 p.24]. γ is the growth index of structure. N<sub>eff</sub>: standard model 3.044; ACT DR6 2.86 ± 0.13; a full fix needs ≈ 3.95 [CW26 p.21; DV21 p.44]. Lever 2: a varying electron mass is the best recombination option but not clean; varying α alone is strongly disfavoured [CW26 p.20–21].</aside>
+  </section>
+
+  <!-- 5 ─────────────────────────────────────────────── Late fixes: the M_B lock -->
+  <section class="slide" id="mb-lock" data-name="Late fixes: the same supernovae, two calibrations">
+    <canvas class="full" width="3840" height="2160" aria-label="The simulated supernova Hubble diagram from Day 1 with two distance scales: one calibrated by Cepheids (H0 73), one by BAO and the sound horizon (H0 67)"></canvas>
+    <aside class="notes" data-step="0"><b>Say:</b> Now the other end of the timeline: late fixes, changing dark energy after recombination. Here are Monday's supernovae again. Remember: the supernovae only fix this line in redshift. Their distance scale depends on how bright they truly are.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> Calibrate them from below, with parallax and Cepheids: M<sub>B</sub> = −19.25, and that distance scale gives H₀ = 73.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> Or calibrate them from above, the inverse distance ladder: take the sound horizon from early-universe physics, use BAO to get absolute distances to galaxies at redshift 0.3 to 2, and step down to the same supernovae. That gives M<sub>B</sub> ≈ −19.4 and H₀ ≈ 67. Same supernovae, two calibrations, 0.18 magnitudes apart.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> So the Hubble tension is really a tension about how bright these supernovae are. Changing dark energy smoothly doesn't change how bright supernovae are. A late fix would have to make nearby supernovae look brighter than identical ones a bit farther away.</aside>
+    <aside class="notes"><b>Understand it.</b> “SH0ES doesn’t really measure H₀. It calibrates how bright supernovae are, and that calibration disagrees with the one coming down from the CMB by 0.2 magnitudes” [guide §17]. Inverse distance ladder: r<sub>d</sub> from early physics → BAO absolute distances at z ≈ 0.3–2 → calibrate SNe → step down to z = 0: H₀ ≈ 67.6–68.5, M<sub>B</sub> ≈ −19.4 [PDG-CP p.9; CW26 p.28–29]. Both ladders agree on the intercept a<sub>B</sub> of the Hubble diagram [CW26 p.25–28].<br><b>Plot:</b> the same simulated supernovae as Day 1 slide 10. The cool distance scale uses M<sub>B</sub> = −19.253 (H₀ = 73.0); the rose scale uses M<sub>B</sub> = −19.43 (H₀ = 67.3). 5 log₁₀(73.04/67.27) = 0.18 mag [calc].</aside>
+  </section>
+
+  <!-- 6 ─────────────────────────────────────────────── How much room -->
+  <section class="slide" id="room" data-name="How much room a late fix has">
+    <img class="paper" src="media/cw26_fig5_late.png" alt="Cai and Wang 2026, Figure 5: a phantom dark-energy transition tries to connect the local supernova calibration -19.2 to the inverse-ladder value -19.4; BAO and cosmic chronometers pin the intercept, leaving almost no room" style="left:268px;top:40px;height:1000px">
+    <div class="credit">Cai &amp; Wang 2026, Fig. 5</div>
+    <aside class="notes" data-step="0"><b>Say:</b> The review's version of the late-fix problem. The blue line is a late fix: a sudden “phantom” change in dark energy that tries to bend the curve from the inverse ladder's −19.4 up to the Cepheids' −19.2 near us. But BAO and the supernova curve pin down the line everywhere in between, so there's almost no room: you can reshape distances inside the supernova range by only about 0.6%, while the gap is about 9%. Fifteen times too little. The escape routes are strange: change the supernovae themselves, for example Newton's G shifting within the last 20 to 50 megaparsecs, or physics that isn't the same everywhere. And DESI's hint of evolving dark energy doesn't help: once the CMB fixes the ruler, it keeps H₀ at or below Planck.</aside>
+    <aside class="notes"><b>Understand it.</b> CW26 eq 3.6: allowed near/far distance change = (H₀ ladder / H₀ inverse ladder) × 10^((M<sub>B</sub> inverse − M<sub>B</sub> ladder)/5) − 1 ≈ (73/67) × 10^(−0.04) − 1 ≈ −0.6% [CW26 p.28; guide §12.2]. Phantom (w &lt; −1) dark energy: Planck alone allows a high H₀ only with huge error bars; adding BAO + SNe gives 68.3 (3.2σ) [DV21 p.31–32]. G-step: SN brightness tracks the Chandrasekhar mass ∝ G^(−3/2), so distant SNe would need to be ≈ 18% brighter (ΔM ≈ −0.18 mag); stellar, paleoclimate and fifth-force limits are disputed [CW26 p.26–27]. CC in the figure = cosmic chronometers (ages of old galaxies give H(z) directly).<br><b>DESI:</b> evolving dark energy (w₀ &gt; −1, w<sub>a</sub> &lt; 0) at 2.8–4.2σ in DR2 (2025), weaker since. It “does not by itself provide a late-Universe solution” [CW26 p.32–33]; DES calls the questions “unconnected” [arXiv:2511.07517].<br><b>Common mistake in papers:</b> testing a late model with a prior “H₀ = 73 ± 1” instead of the SH0ES M<sub>B</sub> calibration makes it look better than it is [CW26 p.27–28; DV21 p.20].</aside>
+  </section>
+
+  <!-- 7 ─────────────────────────────────────────────── Scoreboard -->
+  <section class="slide" id="scoreboard" data-name="The 2026 scoreboard: H0 World Cup">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="H0 axis: LambdaCDM prediction 67.2, local 73.5, the best new-physics models reach about 70">
+      <text x="260" y="140" font-size="32" fill="var(--muted)">H₀ World Cup 2026: 14 proposed fixes</text>
+<line x1="260" y1="470" x2="1660" y2="470" stroke="var(--muted)" stroke-width="3"/>
+<line x1="260.0" y1="470" x2="260.0" y2="482" stroke="var(--muted)" stroke-width="3"/>
+<text x="260.0" y="512" fill="var(--muted)" font-size="26" text-anchor="middle">64</text>
+<line x1="493.3" y1="470" x2="493.3" y2="482" stroke="var(--muted)" stroke-width="3"/>
+<text x="493.3" y="512" fill="var(--muted)" font-size="26" text-anchor="middle">66</text>
+<line x1="726.7" y1="470" x2="726.7" y2="482" stroke="var(--muted)" stroke-width="3"/>
+<text x="726.7" y="512" fill="var(--muted)" font-size="26" text-anchor="middle">68</text>
+<line x1="960.0" y1="470" x2="960.0" y2="482" stroke="var(--muted)" stroke-width="3"/>
+<text x="960.0" y="512" fill="var(--muted)" font-size="26" text-anchor="middle">70</text>
+<line x1="1193.3" y1="470" x2="1193.3" y2="482" stroke="var(--muted)" stroke-width="3"/>
+<text x="1193.3" y="512" fill="var(--muted)" font-size="26" text-anchor="middle">72</text>
+<line x1="1426.7" y1="470" x2="1426.7" y2="482" stroke="var(--muted)" stroke-width="3"/>
+<text x="1426.7" y="512" fill="var(--muted)" font-size="26" text-anchor="middle">74</text>
+<line x1="1660.0" y1="470" x2="1660.0" y2="482" stroke="var(--muted)" stroke-width="3"/>
+<text x="1660.0" y="512" fill="var(--muted)" font-size="26" text-anchor="middle">76</text>
+<text x="960.0" y="550" fill="var(--muted)" font-size="26" text-anchor="middle">H₀  (km/s per Mpc)</text>
+<line x1="587.8" y1="360" x2="676.5" y2="360" stroke="var(--rose)" stroke-width="6" stroke-linecap="round"/>
+<line x1="587.8" y1="349.0" x2="587.8" y2="371.0" stroke="var(--rose)" stroke-width="5"/>
+<line x1="676.5" y1="349.0" x2="676.5" y2="371.0" stroke="var(--rose)" stroke-width="5"/>
+<circle cx="632.2" cy="360" r="15" fill="var(--rose)"/><text x="632" y="320" font-size="34" fill="var(--rose)" text-anchor="middle">ΛCDM 67.2</text>
+<line x1="1273.8" y1="360" x2="1462.8" y2="360" stroke="var(--cool)" stroke-width="6" stroke-linecap="round"/>
+<line x1="1273.8" y1="349.0" x2="1273.8" y2="371.0" stroke="var(--cool)" stroke-width="5"/>
+<line x1="1462.8" y1="349.0" x2="1462.8" y2="371.0" stroke="var(--cool)" stroke-width="5"/>
+<circle cx="1368.3" cy="360" r="15" fill="var(--cool)"/><text x="1368" y="320" font-size="34" fill="var(--cool)" text-anchor="middle">local 73.5</text>
+<g data-step="1"><path d="M680.0 290 C 785.0 210, 878.3 210, 960.0 280" fill="none" stroke="var(--warm)" stroke-width="5"/><path d="M954.0 260 L964.0 286 L978.0 262" fill="none" stroke="var(--warm)" stroke-width="5"/><circle cx="960.0" cy="360" r="15" fill="var(--warm)"/><text x="820" y="192" font-size="32" fill="var(--warm)" text-anchor="middle">best: ≈ 70</text></g>
+<g data-step="1"><text x="260" y="680" font-size="34" fill="var(--ink)">early dark energy, early modified gravity</text><text x="1660" y="680" font-size="34" fill="var(--warm)" text-anchor="end">≈ 70 (2.5–3.6σ short)</text></g>
+<g data-step="2"><text x="260" y="750" font-size="34" fill="var(--ink)">heavier electron</text><text x="1660" y="750" font-size="34" fill="var(--ink)" text-anchor="end">in between</text></g>
+<g data-step="2"><text x="260" y="820" font-size="34" fill="var(--ink)">extra radiation, late-time only</text><text x="1660" y="820" font-size="34" fill="var(--muted)" text-anchor="end">no better than ΛCDM</text></g>
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> In July 2026 a group of theorists ran an “H₀ World Cup”: 14 proposed fixes, each tested against all the current CMB, BAO and supernova data. Here's the starting gap.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> The winners, early dark energy and early modified gravity, move the prediction to about 70. That still leaves 2.5 to 3.6 standard deviations.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> A heavier electron lands in the middle. Extra radiation and late-time-only changes do no better than the standard model.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> No model fully resolves it. The field is now trying combinations: early dark energy plus something that fixes its side effects.</aside>
+    <aside class="notes"><b>Understand it.</b> Schoeneberg, Poulin, Lesgourgues et al. 2026, “H0 World Cup” [arXiv:2607.13282]: 14 fixes vs current ACT/SPT/Planck + BAO + SN data; none fully resolves the tension; the best (EDE, early modified gravity) move H₀ to ≈ 70, leaving 2.5–3.6σ; varying m<sub>e</sub> in the middle; extra radiation and late-time-only changes don’t beat ΛCDM [guide §13.4]. DV21’s 2021 verdict after sorting 100+ models: “no specific proposal makes a strong case” [DV21 p.3, p.85].<br><b>Where the field is heading</b> [CW26 p.34–48]: EDE + late dynamical dark energy; EDE + decaying dark matter (to cure EDE’s S<sub>8</sub> cost); unified scalar fields; interacting dark sectors. CW26’s own proposal is a “chameleon” dark energy stronger in dense regions, which predicts that H₀ measured with higher-redshift data comes out lower. Present that as their hypothesis, not consensus.<br><b>Interacting dark energy</b> (if asked): dark matter decaying into dark energy; one sign helps H₀ but hurts S<sub>8</sub>, the other the reverse; at most ≈ 2σ evidence [CW26 p.38–41].</aside>
+  </section>
+
+  <!-- 8 ─────────────────────────────────────────────── The rules a real fix must pass -->
+  <section class="slide" id="rules" data-name="What a real solution must do">
+    <ol>
+      <li>fit the whole CMB</li>
+      <li>match BAO: smaller r<sub>d</sub></li>
+      <li data-step="1">match the supernovae and M<sub>B</sub></li>
+      <li data-step="1">don't worsen S<sub>8</sub></li>
+      <li data-step="2">shift the central value</li>
+      <li data-step="2">earn its extra parameters</li>
+      <li data-step="3">physically motivated</li>
+      <li data-step="3">testable</li>
+    </ol>
+    <aside class="notes" data-step="0"><b>Say:</b> So, the checklist any real solution must pass. It must fit all of the CMB, not just θ<sub>*</sub>, without sneaking in “H₀ = 73” as an assumption. And it must match BAO, which means shrinking the ruler too.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> It must match the supernovae, including their calibration, and not make the clumpiness problem worse.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> It has to actually move the predicted value, not just make the error bars so wide the tension looks smaller. And adding parameters always improves a fit a bit, so the improvement has to be worth the extra complexity.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> Finally, it should have a physical motivation and make predictions. So far, no model ticks every box.</aside>
+    <aside class="notes"><b>Understand it.</b> Checklist from DV21 §15 and CW26 §3–4 [guide §13]. Item 5: a “reduced tension” often comes from bigger error bars, not a shifted central value. Item 1: many papers bake the SH0ES value in as a prior, which biases them toward success [DV21 p.3, p.85]. Item 6: Bayesian evidence and similar criteria penalize extra free parameters.</aside>
+  </section>
+
+  <!-- 9 ─────────────────────────────────────────────── What will decide it -->
+  <section class="slide" id="deciders" data-name="What will decide it">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="Current percentage precision of H0 methods on a log scale, with a line at 1.7 percent where an independent referee could decide alone">
+      <text x="640" y="230" font-size="28" fill="var(--muted)">today's uncertainty on H₀ (percent, log scale)</text>
+<g data-step="1"><line x1="1077.8" y1="280" x2="1077.8" y2="804" stroke="var(--warm)" stroke-width="4" stroke-dasharray="12 8"/><text x="1089.8" y="290" font-size="28" fill="var(--warm)">1.7%: decisive on its own</text></g>
+<text x="610" y="342" font-size="30" fill="var(--ink)" text-anchor="end">CMB: Planck + ACT + SPT</text><rect x="640" y="310" width="162.0" height="40" rx="5" fill="var(--rose)" opacity="0.85"/><text x="816.0" y="341" font-size="28" fill="var(--rose)" stroke="#111" stroke-width="8" paint-order="stroke">0.57%</text>
+<text x="610" y="426" font-size="30" fill="var(--ink)" text-anchor="end">H0DN local network</text><rect x="640" y="394" width="327.9" height="40" rx="5" fill="var(--cool)" opacity="0.85"/><text x="981.9" y="425" font-size="28" fill="var(--cool)" stroke="#111" stroke-width="8" paint-order="stroke">1.1%</text>
+<text x="610" y="510" font-size="30" fill="var(--ink)" text-anchor="end">SH0ES 2022</text><rect x="640" y="478" width="392.4" height="40" rx="5" fill="var(--cool)" opacity="0.85"/><text x="1046.4" y="509" font-size="28" fill="var(--cool)" stroke="#111" stroke-width="8" paint-order="stroke">1.42%</text>
+<text x="610" y="594" font-size="30" fill="var(--ink)" text-anchor="end">lensing time delays (TDCOSMO)</text><rect x="640" y="562" width="605.2" height="40" rx="5" fill="var(--ink)" opacity="0.85"/><text x="1259.2" y="593" font-size="28" fill="var(--ink)" stroke="#111" stroke-width="8" paint-order="stroke">3.3%</text>
+<text x="610" y="678" font-size="30" fill="var(--ink)" text-anchor="end">water megamasers</text><rect x="640" y="646" width="660.0" height="40" rx="5" fill="var(--ink)" opacity="0.85"/><text x="1314.0" y="677" font-size="28" fill="var(--ink)" stroke="#111" stroke-width="8" paint-order="stroke">4.1%</text>
+<text x="610" y="762" font-size="30" fill="var(--ink)" text-anchor="end">gravitational-wave siren</text><rect x="640" y="730" width="970.0" height="40" rx="5" fill="var(--ink)" opacity="0.85"/><text x="1624.0" y="761" font-size="28" fill="var(--ink)" stroke="#111" stroke-width="8" paint-order="stroke">14%</text>
+<line x1="640" y1="804" x2="1700" y2="804" stroke="var(--muted)" stroke-width="3"/>
+<line x1="768.9" y1="804" x2="768.9" y2="816" stroke="var(--muted)" stroke-width="3"/><text x="768.9" y="848" font-size="26" fill="var(--muted)" text-anchor="middle">0.5%</text>
+<line x1="943.9" y1="804" x2="943.9" y2="816" stroke="var(--muted)" stroke-width="3"/><text x="943.9" y="848" font-size="26" fill="var(--muted)" text-anchor="middle">1%</text>
+<line x1="1118.8" y1="804" x2="1118.8" y2="816" stroke="var(--muted)" stroke-width="3"/><text x="1118.8" y="848" font-size="26" fill="var(--muted)" text-anchor="middle">2%</text>
+<line x1="1350.1" y1="804" x2="1350.1" y2="816" stroke="var(--muted)" stroke-width="3"/><text x="1350.1" y="848" font-size="26" fill="var(--muted)" text-anchor="middle">5%</text>
+<line x1="1525.1" y1="804" x2="1525.1" y2="816" stroke="var(--muted)" stroke-width="3"/><text x="1525.1" y="848" font-size="26" fill="var(--muted)" text-anchor="middle">10%</text>
+<line x1="1700.0" y1="804" x2="1700.0" y2="816" stroke="var(--muted)" stroke-width="3"/><text x="1700.0" y="848" font-size="26" fill="var(--muted)" text-anchor="middle">20%</text>
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> What will settle it? Look at precision. Here's the percent error of each method today. The two camps are at about 1%.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> A referee that uses neither Cepheids nor the early-universe model would need about 1.7% to decide between 67 and 73 by itself at 5σ. The independent methods aren't there yet: lensing is at 3.3%, gravitational waves at about 14%.</aside>
+    <aside class="notes" data-step="1"><b>Say:</b> That's changing. The Rubin Observatory and Euclid will find many more lensed quasars; LIGO's next run will catch more sirens; JWST keeps adding host galaxies; and new CMB experiments will test the early-universe physics directly. Within the next decade this should be decided.</aside>
+    <aside class="notes"><b>Understand it.</b> Percent errors [calc]: Planck+ACT+SPT 0.38/67.19 = 0.57%; H0DN 0.81/73.5 = 1.1%; SH0ES 1.04/73.04 = 1.4%; TDCOSMO 2026 ≈ 2.35/71.1 = 3.3%; megamasers 3.0/73.9 = 4.1%; GW170817 ≈ 10/70 ≈ 14%. Referee threshold: to be 5σ from one of 67 or 73 you need σ ≈ 6.3/5 ≈ 1.2 km/s/Mpc ≈ 1.7% [calc]. Future (2026–2030s) [guide §15]: more JWST Cepheid/TRGB/JAGB hosts; lensing time delays &lt; 2% (Rubin/LSST, Euclid); many more GW sirens (LIGO O5, then LISA/Taiji/TianQin); Simons Observatory and CMB-S4; DESI final data. As of Oct 2026: no DESI DR3, Euclid or Rubin H₀ result, and no credible claim that the tension is resolved [guide §15].</aside>
+  </section>
+
+  <!-- 10 ────────────────────────────────────────────── Close -->
+  <section class="slide" id="close" data-name="Where it stands">
+    <svg class="full" viewBox="0 0 1920 1080" aria-label="Final summary on the H0 axis">
+      <line x1="260" y1="620" x2="1660" y2="620" stroke="var(--muted)" stroke-width="3"/>
+<line x1="260.0" y1="620" x2="260.0" y2="632" stroke="var(--muted)" stroke-width="3"/>
+<text x="260.0" y="664" fill="var(--muted)" font-size="28" text-anchor="middle">64</text>
+<line x1="493.3" y1="620" x2="493.3" y2="632" stroke="var(--muted)" stroke-width="3"/>
+<text x="493.3" y="664" fill="var(--muted)" font-size="28" text-anchor="middle">66</text>
+<line x1="726.7" y1="620" x2="726.7" y2="632" stroke="var(--muted)" stroke-width="3"/>
+<text x="726.7" y="664" fill="var(--muted)" font-size="28" text-anchor="middle">68</text>
+<line x1="960.0" y1="620" x2="960.0" y2="632" stroke="var(--muted)" stroke-width="3"/>
+<text x="960.0" y="664" fill="var(--muted)" font-size="28" text-anchor="middle">70</text>
+<line x1="1193.3" y1="620" x2="1193.3" y2="632" stroke="var(--muted)" stroke-width="3"/>
+<text x="1193.3" y="664" fill="var(--muted)" font-size="28" text-anchor="middle">72</text>
+<line x1="1426.7" y1="620" x2="1426.7" y2="632" stroke="var(--muted)" stroke-width="3"/>
+<text x="1426.7" y="664" fill="var(--muted)" font-size="28" text-anchor="middle">74</text>
+<line x1="1660.0" y1="620" x2="1660.0" y2="632" stroke="var(--muted)" stroke-width="3"/>
+<text x="1660.0" y="664" fill="var(--muted)" font-size="28" text-anchor="middle">76</text>
+<text x="960.0" y="704" fill="var(--muted)" font-size="28" text-anchor="middle">H₀  (km/s per Mpc)</text>
+<line x1="587.8" y1="500" x2="676.5" y2="500" stroke="var(--rose)" stroke-width="6" stroke-linecap="round"/>
+<line x1="587.8" y1="489.0" x2="587.8" y2="511.0" stroke="var(--rose)" stroke-width="5"/>
+<line x1="676.5" y1="489.0" x2="676.5" y2="511.0" stroke="var(--rose)" stroke-width="5"/>
+<circle cx="632.2" cy="500" r="15" fill="var(--rose)"/>
+<text x="632" y="416" font-size="54" fill="var(--rose)" text-anchor="middle">67.2</text><text x="632" y="460" font-size="28" fill="var(--muted)" text-anchor="middle">CMB + ΛCDM</text>
+<line x1="783.8" y1="500" x2="1227.2" y2="500" stroke="var(--violet)" stroke-width="6" stroke-linecap="round"/>
+<line x1="783.8" y1="489.0" x2="783.8" y2="511.0" stroke="var(--violet)" stroke-width="5"/>
+<line x1="1227.2" y1="489.0" x2="1227.2" y2="511.0" stroke="var(--violet)" stroke-width="5"/>
+<circle cx="1005.5" cy="500" r="15" fill="var(--violet)"/>
+<text x="1006" y="416" font-size="54" fill="var(--violet)" text-anchor="middle">70.4</text><text x="1006" y="460" font-size="28" fill="var(--muted)" text-anchor="middle">red giants</text>
+<line x1="1273.8" y1="500" x2="1462.8" y2="500" stroke="var(--cool)" stroke-width="6" stroke-linecap="round"/>
+<line x1="1273.8" y1="489.0" x2="1273.8" y2="511.0" stroke="var(--cool)" stroke-width="5"/>
+<line x1="1462.8" y1="489.0" x2="1462.8" y2="511.0" stroke="var(--cool)" stroke-width="5"/>
+<circle cx="1368.3" cy="500" r="15" fill="var(--cool)"/>
+<text x="1368" y="416" font-size="54" fill="var(--cool)" text-anchor="middle">73.5</text><text x="1368" y="460" font-size="28" fill="var(--muted)" text-anchor="middle">distance ladder</text>
+<path d="M656.7 530 Q 808.3 570, 948.3 532" fill="none" stroke="var(--warm)" stroke-width="4"/><text x="808.3" y="582" font-size="28" fill="var(--warm)" text-anchor="middle" dy="18">best new physics ≈ 70</text>
+    </svg>
+    <aside class="notes" data-step="0"><b>Say:</b> Four days in one picture. The early-universe prediction, 67. The local measurement, 73. Freedman's red giants at 70. The best new physics gets the prediction to about 70.</aside>
+    <aside class="notes" data-step="0"><b>Say (closing sentence):</b> Every early-universe probe gives H₀ ≈ 67–68.5. The local distance network gives 73.5 ± 0.8, about 7σ apart. The main live dispute is whether the red-giant route at ≈ 70 means the local value is really lower, and no new-physics model has cleanly closed the gap.</aside>
+    <aside class="notes"><b>Three lines that show real understanding</b> [guide §17]: (1) “The CMB doesn’t measure H₀. It measures an angle, and ΛCDM converts that angle into H₀.” (2) “Because the CMB pins H₀r<sub>s</sub>, getting 73 means the sound horizon would have to be ≈ 7% smaller than ΛCDM predicts.” (3) “SH0ES doesn’t really measure H₀. It calibrates how bright supernovae are, and that calibration disagrees with the one coming down from the CMB by 0.2 magnitudes.”</aside>
+  </section>
+
+  <!-- 11 ────────────────────────────────────────────── References -->
+  <section class="slide" id="references" data-name="References and credits" data-transition="fade">
+    <div class="references">
+      <p><b>Course sources.</b> Cai &amp; Wang 2026, arXiv:2606.20434 (CW26), especially §3–4 and Figs 3–5. Di Valentino et al. 2021, CQG 38, 153001 (DV21), §15. PDG Review 25 (2025). Presenter’s study guide (Oct 2026), sections 12–15, 17, Appendix A.</p>
+      <p><b>Results.</b> Schoeneberg et al. 2026, “H0 World Cup”, arXiv:2607.13282. Louis et al. (ACT DR6) 2025, JCAP 11, 062 (N<sub>eff</sub> = 2.86 ± 0.13). DESI Collaboration 2025 (DR2); DES, arXiv:2511.07517. TDCOSMO 2026, arXiv:2610.14781. H0DN Collaboration 2026. Riess et al. 2022 (M<sub>B</sub>).</p>
+      <p><b>Reproduced figures:</b> Cai &amp; Wang 2026, arXiv:2606.20434, Fig. 3 (slide 2, the H₀, r<sub>s</sub> and M<sub>B</sub> tensions), Fig. 4 (slide 4, early-universe fixes) and Fig. 5 (slide 6, late-universe fixes), shown unaltered for classroom use; taken from the presenter’s study guide.</p>
+      <p><b>RulerShrink (slide 1), author’s own, Manim Community v0.22.1 (scenes/rulershrink.py):</b> angles exaggerated; D<sub>M</sub> scaled by 67.4/73 and r<sub>s</sub> scaled to restore the angle.</p>
+      <p><b>Early dark energy toy (slide 3), computed in the browser:</b> ρ<sub>EDE</sub> ∝ 2/(1 + (a/a<sub>c</sub>)<sup>4.5</sup>), z<sub>c</sub> = 3,500, added to flat ΛCDM with Planck ω<sub>b</sub>, ω<sub>c</sub>; r<sub>s</sub> integrated numerically; H₀ from H₀r<sub>s</sub> = const. Illustrative, not a fit to data.</p>
+      <p><b>Supernova plot (slide 5):</b> the simulated sample from Day 1 (H₀ = 73.04, M<sub>B</sub> = −19.253, 0.13 mag scatter), with distance scales for M<sub>B</sub> = −19.253 and −19.43.</p>
+      <p>Typeset with KaTeX (MIT). Set in Fira Sans (OFL 1.1). Talk engine from the immersive-science-talks skill. Prepared with AI assistance (Claude); cite AI use per the course policy.</p>
+    </div>
+  </section>
+
+</div>
+<script>
+(function () {
+  "use strict";
+  var K = HT.c();
+
+  /* ------------------------------------------- slide 3: early dark energy toy */
+  (function () {
+    var c = 299792.458, wb = 0.02237, wc = 0.1200, wnu = 0.06 / 93.14, wm = wb + wc + wnu;
+    var wg = 2.4728e-5, wr = wg * (1 + 0.2271 * 3.044), zs = 1089.9, h = 0.6736, ZC = 3500, NPOW = 4.5;
+    function rhoL(z) { var x = 1 + z; return wr * x * x * x * x + wm * x * x * x + (h * h - wm - wr); }
+    var rhoLc = rhoL(ZC);
+    function rhoE(z, f) { var a = 1 / (1 + z), ac = 1 / (1 + ZC); return f / (1 - f) * rhoLc * 2 / (1 + Math.pow(a / ac, NPOW)); }
+    function frac(z, f) { var e = rhoE(z, f); return e / (rhoL(z) + e); }
+    function rs(f) {                         // Simpson in u = ln(1+z), z from z* to 1e8
+      var u0 = Math.log(1 + zs), u1 = Math.log(1 + 1e8), n = 3000, hh = (u1 - u0) / n, R0 = 3 * wb / (4 * wg), s = 0;
+      for (var i = 0; i <= n; i++) {
+        var u = u0 + i * hh, x = Math.exp(u), z = x - 1;
+        var cs = c / Math.sqrt(3 * (1 + R0 / x));
+        var Hz = 100 * Math.sqrt(rhoL(z) + rhoE(z, f));
+        var g = cs / Hz * x, w = (i === 0 || i === n) ? 1 : (i % 2 ? 4 : 2);
+        s += w * g;
+      }
+      return s * hh / 3;
+    }
+    var RS0 = rs(0);
+    var ctx, slider, o = {};
+    var X0 = 180, X1 = 1200, Y0 = 860, Y1 = 220, L0 = 2, L1 = 5, FMAX = 0.32;
+    var px = function (z) { return X0 + (X1 - X0) * (Math.log10(1 + z) - L0) / (L1 - L0); };
+    var py = function (f) { return Y0 - (Y0 - Y1) * f / FMAX; };
+    function draw() {
+      var f = +slider.value, r = rs(f), H = 67.4 * RS0 / r;
+      o.f.textContent = Math.round(f * 100) + "%"; o.rs.textContent = r.toFixed(1) + " Mpc"; o.h.textContent = H.toFixed(1);
+      ctx.clearRect(0, 0, 1920, 1080);
+      // before / after recombination
+      ctx.fillStyle = "rgba(226,125,125,0.07)"; ctx.fillRect(px(zs), Y1, X1 - px(zs), Y0 - Y1);
+      HT.text(ctx, "before recombination", px(zs) + 20, Y1 + 42, { color: K.rose, size: 28 });
+      HT.text(ctx, "after", X0 + 16, Y1 + 42, { size: 26 });
+      HT.line(ctx, px(zs), Y1, px(zs), Y0, K.rose, 3, [10, 8]);
+      HT.text(ctx, "z ≈ 1,090", px(zs) - 12, Y1 + 84, { align: "right", size: 26, color: K.rose });
+      [0, 0.1, 0.2, 0.3].forEach(function (v) {
+        HT.line(ctx, X0, py(v), X1, py(v), K.rule, 1.5);
+        HT.text(ctx, Math.round(v * 100) + "%", X0 - 16, py(v) + 9, { align: "right" });
+      });
+      HT.line(ctx, X0, Y0, X1, Y0, K.muted, 3);
+      [100, 1000, 10000, 100000].forEach(function (z) {
+        HT.text(ctx, z.toLocaleString("en-US"), px(z), Y0 + 44, { align: "center" });
+      });
+      HT.text(ctx, "redshift z (earlier →)", (X0 + X1) / 2, Y0 + 92, { align: "center" });
+      HT.text(ctx, "early dark energy, share of total", X0, Y1 - 30);
+      // curve
+      ctx.strokeStyle = K.warm; ctx.lineWidth = 6; ctx.beginPath();
+      for (var l = L0; l <= L1 + 1e-9; l += 0.01) { var z = Math.pow(10, l) - 1, X = px(z), Y = py(frac(z, f)); l === L0 ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y); }
+      ctx.stroke();
+      var fpk = frac(ZC, f);
+      HT.text(ctx, "z ≈ 3,500", px(ZC) + 70, Math.min(py(fpk) + 10, Y0 - 60), { align: "left", color: K.warm, size: 28 });
+    }
+    Talk.define("ede", {
+      steps: 0,
+      enter: function (cx) {
+        ctx = HT.prep(cx.slide.querySelector("canvas"));
+        slider = cx.slide.querySelector("#ede-slider");
+        o.f = cx.slide.querySelector("#ede-f"); o.rs = cx.slide.querySelector("#ede-rs"); o.h = cx.slide.querySelector("#ede-h0");
+        slider.oninput = draw;
+        HT.afterFonts(function () {
+          if (cx.dir === "forward" && cx.step === 0) Talk.sweep(slider, { from: 0, pauseAt: 0.10, to: 0.22, duration: 3800, hold: 1600 });
+          else { slider.value = 0.22; draw(); }
+        });
+      },
+      update: function () { draw(); }
+    });
+  })();
+
+  /* ------------------------------------------- slide 5: same supernovae, two calibrations */
+  (function () {
+    var ctx, step = 0;
+    var c = 299792.458, H0T = 73.04, MBT = -19.253, MBI = -19.43, Q0 = -0.55;
+    var X0 = 200, X1 = 1250, Y0 = 860, Y1 = 330, LX0 = Math.log10(2500), LX1 = Math.log10(50000), M0 = 13.0, M1 = 20.5;
+    var px = function (cz) { return X0 + (X1 - X0) * (Math.log10(cz) - LX0) / (LX1 - LX0); };
+    var py = function (m) { return Y0 - (Y0 - Y1) * (m - M0) / (M1 - M0); };
+    function mTrue(z, H, MB) { return 5 * Math.log10(c * z * (1 + 0.5 * (1 - Q0) * z)) + MB - 5 * Math.log10(H) + 25; }
+    var r = HT.rng(20261204), SN = [];
+    function add(n, zlo, zhi) {
+      for (var i = 0; i < n; i++) {
+        var z = Math.exp(Math.log(zlo) + r() * (Math.log(zhi) - Math.log(zlo)));
+        var m = mTrue(z, H0T, MBT) + 0.13 * HT.gauss(r);
+        var zo = z + 250 * HT.gauss(r) / c;
+        SN.push([zo, m]);
+      }
+    }
+    add(35, 0.008, 0.023); add(180, 0.023, 0.15);           // same seed and order as Day 1
+    function scale(y, H, color, label) {
+      HT.line(ctx, X0, y, X1, y, color, 3);
+      [25, 50, 100, 200, 400].forEach(function (d) {
+        var X = px(H * d); if (X < X0 - 1 || X > X1 + 1) return;
+        HT.line(ctx, X, y, X, y - 12, color, 3);
+        HT.text(ctx, d + " Mpc", X, y - 22, { align: "center", color: color });
+      });
+      HT.text(ctx, label, X1 + 30, y + 9, { color: color, size: 30 });
+    }
+    function draw() {
+      ctx.clearRect(0, 0, 1920, 1080);
+      [14, 16, 18, 20].forEach(function (m) {
+        HT.line(ctx, X0, py(m), X1, py(m), K.rule, 1.5); HT.text(ctx, String(m), X0 - 18, py(m) + 9, { align: "right" });
+      });
+      HT.line(ctx, X0, Y0, X1, Y0, K.muted, 3); HT.line(ctx, X0, Y0, X0, Y1, K.muted, 3);
+      [0.01, 0.023, 0.05, 0.1, 0.15].forEach(function (z) { HT.text(ctx, String(z), px(z * c), Y0 + 44, { align: "center" }); });
+      HT.text(ctx, "redshift z (measured)", (X0 + X1) / 2, Y0 + 92, { align: "center" });
+      HT.text(ctx, "apparent magnitude", X0 - 150, Y1 - 24);
+      SN.forEach(function (p) {
+        if (p[0] < 0.023) return;
+        ctx.fillStyle = K.cool; ctx.globalAlpha = 0.75; ctx.beginPath(); ctx.arc(px(p[0] * c), py(p[1]), 6, 0, 2 * Math.PI); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = K.ink; ctx.lineWidth = 4; ctx.beginPath();
+      for (var lz = Math.log10(0.023 * c); lz <= LX1 + 1e-9; lz += 0.02) {
+        var z = Math.pow(10, lz) / c, X = px(z * c), Y = py(mTrue(z, H0T, MBT)); lz === Math.log10(0.023 * c) ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y);
+      }
+      ctx.stroke();
+      if (step >= 1) scale(Y1 - 150, H0T, K.cool, "Cepheids: −19.25 → 73");
+      if (step >= 2) scale(Y1 - 50, H0T * Math.pow(10, (MBI - MBT) / 5), K.rose, "BAO + rₛ: −19.4 → 67");
+    }
+    Talk.define("mb-lock", {
+      steps: 2,
+      enter: function (cx) { ctx = HT.prep(cx.slide.querySelector("canvas")); step = cx.step; HT.afterFonts(draw); },
+      update: function (cx) { step = cx.step; draw(); }
+    });
+  })();
+})();
+</script>
+</body>
+</html>

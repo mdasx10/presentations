@@ -1,0 +1,56 @@
+{
+  "scene": "TRGB",
+  "source": "../../scenes/trgb.py",
+  "manim_version": "0.22.1",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "region": [
+    1920,
+    1080
+  ],
+  "sections": [
+    {
+      "name": "Stars in one galaxy's halo: red giants pile up below a sharp ceiling",
+      "src": "s00.mp4",
+      "duration": 2.3
+    },
+    {
+      "name": "Counting stars in brightness bins: the counts jump at one brightness",
+      "src": "s01.mp4",
+      "duration": 2.3
+    },
+    {
+      "name": "An edge detector peaks at the jump: the tip of the red giant branch",
+      "src": "s02.mp4",
+      "duration": 2.4
+    },
+    {
+      "name": "Tip stars share one true brightness, so the tip gives the distance",
+      "src": "s03.mp4",
+      "duration": 1.9
+    }
+  ],
+  "states": [
+    {
+      "still": "state00.png",
+      "label": "Before: Stars in one galaxy's halo: red giants pile up below a sharp ceiling"
+    },
+    {
+      "still": "state01.png",
+      "label": "Stars in one galaxy's halo: red giants pile up below a sharp ceiling"
+    },
+    {
+      "still": "state02.png",
+      "label": "Counting stars in brightness bins: the counts jump at one brightness"
+    },
+    {
+      "still": "state03.png",
+      "label": "An edge detector peaks at the jump: the tip of the red giant branch"
+    },
+    {
+      "still": "state04.png",
+      "label": "Tip stars share one true brightness, so the tip gives the distance"
+    }
+  ]
+}

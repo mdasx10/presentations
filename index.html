@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentations</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --ground:#111111; --ink:#ececec; --muted:#8a8a8a; --warm:#f2a93b; --rule:#2a2a2a; }
+  html, body { margin:0; background:var(--ground); color:var(--ink); font-family:"Fira Sans",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 72px 28px 96px; }
+  h1 { font-weight:500; font-size: 40px; letter-spacing:-.01em; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 48px; }
+  h2 { font-weight:500; font-size: 22px; margin: 40px 0 14px; }
+  ol { list-style:none; padding:0; margin:0; border-top:1px solid var(--rule); }
+  li { border-bottom:1px solid var(--rule); }
+  a.talk { display:flex; gap:20px; align-items:baseline; padding:18px 4px; color:var(--ink); text-decoration:none; }
+  a.talk:hover .t { color:var(--warm); }
+  .n { color:var(--muted); width:52px; flex:none; font-variant-numeric:tabular-nums; }
+  .t { font-size: 20px; }
+  .d { color:var(--muted); font-size:15px; margin-top:3px; }
+  .extra { margin-top: 22px; color:var(--muted); font-size:15px; }
+  .extra a { color:var(--ink); }
+  .keys { margin-top:56px; color:var(--muted); font-size:14px; line-height:1.6; }
+  kbd { font-family:inherit; border:1px solid var(--rule); border-radius:4px; padding:0 5px; color:var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Presentations</h1>
+  <p class="sub">Presenter-driven science talks. Open one and use the arrow keys or a clicker.</p>
+
+  <h2>The Hubble tension</h2>
+  <ol>
+    <li><a class="talk" href="hubble-tension/day1/"><span class="n">Day 1</span><span><div class="t">The local measurement: H₀ ≈ 73</div><div class="d">Expansion, redshift and the distance ladder</div></span></a></li>
+    <li><a class="talk" href="hubble-tension/day2/"><span class="n">Day 2</span><span><div class="t">The universe model: H₀ ≈ 67</div><div class="d">The CMB, the sound horizon and ΛCDM</div></span></a></li>
+    <li><a class="talk" href="hubble-tension/day3/"><span class="n">Day 3</span><span><div class="t">Explanation 1: a measurement error?</div><div class="d">Knockout tests, crowding, red giants</div></span></a></li>
+    <li><a class="talk" href="hubble-tension/day4/"><span class="n">Day 4</span><span><div class="t">Explanation 2: new physics?</div><div class="d">The ruler, supernova brightness and proposed fixes</div></span></a></li>
+  </ol>
+  <p class="extra"><a href="hubble-tension/presenter-notes.pdf">Presenter notes (PDF)</a></p>
+
+  <p class="keys"><kbd>→</kbd> / <kbd>space</kbd> advance · <kbd>←</kbd> back · <kbd>N</kbd> presenter window with notes · <kbd>F</kbd> fullscreen · <kbd>B</kbd> blank</p>
+</main>
+</body>
+</html>

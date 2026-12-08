@@ -1,0 +1,11 @@
+# Generated from talk.css by palette.py - re-run after changing the theme.
+GROUND = "#111111"
+INK = "#EDEDED"
+MUTED = "#9A9A9A"
+RULE = "#3A3A3A"
+ACCENT = "#6FA8DC"
+WARM = "#E8A33D"
+COOL = "#5FB3D9"
+GREEN = "#7BC67E"
+ROSE = "#E27D7D"
+VIOLET = "#B392F0"

@@ -1,0 +1,56 @@
+{
+  "scene": "SoundWave",
+  "source": "../../scenes/soundwave.py",
+  "manim_version": "0.22.1",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "region": [
+    1920,
+    1080
+  ],
+  "sections": [
+    {
+      "name": "Photon pressure pushes plasma outward: a spherical sound wave",
+      "src": "s00.mp4",
+      "duration": 3.5
+    },
+    {
+      "name": "At 380,000 years the gas turns transparent: light escapes and the wave stops",
+      "src": "s01.mp4",
+      "duration": 2.5
+    },
+    {
+      "name": "The frozen radius is the sound horizon, about 144 Mpc today",
+      "src": "s02.mp4",
+      "duration": 1.8
+    },
+    {
+      "name": "Every overdensity leaves a ring of the same size: one preferred scale",
+      "src": "s03.mp4",
+      "duration": 4.1
+    }
+  ],
+  "states": [
+    {
+      "still": "state00.png",
+      "label": "Before: Photon pressure pushes plasma outward: a spherical sound wave"
+    },
+    {
+      "still": "state01.png",
+      "label": "Photon pressure pushes plasma outward: a spherical sound wave"
+    },
+    {
+      "still": "state02.png",
+      "label": "At 380,000 years the gas turns transparent: light escapes and the wave stops"
+    },
+    {
+      "still": "state03.png",
+      "label": "The frozen radius is the sound horizon, about 144 Mpc today"
+    },
+    {
+      "still": "state04.png",
+      "label": "Every overdensity leaves a ring of the same size: one preferred scale"
+    }
+  ]
+}

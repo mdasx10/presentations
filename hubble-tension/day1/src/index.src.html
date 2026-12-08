@@ -10,6 +10,7 @@
 <script src="lib/katex/katex.min.js"></script>
 <script src="media/manim/Expansion/manifest.js"></script>
 <script src="media/manim/Ladder/manifest.js"></script>
+<script src="media/manim/Parallax/manifest.js"></script>
 <script src="media/manim/Standardize/manifest.js"></script>
 <script src="lib/manim-steps.js"></script>
 <script src="lib/talk.js"></script>
@@ -87,25 +88,6 @@
   .exgrid img { width: 128px; height: 128px; border-radius: 8px; object-fit: cover; }
   .exwide { width: 410px; border-radius: 10px; display: block; }
   .excap { font-size: 24px; color: var(--muted); margin-top: 14px; line-height: 1.3; }
-  /* Day 1 slide 6: parallax on a real star field */
-  .plxfield { left: 0; top: 0; width: 1920px; height: 1080px; filter: brightness(.32); }
-  #parallax .credit { background: rgba(17,17,17,.85); padding: 4px 12px; border-radius: 6px; }
-  #parallax .plxnote { background: rgba(17,17,17,.75); padding: 2px 10px; border-radius: 6px; }
-  .nstar { position: absolute; left: 937px; top: 397px; width: 46px; height: 46px; border-radius: 50%;
-    background: radial-gradient(circle, #fff 0 22%, rgba(255,236,200,.9) 34%, rgba(255,210,150,.35) 55%, transparent 72%);
-    box-shadow: 0 0 40px 12px rgba(255,220,170,.35); transition: transform 2s cubic-bezier(.55,0,.25,1); }
-  .nstar.dimmed { opacity: 1; transform: translateX(-170px); }
-  .ghost { position: absolute; left: 932px; top: 392px; width: 56px; height: 56px; border-radius: 50%; border: 2px dashed rgba(236,236,236,.7); }
-  #parallax .ghost.shown { transition-delay: .2s; }
-  .plxlab { font-size: 26px; color: var(--ink); text-shadow: 0 0 6px #000, 0 0 12px #000; }
-  .plxlab.warm { color: var(--warm); }
-  #parallax .plxlab.warm.shown { transition-delay: 1.8s; }
-  .plxnote { left: 760px; top: 560px; font-size: 24px; color: var(--muted); text-shadow: 0 0 6px #000; }
-  .plxeq { background: rgba(17,17,17,.86); border-radius: 14px; padding: 22px 30px; }
-  .inset { position: absolute; left: 70px; top: 590px; width: 460px; height: 420px; background: rgba(17,17,17,.86); border-radius: 14px; }
-  .inset .orbit { transform-box: view-box; transform-origin: 230px 300px; transition: transform 2s cubic-bezier(.55,0,.25,1); }
-  .inset .orbit.dimmed { opacity: 1; transform: rotate(180deg); }
-  #parallax [data-step="2"].shown text, #parallax text[data-step="2"].shown { transition-delay: 1.8s; }
 </style>
 </head>
 <body>
@@ -237,46 +219,15 @@
     <aside class="notes"><b>The pictures on the right</b> are the real objects: the Milky Way, LMC and NGC 4258 anchors and six of the 37 supernova hosts are panels from Riess et al. 2022, Fig. 4 (Hubble and Gaia images). The Hubble-flow picture is a crop of the Hubble Ultra Deep Field from slide 2: those galaxies are much farther away than the SH0ES supernovae (100–650 Mpc), but like them their motion is dominated by the expansion.<br><b>Understand it.</b> SH0ES 2022 used 3 anchors (Milky Way, LMC, NGC 4258), 37 hosts with 42 SNe Ia, and the Pantheon+ Hubble flow at 0.023 &lt; z &lt; 0.15 [guide §6]. Adding the SMC as a 4th anchor gives 73.17 ± 0.86 [CW26 p.12]. NGC 4258 is ≈ 7.6 Mpc away. Its distance comes from VLBI maps of water masers in a disk orbiting its black hole: rotation speed plus acceleration give the disk’s true size, and comparing with its angular size gives distance. Errors can enter at each hand-off: anchor distances, whether Cepheids behave the same in different galaxies (metallicity, dust, crowding), and supernova standardization. Day 3 tests each one.<br><b>If asked</b> “Why not use Cepheids all the way?”: they are too faint beyond ~40–50 Mpc. A Type Ia supernova at peak (M ≈ −19.3) is about 14 magnitudes, ≈ 400,000×, brighter than a typical Cepheid (M ≈ −5).</aside>
   </section>
 
-  <!-- 6 ─────────────────────────────────────────────── Parallax (real star field) -->
+  <!-- 6 ─────────────────────────────────────────────── Parallax (Manim) -->
   <section class="slide" id="parallax" data-name="Rung 1: parallax">
-    <img class="abs plxfield" src="media/starfield_omegacen.jpg" alt="A dense field of thousands of distant stars photographed by Hubble">
-    <div class="nstar" data-dim-at="2" aria-label="A nearby star"></div>
-    <div class="abs plxlab" data-exit="2" style="left:1000px;top:470px">nearby star</div>
-    <div class="ghost" data-step="2"></div>
-    <div class="abs plxlab" data-step="2" style="left:1000px;top:470px">January</div>
-    <div class="abs plxlab warm" data-step="2" style="left:752px;top:470px">July</div>
-    <div class="abs plxnote" data-step="2">shift exaggerated about a million times</div>
-    <div class="inset" data-step="1">
-      <svg viewBox="0 0 460 420" width="460" height="420" aria-label="Top-down view: Earth orbiting the Sun, with the star far above">
-        <text x="230" y="24" text-anchor="middle" font-size="24" fill="var(--muted)">to the star ↑</text>
-        <circle cx="230" cy="300" r="110" fill="none" stroke="var(--rule)" stroke-width="2"/>
-        <circle cx="230" cy="300" r="16" fill="#f2c14e"/>
-        <text x="230" y="352" text-anchor="middle" font-size="24" fill="var(--muted)">Sun</text>
-        <g class="plxgeo" data-step="3">
-          <line x1="120" y1="300" x2="230" y2="40" stroke="var(--warm)" stroke-width="2.5"/>
-          <line x1="340" y1="300" x2="230" y2="40" stroke="var(--warm)" stroke-width="2.5"/>
-          <line x1="230" y1="300" x2="230" y2="40" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 6"/>
-          <line x1="230" y1="300" x2="340" y2="300" stroke="var(--ink)" stroke-width="3"/>
-          <text x="285" y="290" text-anchor="middle" font-size="24" fill="var(--ink)">1 AU</text>
-          <path d="M 230 80 A 40 40 0 0 0 245.6 76.8" fill="none" stroke="var(--warm)" stroke-width="3"/>
-          <text x="252" y="104" font-size="26" fill="var(--warm)">p</text>
-        </g>
-        <g class="orbit" data-dim-at="2"><circle cx="120" cy="300" r="12" fill="var(--cool)"/></g>
-        <text x="96" y="276" text-anchor="end" font-size="24" fill="var(--cool)" data-exit="2">Jan</text>
-        <text x="364" y="276" font-size="24" fill="var(--cool)" data-step="2">Jul</text>
-      </svg>
-    </div>
-    <div class="abs plxeq" data-step="3" style="left:1220px;top:740px;width:560px">
-      <div class="eq" style="font-size:58px" data-tex="d = \frac{1\ \text{AU}}{\warm{p}}"></div>
-      <div style="font-size:30px;color:var(--muted);margin-top:14px">p = 1″ defines 1 parsec</div>
-    </div>
-    <div class="credit">Background: Hubble, Omega Centauri (NASA, ESA, SM4 ERO Team)</div>
-    <aside class="notes" data-step="0"><b>Say:</b> The bottom rung: how do you measure a distance with no assumptions at all? With triangles.</aside>
+    <figure class="manim-clip" data-manim-clip="Parallax" data-steps-from="1" style="left:0;top:0;width:1920px;height:1080px"></figure>
+        <aside class="notes" data-step="0"><b>Say:</b> The bottom rung: how do you measure a distance with no assumptions at all? With triangles.</aside>
     <aside class="notes" data-step="1"><b>Say:</b> In January we see the nearby star lined up with one patch of distant background stars.</aside>
     <aside class="notes" data-step="2"><b>Say:</b> Six months later Earth is on the other side of its orbit, 2 AU away. The star appears to have shifted against the background.</aside>
     <aside class="notes" data-step="3"><b>Say:</b> The parallax angle p is the angle that 1 AU (the Earth–Sun distance) makes at the star. Knowing the baseline and the angle gives the distance: d = 1 AU / p.</aside>
     <aside class="notes" data-step="3"><b>Say:</b> The unit “parsec” is defined by this: parallax of one arcsecond. For Milky Way Cepheids the angles are tiny, about a milliarcsecond, like a coin seen from 5,000 km. The Gaia satellite and the Hubble Space Telescope measure these.</aside>
-    <aside class="notes"><b>Understand it.</b> Small angle: p (radians) = 1 AU / d, so d[pc] = 1/p[arcsec]. 1 mas = 4.85 × 10⁻⁹ rad; a 2.4 cm coin at 4,950 km subtends 1 mas [calc]. The background is a real Hubble photograph of a dense star field (the globular cluster Omega Centauri, about 5 kpc away), standing in for “distant background stars”; the nearby star and its shift are drawn by us and exaggerated about a million times. The other anchors are also geometric. Detached eclipsing binaries (LMC, SMC) give stellar radii from eclipse timing and orbital speeds. Masers (NGC 4258) give a disk’s physical size from its rotation [guide §6].<br><b>If asked</b> “Why not use parallax further out?”: beyond a few thousand parsecs the angles become too small to measure precisely, and other galaxies are far beyond reach. That’s why we need “standard candles”, objects of known brightness.</aside>
+    <aside class="notes"><b>Understand it.</b> Small angle: p (radians) = 1 AU / d, so d[pc] = 1/p[arcsec]. 1 mas = 4.85 × 10⁻⁹ rad; a 2.4 cm coin at 4,950 km subtends 1 mas [calc]. The drawing is not to scale: real parallaxes are millions of times smaller than drawn. The other anchors are also geometric. Detached eclipsing binaries (LMC, SMC) give stellar radii from eclipse timing and orbital speeds. Masers (NGC 4258) give a disk’s physical size from its rotation [guide §6].<br><b>If asked</b> “Why not use parallax further out?”: beyond a few thousand parsecs the angles become too small to measure precisely, and other galaxies are far beyond reach. That’s why we need “standard candles”, objects of known brightness.</aside>
   </section>
 
   <!-- 7 ─────────────────────────────────────────────── Cepheids -->
@@ -396,11 +347,11 @@
       <p><b>Course sources.</b> Cai &amp; Wang 2026, “The Hubble tension: A decade review”, arXiv:2606.20434 (CW26). Di Valentino et al. 2021, CQG 38, 153001 (DV21). PDG Reviews 22 (Big-Bang Cosmology) and 25 (Cosmological Parameters), 2025. Ord, “The edges of our universe”. Presenter’s study guide (Oct 2026).</p>
       <p><b>Measurements.</b> Riess et al. 2022, ApJL 934, L7 (SH0ES, 73.04 ± 1.04; M<sub>B</sub> = −19.253 ± 0.027). Planck Collaboration 2020, A&amp;A 641, A6. Riess et al. 2024, ApJL 962, L17 and 2025, ApJL 992, L34 (JWST Cepheids). H0DN Collaboration 2026, A&amp;A 708, A166. Freedman et al. 2025, ApJ 985, 203 (CCHP). TDCOSMO 2026, arXiv:2610.14781. Values on slide 13 as compiled in CW26 and the study guide §10.</p>
       <p><b>Deep field (slide 2):</b> Hubble Ultra Deep Field, NASA, ESA, S. Beckwith (STScI) and the HUDF Team (Hubble ACS); crop of the NASA 2024 HUDF poster image. The 35 galaxies that fly into the diagram are cut from the same crop.</p>
-      <p><b>Images, slides 1, 5 and 6:</b> Planck all-sky CMB map (SMICA), ESA and the Planck Collaboration. Milky Way, LMC, NGC 4258 and six supernova hosts: tiles cropped from Riess et al. 2022, Fig. 4 (ESA/Hubble, ESA/Gaia). Hubble-flow thumbnail: HUDF crop as above. Parallax background: Hubble WFC3 view of the globular cluster Omega Centauri (NASA, ESA and the Hubble SM4 ERO Team), dimmed; the moving “nearby star” and its shift are drawn on top and exaggerated.</p>
+      <p><b>Images, slides 1 and 5:</b> Planck all-sky CMB map (SMICA), ESA and the Planck Collaboration. Milky Way, LMC, NGC 4258 and six supernova hosts: tiles cropped from Riess et al. 2022, Fig. 4 (ESA/Hubble, ESA/Gaia). Hubble-flow thumbnail: HUDF crop as above.</p>
       <p><b>Historical figures (slides 7 and 8):</b> Leavitt &amp; Pickering 1912, Harvard College Observatory Circular 173, Figs 1 and 2 (public domain), via NASA ADS. Calan/Tololo Type Ia light curves before and after the stretch correction: Perlmutter, Nobel Lecture 2011, Fig. 16, after Kim et al. 1997; caption cropped, shown for classroom use with credit.</p>
       <p><b>Reproduced figure (slide 11):</b> Riess et al. 2022, “A Comprehensive Measurement of the Local Value of the Hubble Constant…”, ApJL 934, L7, arXiv:2112.04510, Fig. 12 (complete distance ladder), cropped, shown for classroom use with credit.</p>
       <p><b>Leavitt law (slide 7):</b> V-band calibration from HST parallaxes, Benedict et al. 2007, AJ 133, 1810: M<sub>V</sub> = −2.43 (log P − 1) − 4.05. The 30-day Cepheid, its light curve and its host galaxy are illustrative examples, not catalogue objects.</p>
-      <p><b>Computed visuals (author’s own, Manim Community v0.22.1):</b> uniform expansion with a 30% stretch (scenes/expansion.py); the three-rung ladder on a log distance axis, with real example objects beside it, with distances from the study guide §6 (scenes/ladder.py); supernova standardization with Bazin-shaped light curves and an assumed brightness–width slope of 2 mag per unit stretch, illustrative (scenes/standardize.py).</p>
+      <p><b>Computed visuals (author’s own, Manim Community v0.22.1):</b> uniform expansion with a 30% stretch (scenes/expansion.py); the three-rung ladder on a log distance axis, with real example objects beside it, with distances from the study guide §6 (scenes/ladder.py); parallax geometry, schematic and not to scale (scenes/parallax.py); supernova standardization with Bazin-shaped light curves and an assumed brightness–width slope of 2 mag per unit stretch, illustrative (scenes/standardize.py).</p>
       <p><b>Simulated data:</b> the galaxy spectrum on slide 3 (lab lines × 1.0243); the supernova Hubble diagram on slide 10 (seeded random sample: H₀ = 73.04, M<sub>B</sub> = −19.253, q₀ = −0.55, 0.13 mag scatter, 250 km/s peculiar velocities). Both are drawn in the browser.</p>
       <p>KaTeX (MIT); Fira Sans (OFL 1.1). Prepared with AI assistance (Claude); cite AI use per the course policy.</p>
     </div>

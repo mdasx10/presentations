@@ -36,7 +36,6 @@ Real images and paper figures (credited on the slide and on each references slid
 - Day 1 slide 1: the Planck CMB map and NGC 4258 beside the two numbers.
 - Day 1 slide 5: real examples of each rung beside the ladder (Milky Way, LMC, NGC 4258, six
   supernova hosts, a deep field for the Hubble flow), from Riess et al. 2022, Fig. 4.
-- Day 1 slide 6: parallax drawn over a real Hubble star field (Omega Centauri).
 - Day 1 slide 7: Henrietta Leavitt's own 1912 plots (Harvard Circular 173, Figs 1 and 2).
 - Day 1 slide 8: real supernova light curves before and after the stretch correction
   (Perlmutter's Nobel lecture, Fig. 16, after Kim et al. 1997).
@@ -57,10 +56,8 @@ Real images and paper figures (credited on the slide and on each references slid
 The source PDFs are in the `sources` folder next to this one (C:\Users\Mihir\Downloads\hubbltensions\sources).
 
 ## Changes in v2.3
-- Real objects and original figures on more slides (list above): Day 1 slides 1, 5, 6, 7, 8;
+- Real objects and original figures on more slides (list above): Day 1 slides 1, 5, 7, 8;
   Day 2 slides 3, 8, 10; Day 3 slides 1, 10; Day 4 slide 9.
-- Day 1 slide 6 (parallax) rebuilt: a nearby star shifts against a real Hubble star field while
-  a top-down inset shows Earth's orbit; the geometry and d = 1 AU / p follow.
 
 ## Changes in v2.2
 - Day 1 slide 2 opens on the Hubble Ultra Deep Field; its galaxies lift out and become the model.

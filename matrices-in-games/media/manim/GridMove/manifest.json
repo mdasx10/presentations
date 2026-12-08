@@ -1,0 +1,38 @@
+{
+  "scene": "GridMove",
+  "source": "../../scenes/game.py",
+  "manim_version": "0.22.1",
+  "width": 1040,
+  "height": 1000,
+  "fps": 30,
+  "region": [
+    1040,
+    1000
+  ],
+  "sections": [
+    {
+      "name": "v is two steps of i-hat then one step of j-hat",
+      "src": "s00.mp4",
+      "duration": 1.8
+    },
+    {
+      "name": "The whole grid turns 90 degrees left and every arrow rides along",
+      "src": "s01.mp4",
+      "duration": 3.566667
+    }
+  ],
+  "states": [
+    {
+      "still": "state00.png",
+      "label": "Before: v is two steps of i-hat then one step of j-hat"
+    },
+    {
+      "still": "state01.png",
+      "label": "v is two steps of i-hat then one step of j-hat"
+    },
+    {
+      "still": "state02.png",
+      "label": "The whole grid turns 90 degrees left and every arrow rides along"
+    }
+  ]
+}

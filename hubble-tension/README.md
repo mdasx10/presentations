@@ -4,9 +4,9 @@ Four presenter-driven talks, one folder per day. Each one runs offline in a brow
 
 | Day | Folder | Topic | Slides / advances |
 |---|---|---|---|
-| 1 | day1 | The local measurement: H0 ≈ 73 (expansion, the distance ladder) | 15 / 47 |
-| 2 | day2 | The universe model: H0 ≈ 67 (CMB sound horizon, BAO + BBN, n-sigma) | 12 / 36 |
-| 3 | day3 | Explanation 1: a measurement error? (knockout tests, JWST, TRGB dispute) | 12 / 42 |
+| 1 | day1 | The local measurement: H0 ≈ 73 (expansion, the distance ladder) | 15 / 49 |
+| 2 | day2 | The universe model: H0 ≈ 67 (CMB sound horizon, BAO + BBN, n-sigma) | 12 / 38 |
+| 3 | day3 | Explanation 1: a measurement error? (knockout tests, JWST, TRGB dispute) | 12 / 43 |
 | 4 | day4 | Explanation 2: new physics? (H0·r_s rule, early dark energy, M_B lock, scoreboard) | 11 / 22 |
 
 ## Presenting
@@ -33,14 +33,34 @@ red-giant stars in the TRGB animation (Day 3), the illustrative Cepheid and supe
 Real images and paper figures (credited on the slide and on each references slide):
 - Day 1 slide 2: the Hubble Ultra Deep Field (NASA, ESA, S. Beckwith and the HUDF Team); 35 of its
   galaxies fly out of the image into the expansion diagram.
+- Day 1 slide 1: the Planck CMB map and NGC 4258 beside the two numbers.
+- Day 1 slide 5: real examples of each rung beside the ladder (Milky Way, LMC, NGC 4258, six
+  supernova hosts, a deep field for the Hubble flow), from Riess et al. 2022, Fig. 4.
+- Day 1 slide 6: parallax drawn over a real Hubble star field (Omega Centauri).
+- Day 1 slide 7: Henrietta Leavitt's own 1912 plots (Harvard Circular 173, Figs 1 and 2).
+- Day 1 slide 8: real supernova light curves before and after the stretch correction
+  (Perlmutter's Nobel lecture, Fig. 16, after Kim et al. 1997).
 - Day 1 slide 11: the complete SH0ES distance ladder (Riess et al. 2022, Fig. 12).
 - Day 2 slide 1: the Planck 2018 CMB map and a 10° × 10° zoom (Planck 2018 I, Figs 6 and 7).
+- Day 2 slide 3: the Planck 2018 temperature power spectrum (Planck 2018 VI, Fig. 1).
+- Day 2 slide 8: the first BAO detection in SDSS galaxies (Eisenstein et al. 2005, Fig. 3).
+- Day 2 slide 10: the globular cluster Omega Centauri next to "oldest stars".
 - Day 2 slide 7 and Day 4 slides 2, 4, 6: Cai & Wang 2026 overview figures (from the study guide).
+- Day 3 slide 1: Hubble's own 1929 velocity-distance data (digitized from the replot in
+  Freedman & Madore 2010, Fig. 1), with NGC 4258 marked.
 - Day 3 slide 3: JWST image of NGC 5584 and the same Cepheids seen by Hubble and JWST
   (Riess et al. 2023, Figs 4 and 8).
 - Day 3 slide 8: JWST colour-magnitude diagram of NGC 7250 with Cepheids, carbon stars and the
   red-giant tip (Freedman et al. 2025, Fig. 4).
+- Day 3 slide 10 and Day 4 slide 9: the referees shown as real objects: the lensed quasar
+  HE 0435−1223 (Wong et al. 2020, Fig. 1c), NGC 4258, and a schematic gravitational-wave chirp.
 The source PDFs are in the `sources` folder next to this one (C:\Users\Mihir\Downloads\hubbltensions\sources).
+
+## Changes in v2.3
+- Real objects and original figures on more slides (list above): Day 1 slides 1, 5, 6, 7, 8;
+  Day 2 slides 3, 8, 10; Day 3 slides 1, 10; Day 4 slide 9.
+- Day 1 slide 6 (parallax) rebuilt: a nearby star shifts against a real Hubble star field while
+  a top-down inset shows Earth's orbit; the geometry and d = 1 AU / p follow.
 
 ## Changes in v2.2
 - Day 1 slide 2 opens on the Hubble Ultra Deep Field; its galaxies lift out and become the model.

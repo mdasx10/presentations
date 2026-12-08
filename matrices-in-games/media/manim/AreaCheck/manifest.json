@@ -1,0 +1,38 @@
+{
+  "scene": "AreaCheck",
+  "source": "../../scenes/game.py",
+  "manim_version": "0.22.1",
+  "width": 1000,
+  "height": 860,
+  "fps": 30,
+  "region": [
+    1000,
+    860
+  ],
+  "sections": [
+    {
+      "name": "Turning by R: both areas stay the same",
+      "src": "s00.mp4",
+      "duration": 2.8
+    },
+    {
+      "name": "Growing by S: every area becomes 4 times bigger",
+      "src": "s01.mp4",
+      "duration": 2.9
+    }
+  ],
+  "states": [
+    {
+      "still": "state00.png",
+      "label": "Before: Turning by R: both areas stay the same"
+    },
+    {
+      "still": "state01.png",
+      "label": "Turning by R: both areas stay the same"
+    },
+    {
+      "still": "state02.png",
+      "label": "Growing by S: every area becomes 4 times bigger"
+    }
+  ]
+}

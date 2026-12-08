@@ -14,7 +14,7 @@ config.background_color = GROUND
 LABEL = dict(font="Fira Sans", font_size=17)   # 32 px
 SMALL = dict(font="Fira Sans", font_size=14.5)   # 27 px
 
-X0, X1, L0, L1 = -5.9, 6.1, 2.0, 9.0           # log10(d / pc) from 2 to 9
+X0, X1, L0, L1 = -5.9, 2.9, 2.0, 9.0           # log10(d/pc) 2..9; right of stage left for the examples panel
 
 
 def X(logd):
@@ -33,7 +33,7 @@ class Ladder(Scene):
             ticks.add(Line([X(lg), Y_AX - 0.08, 0], [X(lg), Y_AX + 0.08, 0], color=MUTED, stroke_width=3))
             ticks.add(Text(name, **SMALL).set_color(MUTED).next_to([X(lg), Y_AX, 0], DOWN, buff=0.18))
         ax_lab = Text("distance from us (log scale)", **SMALL).set_color(MUTED)
-        ax_lab.move_to([0.4, Y_AX - 0.85, 0])
+        ax_lab.move_to([(X0 + X1) / 2, Y_AX - 0.85, 0])
         self.add(axis, ticks, ax_lab)
 
         # 1. Rung 1: geometry gives true distances to galaxies that contain Cepheids
@@ -57,7 +57,7 @@ class Ladder(Scene):
         hosts = host_dots
         r2 = Text("2  Cepheids", **LABEL).set_color(INK).move_to([RX, Y2 + 0.55, 0], aligned_edge=LEFT)
         l_h = Text("37 supernova hosts", **SMALL).set_color(INK)
-        l_h.next_to(hosts, RIGHT, buff=0.3)
+        l_h.next_to(hosts, DOWN, buff=0.22)
         up1 = CurvedArrow([X(5.6), Y1 + 0.25, 0], [X(6.75), Y2 - 0.05, 0], angle=-PI / 4, color=WARM, stroke_width=4)
         cal1 = Text("Cepheid brightness", **SMALL).set_color(WARM).next_to(up1, LEFT, buff=0.1).shift(UP * 0.15)
         self.play(Create(up1), FadeIn(cal1), run_time=0.9)

@@ -127,7 +127,7 @@ def cepheid():
     o.append(f'<line x1="{lx(0.45):.1f}" y1="{My(law(0.45)):.1f}" x2="{lx(1.78):.1f}" y2="{My(law(1.78)):.1f}" stroke="var(--ink)" stroke-width="6"/>')
     o.append(f'<text x="{lx(0.62):.1f}" y="{My(law(0.62)) + 52:.1f}" font-size="30" fill="var(--ink)">Leavitt law</text>')
     lp = math.log10(30); M30 = law(lp)
-    o.append(f'<g data-step="1"><line x1="{lx(lp):.1f}" y1="{RY0}" x2="{lx(lp):.1f}" y2="{My(M30):.1f}" stroke="var(--warm)" stroke-width="3" stroke-dasharray="10 8"/>'
+    o.append(f'<g data-step="2"><line x1="{lx(lp):.1f}" y1="{RY0}" x2="{lx(lp):.1f}" y2="{My(M30):.1f}" stroke="var(--warm)" stroke-width="3" stroke-dasharray="10 8"/>'
              f'<line x1="{lx(lp):.1f}" y1="{My(M30):.1f}" x2="{RX0}" y2="{My(M30):.1f}" stroke="var(--warm)" stroke-width="3" stroke-dasharray="10 8"/>'
              f'<circle cx="{lx(lp):.1f}" cy="{My(M30):.1f}" r="12" fill="var(--warm)"/>'
              f'<text x="{RX0 + 18}" y="{My(M30) - 18:.1f}" font-size="34" fill="var(--warm)">M = −5.2</text></g>')

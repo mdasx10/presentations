@@ -32,6 +32,7 @@
   #theta-h0 .panel { left: 1330px; top: 200px; width: 480px; }
   #theta-h0 .panel .label { margin-top: 30px; }
   img.paper { position: absolute; background: #fff; border-radius: 6px; }
+  .cover { position: absolute; inset: 0; background: #111111; }
   .credit { position: absolute; right: 40px; bottom: 30px; font-size: 24px; color: var(--muted); }
   /* Day 2 slide 1: fly into the marked square (registered on the box), then the sharp patch fades in */
   #cmbzoom { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
@@ -83,12 +84,16 @@
   <!-- 3 ─────────────────────────────────────────────── The angle (Manim) -->
   <section class="slide" id="angle" data-name="The CMB measures an angle">
     <figure class="manim-clip" data-manim-clip="AngleGeometry" data-steps-from="1" style="left:0;top:0;width:1920px;height:1080px"></figure>
+    <div class="cover" data-step="5"></div>
+    <img class="paper" src="media/planck2018_tt.png" alt="Planck 2018 temperature power spectrum: a tall peak near multipole 220 followed by smaller, evenly spaced peaks, with data points lying on the model curve" data-step="5" style="left:240px;top:60px;width:1440px">
+    <div class="credit" data-step="5">Planck Collaboration 2020, A&amp;A 641, A6, Fig. 1</div>
     <aside class="notes" data-step="0"><b>Say:</b> Now look at it from Earth.</aside>
     <aside class="notes" data-step="1"><b>Say:</b> The CMB light reaching us today all set out from a sphere around us. Its distance, in today's units, is D<sub>M</sub>, about 13,900 megaparsecs (45 billion light-years).</aside>
     <aside class="notes" data-step="2"><b>Say:</b> On that sphere sits our ruler, the frozen sound wave, 144 Mpc long.</aside>
     <aside class="notes" data-step="3"><b>Say:</b> From Earth we see the ruler under a small angle: θ<sub>*</sub> = r<sub>s</sub> / D<sub>M</sub>. Size divided by distance.</aside>
     <aside class="notes" data-step="4"><b>Say:</b> And Planck measures that angle incredibly well: 0.03%. So if you know the ruler's length from physics, the angle hands you the distance to the CMB.</aside>
-    <aside class="notes"><b>Understand it.</b> θ<sub>*</sub> = r<sub>s</sub>(z<sub>*</sub>) / D<sub>M</sub>(z<sub>*</sub>), 100θ<sub>*</sub> = 1.0411 ± 0.0003 (Planck) [CW26 eq 2.1, p.5]. That is 0.596°. The numerator depends only on early physics. The denominator D<sub>M</sub> = ∫ c dz/H depends only on the expansion after recombination. The CMB measures their ratio. That clean early/late split is the backbone of every argument on Days 3 and 4 [guide §4].<br><b>Scale check:</b> D<sub>M</sub> ≈ 13.9 Gpc ≈ 45 billion light-years, matching Ord’s last-scattering surface inside the 46.4 Gly observable universe [Ord p.9].</aside>
+    <aside class="notes" data-step="5"><b>Say:</b> And this is the actual measurement. Planck sorts the map by spot size. Along the bottom, small numbers mean big spots. The tall peak, at about 220, is the frozen sound wave: spots about a degree across. The smaller peaks after it are its overtones, evenly spaced. The dots are data, the blue curve is the model. The positions of those peaks are what pin down the angle to 0.03%.</aside>
+    <aside class="notes"><b>The power spectrum (step 5)</b> is Fig. 1 of Planck 2018 VI. ℓ is the multipole: a spot of angular size θ corresponds roughly to ℓ ≈ 180°/θ. The peaks are spaced by Δℓ ≈ π/θ<sub>*</sub> ≈ 300; the first sits a bit lower, near ℓ ≈ 220, because the oscillation starts with a phase shift. The lower panel shows data minus model; note the vertical scale changes at ℓ = 30.<br><b>Understand it.</b> θ<sub>*</sub> = r<sub>s</sub>(z<sub>*</sub>) / D<sub>M</sub>(z<sub>*</sub>), 100θ<sub>*</sub> = 1.0411 ± 0.0003 (Planck) [CW26 eq 2.1, p.5]. That is 0.596°. The numerator depends only on early physics. The denominator D<sub>M</sub> = ∫ c dz/H depends only on the expansion after recombination. The CMB measures their ratio. That clean early/late split is the backbone of every argument on Days 3 and 4 [guide §4].<br><b>Scale check:</b> D<sub>M</sub> ≈ 13.9 Gpc ≈ 45 billion light-years, matching Ord’s last-scattering surface inside the 46.4 Gly observable universe [Ord p.9].</aside>
   </section>
 
   <!-- 4 ─────────────────────────────────────────────── The five-step chain -->
@@ -168,18 +173,22 @@
 <text x="180" y="194" font-size="26" fill="var(--muted)">extra pairs above random, r² ξ(r)</text>
 <g data-step="1"><line x1="715.0" y1="483.3" x2="715.0" y2="760" stroke="var(--rose)" stroke-width="3" stroke-dasharray="10 8"/><text x="715.0" y="465.3" font-size="34" fill="var(--rose)" text-anchor="middle">r<tspan font-size="24" dy="8">d</tspan><tspan dy="-8"> ≈ 147 Mpc</tspan></text></g>
     </svg>
-    <div class="abs" data-step="2" style="left:1110px;top:200px;width:740px">
+    <div class="abs" data-step="3" style="left:1110px;top:200px;width:740px">
       <div class="eq" style="font-size:46px" data-tex="\frac{D_M(z)}{\rose{r_d}} = \frac{c}{\warm{H_0}\,\rose{r_d}}\int_0^z\frac{dz'}{E(z')}"></div>
     </div>
-    <div class="abs" data-step="3" style="left:1110px;top:560px;width:740px">
+    <div class="abs" data-step="4" style="left:1110px;top:560px;width:740px">
       <div class="eq" style="font-size:46px" data-tex="\omega_b = 0.0220 \pm 0.0004 \;\Rightarrow\; \rose{r_d}"></div>
       <div class="eq" style="font-size:46px" data-tex="\Rightarrow\; \warm{H_0 = 68.51 \pm 0.58}"></div>
     </div>
+    <div class="cover" data-step="2" data-exit="3"></div>
+    <img class="paper" src="media/eisenstein2005_bao.png" alt="Eisenstein et al. 2005: the SDSS galaxy correlation function times separation squared, with data points showing a bump near 100 h-inverse megaparsecs" data-step="2" data-exit="3" style="left:385px;top:110px;width:1150px">
+    <div class="credit" data-step="2" data-exit="3">Eisenstein et al. 2005, ApJ 633, 560, Fig. 3 (SDSS luminous red galaxies)</div>
     <aside class="notes" data-step="0"><b>Say:</b> The same sound waves left a fingerprint in where galaxies formed. This curve counts how many more pairs of galaxies than random sit at each separation.</aside>
     <aside class="notes" data-step="1"><b>Say:</b> There's a bump at about 147 megaparsecs: a slight excess of galaxy pairs at exactly the sound-wave distance. That's called baryon acoustic oscillations, BAO.</aside>
-    <aside class="notes" data-step="2"><b>Say:</b> Surveys like DESI measure that bump at many redshifts. But they measure distances in units of the ruler, so on its own BAO only gives H₀ times r<sub>d</sub>.</aside>
-    <aside class="notes" data-step="3"><b>Say:</b> To break that, use Big Bang nucleosynthesis: the amount of deuterium made in the first three minutes tells us the density of ordinary matter. That fixes the ruler, and BAO then gives H₀ = 68.5, with no CMB data at all. Still low.</aside>
-    <aside class="notes"><b>Understand it.</b> r<sub>d</sub> ≈ 147 Mpc is the sound horizon at the “drag epoch”, slightly later than last scattering because baryons are released a bit after photons; that’s why it’s bigger than r<sub>s</sub> = 144 [CW26 p.8]. BAO equations: D<sub>M</sub>/r<sub>d</sub> = (c/H₀r<sub>d</sub>)∫dz/E and D<sub>H</sub>/r<sub>d</sub> = (c/H₀r<sub>d</sub>)/E(z) [CW26 eq 2.3–2.4]. The shape gives Ω<sub>m</sub>; BBN gives ω<sub>b</sub> = 0.0220 ± 0.0004 [PDG-CP p.14]; together they give r<sub>d</sub> and hence H₀ = 68.51 ± 0.58 [CW26 p.8–9].<br><b>Curve:</b> linear-theory ΛCDM correlation function computed from the CAMB matter power spectrum (Planck 2018 parameters), lightly smoothed. Real survey data are noisier and the bump is broadened by galaxy motions. In r²ξ the peak sits at ≈ 150 Mpc, close to r<sub>d</sub> = 147 Mpc.<br><b>Keep for Thursday:</b> the “inverse distance ladder” uses BAO anchored to r<sub>d</sub> to calibrate supernovae from the top down, giving M<sub>B</sub> ≈ −19.4.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> This is where it was first seen, in 2005, with 46,000 galaxies from the Sloan Digital Sky Survey. The black points are the data. See the bump on the right, near 100 on this axis? The coloured curves are models with different amounts of matter; the pink one has no sound waves at all, and no bump. The data wants the bump.</aside>
+    <aside class="notes" data-step="3"><b>Say:</b> Surveys like DESI measure that bump at many redshifts. But they measure distances in units of the ruler, so on its own BAO only gives H₀ times r<sub>d</sub>.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> To break that, use Big Bang nucleosynthesis: the amount of deuterium made in the first three minutes tells us the density of ordinary matter. That fixes the ruler, and BAO then gives H₀ = 68.5, with no CMB data at all. Still low.</aside>
+    <aside class="notes"><b>The 2005 detection (step 2)</b> is Fig. 3 of Eisenstein et al. 2005: the SDSS luminous-red-galaxy correlation function times s², 46,748 galaxies at 0.16 &lt; z &lt; 0.47. The axis is in h⁻¹ Mpc, so the bump near 105 h⁻¹ Mpc is about 150 Mpc for h ≈ 0.7. The green, red and blue curves are ΛCDM with Ω<sub>m</sub>h² = 0.12, 0.13, 0.14; the magenta curve is a model with no baryons, hence no acoustic peak. The detection was about 3.4σ; DESI now measures the same feature to a fraction of a percent.<br><b>Understand it.</b> r<sub>d</sub> ≈ 147 Mpc is the sound horizon at the “drag epoch”, slightly later than last scattering because baryons are released a bit after photons; that’s why it’s bigger than r<sub>s</sub> = 144 [CW26 p.8]. BAO equations: D<sub>M</sub>/r<sub>d</sub> = (c/H₀r<sub>d</sub>)∫dz/E and D<sub>H</sub>/r<sub>d</sub> = (c/H₀r<sub>d</sub>)/E(z) [CW26 eq 2.3–2.4]. The shape gives Ω<sub>m</sub>; BBN gives ω<sub>b</sub> = 0.0220 ± 0.0004 [PDG-CP p.14]; together they give r<sub>d</sub> and hence H₀ = 68.51 ± 0.58 [CW26 p.8–9].<br><b>Curve:</b> linear-theory ΛCDM correlation function computed from the CAMB matter power spectrum (Planck 2018 parameters), lightly smoothed. Real survey data are noisier and the bump is broadened by galaxy motions. In r²ξ the peak sits at ≈ 150 Mpc, close to r<sub>d</sub> = 147 Mpc.<br><b>Keep for Thursday:</b> the “inverse distance ladder” uses BAO anchored to r<sub>d</sub> to calibrate supernovae from the top down, giving M<sub>B</sub> ≈ −19.4.</aside>
   </section>
 
   <!-- 9 ─────────────────────────────────────────────── How big is the gap -->
@@ -242,9 +251,12 @@
 <g data-step="1"><circle cx="788.0" cy="582.3" r="14" fill="var(--cool)"/><text x="812.0" y="560.3" font-size="34" fill="var(--cool)">73 → 13.3 billion yr</text></g>
 <g data-step="2"><line x1="200" y1="634.3" x2="1180" y2="634.3" stroke="var(--warm)" stroke-width="4" stroke-dasharray="14 10"/><text x="1200" y="644.3" font-size="32" fill="var(--warm)">oldest stars ≈ 13</text></g>
     </svg>
+    <img class="abs" src="media/starfield_omegacen.jpg" alt="Hubble image of the core of the globular cluster Omega Centauri: a dense field of old stars" data-step="2" style="left:1230px;top:230px;width:620px;height:349px;object-fit:cover;border-radius:8px">
+    <div class="abs" data-step="2" style="left:1230px;top:170px;width:640px;font-size:24px;color:var(--muted)">globular clusters hold the oldest stars we can date</div>
+    <div class="credit" data-step="2">Omega Centauri: NASA, ESA and the Hubble SM4 ERO Team</div>
     <aside class="notes" data-step="0"><b>Say:</b> One consequence you can feel. Keep the CMB's matter density and ask how old the universe is for each H₀. At 67.4: 13.8 billion years.</aside>
     <aside class="notes" data-step="1"><b>Say:</b> At 73: 13.3 billion years. A faster expansion means less time to get here.</aside>
-    <aside class="notes" data-step="2"><b>Say:</b> The oldest stars are about 13 billion years old, so 73 still works, but it's getting tight. Age is one more cross-check any solution has to respect.</aside>
+    <aside class="notes" data-step="2"><b>Say:</b> The oldest stars, in globular clusters like this one, are about 13 billion years old, so 73 still works, but it's getting tight. Age is one more cross-check any solution has to respect.</aside>
     <aside class="notes"><b>Understand it.</b> H₀t₀ = ∫₀^∞ dz / [(1+z)E(z)] [PDG-BB eq 22.29]. For Ω<sub>Λ</sub> = 0.685, H₀t₀ = 0.951, so t₀ = 0.951 × 14.5 Gyr ≈ 13.8 Gyr [guide §2]. Curve computed with CAMB at fixed ω<sub>b</sub>, ω<sub>c</sub>: 13.80 Gyr at 67.36 and 13.31 Gyr at 73.0, matching the guide’s ≈ 13.3 [calc]. Oldest stars ≈ 13 Gyr (guide §18).<br><b>History:</b> Hubble’s original H₀ ≈ 500 implied a universe ≈ 2 billion years old, younger than Earth. That was the “first Hubble tension” [CW26 p.2]. More on that tomorrow.</aside>
   </section>
 
@@ -297,6 +309,7 @@
       <p><b>Course sources.</b> Cai &amp; Wang 2026, arXiv:2606.20434 (CW26). Di Valentino et al. 2021, CQG 38, 153001 (DV21). PDG Reviews 22 and 25 (2025). Ord, “The edges of our universe”. Presenter’s study guide (Oct 2026), sections 2, 4, 5, 7, 9.</p>
       <p><b>Measurements.</b> Planck Collaboration 2020, A&amp;A 641, A6. Louis et al. (ACT DR6) 2025, JCAP 11, 062. Camphuis et al. (SPT-3G) 2026, PRD 113, 083504. DESI Collaboration 2025, PRD 112, 083515 (DR2), and arXiv:2607.27410 (Ly-α). H0DN Collaboration 2026, A&amp;A 708, A166. Freedman et al. 2025, ApJ 985, 203.</p>
       <p><b>CMB maps (slide 1):</b> Planck Collaboration 2020, “Planck 2018 results. I. Overview and the cosmological legacy of Planck”, A&amp;A 641, A1, arXiv:1807.06205: Fig. 6 (2018 SMICA temperature map, white background replaced by the slide colour) and Fig. 7 (10° × 10° patch at the south ecliptic pole, 20′ smoothing). © ESA and the Planck Collaboration. The square marking the patch was added by the author.</p>
+      <p><b>Reproduced figures (slides 3 and 8):</b> Planck Collaboration 2020, “Planck 2018 results. VI. Cosmological parameters”, A&amp;A 641, A6, arXiv:1807.06209, Fig. 1 (TT power spectrum), cropped. Eisenstein et al. 2005, “Detection of the baryon acoustic peak…”, ApJ 633, 560, arXiv:astro-ph/0501171, Fig. 3, cropped. Shown for classroom use with credit. Omega Centauri (slide 10): NASA, ESA and the Hubble SM4 ERO Team.</p>
       <p><b>Reproduced figure (slide 7):</b> Cai &amp; Wang 2026, “The Hubble tension: A decade review”, arXiv:2606.20434, Fig. 1 (early-universe H₀ measurements), shown unaltered for classroom use; taken from the presenter’s study guide.</p>
       <p><b>Computed curves:</b> θ<sub>*</sub>(H₀) and age(H₀) on slides 5 and 10 from CAMB at fixed ω<sub>b</sub>, ω<sub>c</sub>; BAO correlation function on slide 8 from the CAMB linear matter power spectrum (z = 0), smoothed with exp(−(6 Mpc·k)²).</p>
       <p><b>Manim (author’s own, v0.22.1):</b> a sound wave in the early plasma, schematic 2D (scenes/soundwave.py); the CMB angle θ<sub>*</sub> = r<sub>s</sub>/D<sub>M</sub>, angles exaggerated (scenes/angle.py).</p>

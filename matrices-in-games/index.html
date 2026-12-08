@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moving Pictures with Matrices: Linear Algebra in Video Games</title>
+<meta name="claude:search" content="A presenter-driven slideshow for a class project on how video games use linear algebra. Animated grids and a spaceship show rotation, scaling and translation as matrix multiplication and addition, with full calculations, a determinant area check and an efficiency comparison. Dark 16:9 talk advanced with the arrow keys, similar to a 3Blue1Brown-style explainer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="lib/talk.css">
+<script src="lib/katex/katex.min.js"></script>
+<script src="media/manim/TitleWarp/manifest.js"></script>
+<script src="media/manim/ShipMesh/manifest.js"></script>
+<script src="media/manim/GridMove/manifest.js"></script>
+<script src="media/manim/ShipDemo/manifest.js"></script>
+<script src="media/manim/AreaCheck/manifest.js"></script>
+<script src="lib/manim-steps.js"></script>
+<script src="lib/talk.js"></script>
+<style>
+  .abs { position: absolute; }
+  h2.local { position: absolute; left: 120px; top: 64px; }
+  .cap { font-size: 30px; line-height: 1.3; color: var(--muted); }
+  .cap.ink { color: var(--ink); }
+  .line { font-size: 36px; line-height: 1.3; }
+  .eq.e44 { font-size: 44px; } .eq.e40 { font-size: 40px; } .eq.e36 { font-size: 36px; }
+  .eq.e32 { font-size: 32px; } .eq.e30 { font-size: 30px; }
+  .eq .katex-display, .eq .katex-display > .katex { text-align: left; }
+  .row { display: flex; align-items: center; gap: 28px; }
+
+  /* 1 intro */
+  #intro .title { left: 120px; top: 330px; width: 760px; font-size: 84px; font-weight: 600;
+    line-height: 1.04; letter-spacing: -0.015em; }
+  #intro .sub { left: 120px; top: 540px; width: 700px; font-size: 38px; line-height: 1.3; color: var(--muted); }
+  #intro .by { left: 120px; top: 760px; font-size: 28px; color: var(--muted); }
+  .cite { font-size: 26px; color: var(--muted); }
+
+  /* 2 research */
+  #research .pipe { left: 120px; top: 170px; width: 1680px; display: flex; align-items: center; }
+  #research .box { width: 300px; height: 190px; box-sizing: border-box; border: 2px solid var(--rule);
+    border-radius: 16px; padding: 26px 24px; background: #161616; }
+  #research .box .n { font-size: 36px; font-weight: 500; }
+  #research .box .d { font-size: 27px; color: var(--muted); margin-top: 8px; line-height: 1.25; }
+  #research .arr { width: 160px; text-align: center; color: var(--cool); font-size: 28px; }
+  #research .arr .shaft { height: 4px; background: var(--cool); margin: 10px 14px 0; position: relative; }
+  #research .arr .shaft::after { content: ""; position: absolute; right: -14px; top: -9px;
+    border-left: 18px solid var(--cool); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+  #research .finds { left: 120px; top: 470px; width: 1680px; }
+  #research .find { display: flex; gap: 30px; align-items: baseline; margin-bottom: 44px; }
+  #research .find .k { font-size: 40px; color: var(--warm); font-weight: 600; width: 50px; flex: none; }
+  #research .find .t { font-size: 38px; line-height: 1.3; }
+  #research .find .src { font-size: 26px; color: var(--muted); margin-top: 6px; }
+
+  /* 4 demo + 5 det: right columns */
+  .rcol { left: 1170px; width: 710px; }
+
+  /* 6 speed */
+  #speed .bars { left: 1060px; top: 560px; width: 780px; }
+  #speed .bar { height: 54px; border-radius: 6px; margin: 10px 0 8px; }
+  #speed .barlab { font-size: 30px; }
+
+  /* 7 conclusion */
+  #end .found { left: 120px; top: 160px; width: 800px; }
+  #end .found p { font-size: 36px; line-height: 1.3; margin: 0 0 30px; }
+  #end .refl { left: 1000px; top: 160px; width: 820px; }
+  #end .refl p { font-size: 28px; line-height: 1.35; margin: 0 0 22px; }
+  #end .refl b { color: var(--warm); font-weight: 500; }
+  #end .colhead { font-size: 32px; color: var(--muted); font-weight: 500; margin-bottom: 26px; }
+
+  #references .references { top: 150px; }
+  #references .references p { margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ============================================================ 1 -->
+  <section class="slide" id="intro" data-name="1 · Title">
+    <div class="abs title">Moving Pictures with Matrices</div>
+    <div class="abs sub">How video games use linear algebra to move, turn and resize everything on screen</div>
+    <div class="abs by">Linear Algebra in Everyday Life &nbsp;·&nbsp; Topic 6: Video Games</div>
+    <figure class="manim-clip" data-manim-clip="TitleWarp" data-steps-from="1"
+            style="left:860px;top:0;width:1060px;height:1080px"></figure>
+    <aside class="notes">
+      (≈30 s) "My project is about video games, and how linear algebra moves everything you see on the screen.
+      It's called Moving Pictures with Matrices."
+    </aside>
+    <aside class="notes" data-step="1">
+      Let the animation play for a second without talking. Then: "That's a grid being bent by a math function, just for fun.
+      Every frame of a game is made by transforming points like these. Games mostly use the straight-line kind of
+      transformation, and those are matrices."
+    </aside>
+  </section>
+
+  <!-- ============================================================ 1b -->
+  <section class="slide" id="app" data-name="2 · The everyday application">
+    <h2 class="local">The everyday application: video games</h2>
+    <p class="abs line" style="left:120px;top:190px;width:780px;margin:0">
+      In a game, every character, car and spaceship is a model made of triangles, called a <span class="cool">mesh</span>.</p>
+    <p class="abs cap" style="left:120px;top:360px;width:760px;margin:0">
+      Many times a second, the game works out where every corner should go and redraws the picture.</p>
+    <p class="abs line" data-step="1" style="left:120px;top:540px;width:780px;margin:0">
+      Every corner is a <span class="warm">vertex</span>: just a point (x, y).</p>
+    <div class="abs" data-step="2" style="left:120px;top:690px">
+      <div class="eq e36" data-tex="\text{ship}=\begin{bmatrix}0&-1&1&-3&3&0&-1&1\\3&1&1&-1&-1&-1&-2&-2\end{bmatrix}"></div>
+      <div class="cap" style="margin-top:8px">row 1 = x &nbsp;·&nbsp; row 2 = y &nbsp;·&nbsp; one column per vertex</div>
+    </div>
+
+    <figure class="manim-clip" data-manim-clip="ShipMesh" data-steps-from="1"
+            style="left:960px;top:90px;width:900px;height:900px"></figure>
+
+    <aside class="notes">
+      (≈35 s) "Have you ever wondered how a game knows where to draw your character after you press a key?
+      It redraws everything many times a second. This is a game object. It's built out of triangles, which is called a mesh."
+    </aside>
+    <aside class="notes" data-step="1">
+      "Each corner is called a vertex. It's just a point with coordinates.
+      Real 3D characters have thousands of vertices with x, y and z. My ship has 8 so we can read them."
+    </aside>
+    <aside class="notes" data-step="2">
+      "Write every vertex as a column and you get one matrix that IS the ship.
+      Row 1 is the x-coordinates, row 2 is the y-coordinates. Moving the ship means changing this matrix,
+      and that's where matrix operations come in."
+    </aside>
+  </section>
+
+  <!-- ============================================================ 2 -->
+  <section class="slide" id="research" data-name="3 · Research findings">
+    <h2 class="local">Research: what a game does with every vertex, every frame</h2>
+    <div class="abs pipe">
+      <div class="box"><div class="n">Model space</div><div class="d">the object's own grid</div></div>
+      <div class="arr">× Model<div class="shaft"></div></div>
+      <div class="box"><div class="n">World space</div><div class="d">where it is in the level</div></div>
+      <div class="arr">× View<div class="shaft"></div></div>
+      <div class="box"><div class="n">Camera space</div><div class="d">as the player's camera sees it</div></div>
+      <div class="arr">× Projection<div class="shaft"></div></div>
+      <div class="box"><div class="n">Screen</div><div class="d">flattened to 2D pixels</div></div>
+    </div>
+    <div class="abs finds">
+      <div class="find"><div class="k">1</div><div>
+        <div class="t">A 3D model is a <span class="warm">mesh</span>: vertices (points) joined into triangles.</div>
+        <div class="src">(“Polygon Mesh”; Adobe)</div></div></div>
+      <div class="find" data-step="1"><div class="k">2</div><div>
+        <div class="t">Every vertex is <span class="cool">multiplied by matrices</span> on its way to the screen: model, view, projection. Game engines store one per object.</div>
+        <div class="src">(de Vries, “Coordinate Systems”; Mozilla; Unity Technologies)</div></div></div>
+      <div class="find" data-step="2"><div class="k">3</div><div>
+        <div class="t">The graphics card (GPU) runs this once per vertex, with many vertices at the same time, again for every frame.</div>
+        <div class="src">(Khronos Group; Wright)</div></div></div>
+    </div>
+    <aside class="notes">
+      (≈50 s) "Here's what I found about how games actually draw things. Every object starts in its own
+      coordinates, model space. Then it gets multiplied by a model matrix to place it in the world,
+      a view matrix for the camera, and a projection matrix to flatten it onto your 2D screen.
+      First finding: every 3D model is a mesh, which means points joined into triangles."
+    </aside>
+    <aside class="notes" data-step="1">
+      "Second: each arrow in that row is a matrix multiplication. Joey de Vries explains this pipeline in his LearnOpenGL
+      tutorials, and Mozilla's WebGL guide describes the same three matrices. Unity, a real game engine, stores a 4×4 matrix
+      for every object, called localToWorldMatrix."
+    </aside>
+    <aside class="notes" data-step="2">
+      "Third: the graphics card does this for every single vertex, many at the same time, and again every frame.
+      The Khronos Group's OpenGL documentation and Richard Wright's OpenGL SuperBible both describe this.
+      Games often aim for 60 frames per second, so a graphics card is basically a matrix-multiplying machine."
+    </aside>
+  </section>
+
+  <!-- ============================================================ 3 -->
+  <section class="slide" id="move" data-name="4 · Connection: a matrix is a move">
+    <figure class="manim-clip" data-manim-clip="GridMove" data-steps-from="1"
+            style="left:40px;top:40px;width:1040px;height:1000px"></figure>
+    <h2 class="local" style="left:1160px;top:64px">Connection: a matrix is a move</h2>
+
+    <div class="abs" style="left:1160px;top:150px" data-dim-at="2">
+      <div class="eq e44" data-tex="\green{\hat\imath}=\begin{bmatrix}1\\0\end{bmatrix}\quad \rose{\hat\jmath}=\begin{bmatrix}0\\1\end{bmatrix}"></div>
+    </div>
+    <div class="abs" data-step="1" data-dim-at="2" style="left:1160px;top:320px">
+      <div class="eq e44" data-tex="\warm{v} = 2\,\green{\hat\imath} + 1\,\rose{\hat\jmath}"></div>
+    </div>
+    <div class="abs" data-step="2" style="left:1160px;top:430px">
+      <div class="row"><div class="eq e44" data-tex="R=\begin{bmatrix}\green{0}&\rose{-1}\\\green{1}&\rose{0}\end{bmatrix}"></div>
+        <div class="cap" style="width:330px">columns = where <span class="green">î</span> and <span class="rose">ĵ</span> land <span class="cite">(Sanderson)</span></div></div>
+      <div class="eq e40" style="margin-top:34px"
+           data-tex="R\warm{v}=2\begin{bmatrix}\green{0}\\\green{1}\end{bmatrix}+1\begin{bmatrix}\rose{-1}\\\rose{0}\end{bmatrix}=\begin{bmatrix}\warm{-1}\\\warm{2}\end{bmatrix}"></div>
+    </div>
+    <div class="abs" data-step="3" style="left:1160px;top:800px">
+      <div class="eq e36" data-tex="R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}"></div>
+      <div class="cap" style="margin-top:10px">any angle: θ = 90° gives cos = 0, sin = 1, which is our R</div>
+    </div>
+
+    <aside class="notes">
+      (≈60 s) "Before the ship, here's the key idea connecting this to linear algebra.
+      These two arrows are i-hat, one step right, and j-hat, one step up. The orange point is v = (2, 1)."
+      Ask the room: "If I turn the whole grid 90° to the left, where does v end up?"
+    </aside>
+    <aside class="notes" data-step="1">
+      "Here's how to figure it out. v is just 2 steps of i-hat plus 1 step of j-hat. That recipe doesn't change when the grid turns."
+    </aside>
+    <aside class="notes" data-step="2">
+      "Turn everything 90° left. i-hat lands on (0, 1) and j-hat lands on (−1, 0). Those two landing spots ARE
+      the columns of the rotation matrix R. Grant Sanderson's 3Blue1Brown series explains it this way: a matrix's columns
+      tell you where i-hat and j-hat go.
+      So Rv = 2 times (0,1) plus 1 times (−1,0) = (−1, 2), exactly where the point landed in the picture."
+    </aside>
+    <aside class="notes" data-step="3">
+      "That works for any angle: this is the general rotation matrix. Plug in 90° and you get our R.
+      Games build this with the angle the player is facing."
+    </aside>
+  </section>
+
+  <!-- ============================================================ 4 -->
+  <section class="slide" id="demo" data-name="5 · Mathematical demonstration">
+    <h2 class="local">Demonstration: turn, power-up, move</h2>
+    <figure class="manim-clip" data-manim-clip="ShipDemo" data-steps-from="1"
+            style="left:30px;top:170px;width:1100px;height:760px"></figure>
+
+    <div class="abs rcol" style="top:130px">
+      <div class="eq e44" data-tex="P=\begin{bmatrix}0&-1&1\\2&-1&-1\end{bmatrix}"></div>
+    </div>
+
+    <!-- step 0: what P means -->
+    <div class="abs rcol" data-exit="1" style="top:330px">
+      <p class="cap ink" style="margin:0 0 22px"><span class="warm">Rows:</span> row 1 = x-coordinates, row 2 = y-coordinates</p>
+      <p class="cap ink" style="margin:0 0 22px"><span class="warm">Columns:</span> one corner each: A = nose, B = left wing, C = right wing</p>
+      <p class="cap ink" style="margin:0"><span class="warm">Entries:</span> positions on the game grid, in game units</p>
+    </div>
+
+    <!-- step 1: turn, R times P -->
+    <div class="abs rcol" data-step="1" data-exit="2" style="top:300px">
+      <div class="row"><div class="eq e36" data-tex="R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}"></div>
+        <div class="cap">turn 90° left</div></div>
+      <div class="eq e32" style="margin-top:22px" data-tex="R\,A=\begin{bmatrix}0\cdot0+(-1)\cdot2\\1\cdot0+0\cdot2\end{bmatrix}=\begin{bmatrix}-2\\0\end{bmatrix}"></div>
+      <div class="eq e32" style="margin-top:14px" data-tex="R\,B=\begin{bmatrix}0\cdot(-1)+(-1)(-1)\\1\cdot(-1)+0\cdot(-1)\end{bmatrix}=\begin{bmatrix}1\\-1\end{bmatrix}"></div>
+      <div class="eq e32" style="margin-top:14px" data-tex="R\,C=\begin{bmatrix}0\cdot1+(-1)(-1)\\1\cdot1+0\cdot(-1)\end{bmatrix}=\begin{bmatrix}1\\1\end{bmatrix}"></div>
+      <div class="eq e36" style="margin-top:22px" data-tex="RP=\warm{\begin{bmatrix}-2&1&1\\0&-1&1\end{bmatrix}}"></div>
+    </div>
+
+    <!-- step 2: power-up, combine S and R -->
+    <div class="abs rcol" data-step="2" data-exit="4" style="top:300px">
+      <div class="row"><div class="eq e36" data-tex="S=\begin{bmatrix}2&0\\0&2\end{bmatrix}"></div>
+        <div class="cap">power-up: double size</div></div>
+      <div class="eq e30" style="margin-top:20px" data-tex="M=SR=\begin{bmatrix}2\cdot0+0\cdot1&2(-1)+0\cdot0\\0\cdot0+2\cdot1&0(-1)+2\cdot0\end{bmatrix}=\begin{bmatrix}0&-2\\2&0\end{bmatrix}"></div>
+      <div class="cap" style="margin-top:8px">one matrix that turns <i>and</i> grows</div>
+    </div>
+
+    <!-- step 3: M times P -->
+    <div class="abs rcol" data-step="3" data-exit="4" style="top:575px">
+      <div class="eq e30" data-tex="M A=\begin{bmatrix}0\cdot0+(-2)\cdot2\\2\cdot0+0\cdot2\end{bmatrix}=\begin{bmatrix}-4\\0\end{bmatrix}"></div>
+      <div class="eq e30" style="margin-top:10px" data-tex="M B=\begin{bmatrix}0\cdot(-1)+(-2)(-1)\\2\cdot(-1)+0\cdot(-1)\end{bmatrix}=\begin{bmatrix}2\\-2\end{bmatrix}"></div>
+      <div class="eq e30" style="margin-top:10px" data-tex="M C=\begin{bmatrix}0\cdot1+(-2)(-1)\\2\cdot1+0\cdot(-1)\end{bmatrix}=\begin{bmatrix}2\\2\end{bmatrix}"></div>
+      <div class="row" style="margin-top:16px"><div class="eq e36" data-tex="MP=\warm{\begin{bmatrix}-4&2&2\\0&-2&2\end{bmatrix}}"></div>
+        <div class="cap">= 2 × RP ✓</div></div>
+    </div>
+
+    <!-- step 4: move, matrix addition -->
+    <div class="abs rcol" data-step="4" style="top:300px">
+      <div class="row"><div class="eq e36" data-tex="T=\begin{bmatrix}5&5&5\\2&2&2\end{bmatrix}"></div>
+        <div class="cap" style="width:360px">ship's spot in the world, (5, 2), in every column</div></div>
+      <div class="eq e32" style="margin-top:26px" data-tex="MP+T=\begin{bmatrix}-4&2&2\\0&-2&2\end{bmatrix}+\begin{bmatrix}5&5&5\\2&2&2\end{bmatrix}"></div>
+      <div class="eq e32" style="margin-top:16px" data-tex="=\begin{bmatrix}-4+5&2+5&2+5\\0+2&-2+2&2+2\end{bmatrix}=\warm{\begin{bmatrix}1&7&7\\2&0&4\end{bmatrix}}"></div>
+      <p class="cap ink" style="margin:34px 0 0">The game draws the ship through <span class="warm">(1, 2), (7, 0), (7, 4)</span>: facing left, twice as big, parked at (5, 2).</p>
+    </div>
+
+    <aside class="notes">
+      (≈2 min total) "Now my own example. Here's a spaceship with three corners. I store it as matrix P.
+      Rows are coordinates: top row x, bottom row y. Each column is one corner: A is the nose, B the left wing, C the right wing.
+      The entries are positions on the game grid."
+    </aside>
+    <aside class="notes" data-step="1">
+      "The player presses left, so the ship turns 90°. That's our rotation matrix R from the last slide.
+      Operation 1 is matrix multiplication: R times each column. For the nose, row times column:
+      0 times 0 plus negative 1 times 2 is −2, and 1 times 0 plus 0 times 2 is 0. So the nose goes to (−2, 0).
+      Same for B and C. Put the answers side by side and you get RP. The nose now points left, which is what the picture shows."
+    </aside>
+    <aside class="notes" data-step="2">
+      "Now the ship grabs a power-up that doubles its size. That's S, 2's on the diagonal.
+      Instead of doing R then S on every corner, I multiply the two matrices first: S times R gives one matrix M that turns and grows
+      at the same time. That's matrix-times-matrix, and it's the trick real games use."
+    </aside>
+    <aside class="notes" data-step="3">
+      "M times each corner: the nose goes to (−4, 0), B to (2, −2), C to (2, 2).
+      Check: that's exactly 2 times RP, so combining first gives the same answer as doing the steps one at a time."
+    </aside>
+    <aside class="notes" data-step="4">
+      "Last, the ship flies to its spot in the world, (5, 2). Operation 2 is matrix addition: add 5 to every x and 2 to every y.
+      T has the same column three times because every corner moves the same amount.
+      Final answer: the game draws the triangle through (1, 2), (7, 0) and (7, 4). It's facing left, twice as big, and in the right place."
+    </aside>
+  </section>
+
+  <!-- ============================================================ 5 -->
+  <section class="slide" id="det" data-name="6 · Check with the determinant">
+    <h2 class="local">Checking the answer: the determinant</h2>
+    <figure class="manim-clip" data-manim-clip="AreaCheck" data-steps-from="1"
+            style="left:60px;top:150px;width:1000px;height:860px"></figure>
+
+    <div class="abs rcol" style="top:150px;left:1130px;width:740px">
+      <div class="eq e40" data-tex="\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc"></div>
+      <p class="cap" style="margin:10px 0 0">= the number a matrix multiplies every area by</p>
+    </div>
+    <div class="abs" data-step="1" style="top:370px;left:1130px;width:740px">
+      <div class="eq e36" data-tex="\det R=0\cdot0-(-1)\cdot1=1"></div>
+      <p class="cap" style="margin:6px 0 0">turning never changes size: the ship's area stays 3</p>
+    </div>
+    <div class="abs" data-step="2" style="top:540px;left:1130px;width:740px">
+      <div class="eq e36" data-tex="\det S=2\cdot2-0\cdot0=4"></div>
+      <div class="eq e36" style="margin-top:14px" data-tex="\det M=0\cdot0-(-2)\cdot2=\warm{4}"></div>
+      <div class="eq e36" style="margin-top:14px" data-tex="\text{new area}=\tfrac12\cdot4\cdot6=12=\warm{4}\times3\ \checkmark"></div>
+      <p class="cap" style="margin:6px 0 0">base 4, from (2, −2) to (2, 2); height 6, back to x = −4</p>
+    </div>
+    <div class="abs" data-step="3" style="top:875px;left:1130px;width:740px">
+      <p class="cap ink" style="margin:0">Negative det = mirror image (sprite flips to face the other way). det = 0 squashes it flat.</p>
+    </div>
+
+    <aside class="notes">
+      (≈50 s) "How do I know my answer is right? I connected it to determinants.
+      For a 2×2 matrix, the determinant is ad minus bc, and it tells you how much the matrix multiplies areas.
+      The orange square has area 1 and the ship has area 3: half of base 2 times height 3."
+    </aside>
+    <aside class="notes" data-step="1">
+      "The determinant of R is 1, so turning shouldn't change any area, and it doesn't. Still 1 and 3."
+    </aside>
+    <aside class="notes" data-step="2">
+      "The determinant of S is 4, and so is the determinant of M. So every area should get 4 times bigger.
+      The square becomes 2 by 2, area 4. The ship: base 4, height 6, half of that is 12, which is 4 times 3. It checks out.
+      Moving the ship with T doesn't change its size at all, so the final ship is also 12."
+    </aside>
+    <aside class="notes" data-step="3">
+      "Bonus: a negative determinant means the picture got mirrored. That's how a game flips a character to face the other way.
+      A determinant of 0 would squash the ship flat into a line."
+    </aside>
+  </section>
+
+  <!-- ============================================================ 6 -->
+  <section class="slide" id="speed" data-name="7 · Why it is efficient">
+    <h2 class="local">Why linear algebra makes games fast</h2>
+
+    <div class="abs" style="left:120px;top:150px;width:860px">
+      <p class="cap ink" style="margin:0 0 14px">Write each point as (x, y, <span class="warm">1</span>). Then moving is a multiplication too: <span class="cite">(Shreiner et al.; de Vries, “Transformations”)</span></p>
+      <div class="eq e36" data-tex="\begin{bmatrix}1&0&5\\0&1&2\\0&0&1\end{bmatrix}\begin{bmatrix}x\\y\\\warm{1}\end{bmatrix}=\begin{bmatrix}x+5\\y+2\\1\end{bmatrix}"></div>
+    </div>
+    <div class="abs" data-step="1" style="left:120px;top:480px;width:860px">
+      <p class="cap ink" style="margin:0 0 14px">So turn, grow <i>and</i> move combine into <span class="warm">one</span> matrix:</p>
+      <div class="eq e30" data-tex="G=\begin{bmatrix}1&0&5\\0&1&2\\0&0&1\end{bmatrix}\begin{bmatrix}0&-2&0\\2&0&0\\0&0&1\end{bmatrix}=\begin{bmatrix}0&-2&5\\2&0&2\\0&0&1\end{bmatrix}"></div>
+      <div class="eq e30" style="margin-top:18px" data-tex="G\begin{bmatrix}0\\2\\1\end{bmatrix}=\begin{bmatrix}0\cdot0+(-2)\cdot2+5\cdot1\\2\cdot0+0\cdot2+2\cdot1\\0+0+1\end{bmatrix}=\begin{bmatrix}\warm{1}\\\warm{2}\\1\end{bmatrix}"></div>
+      <p class="cap" style="margin:8px 0 0">the nose lands at (1, 2), same as before ✓</p>
+    </div>
+
+    <div class="abs" data-step="2" style="left:1060px;top:150px;width:780px">
+      <p class="cap ink" style="margin:0">A 3D character with <span class="warm">10,000 vertices</span>, three 4×4 matrices (model, view, projection), for one frame:</p>
+    </div>
+    <div class="abs bars" data-step="2" style="top:330px">
+      <div class="barlab">One matrix at a time: 3 × 16 = 48 multiplications per vertex</div>
+      <div class="bar" style="width:700px;background:var(--rose)"></div>
+      <div class="barlab rose">480,000 multiplications</div>
+    </div>
+    <div class="abs bars" data-step="3" style="top:560px">
+      <div class="barlab">Combine first: 16 per vertex (plus 128 once)</div>
+      <div class="bar" style="width:234px;background:var(--green)"></div>
+      <div class="barlab green">160,128 multiplications</div>
+      <p class="cap ink" style="margin:40px 0 0">About <span class="warm">3× less work</span>. At 60 frames per second that's 9.6 million instead of 28.8 million multiplications every second.</p>
+    </div>
+
+    <aside class="notes">
+      (≈45 s) "How does linear algebra make this efficient? In my demo, moving was addition, so it couldn't be combined with
+      the other matrices. Real games use a trick from the OpenGL Programming Guide by Dave Shreiner and his co-authors:
+      add a 1 as a third coordinate. Then this 3×3 matrix moves a point by (5, 2) using multiplication."
+    </aside>
+    <aside class="notes" data-step="1">
+      "Now all three moves multiply together into one matrix G. Check it on the nose (0, 2): we get (1, 2),
+      the same answer as my demo. One matrix does the whole job."
+    </aside>
+    <aside class="notes" data-step="2">
+      "Why does that matter? Take a 3D character with 10,000 vertices (an example size). In 3D the matrices are 4×4, so each
+      matrix-times-vertex is 16 multiplications. Doing model, view and projection one at a time is 48 per vertex:
+      480,000 multiplications for one frame."
+    </aside>
+    <aside class="notes" data-step="3">
+      "If you multiply the three matrices together first, which costs 128 multiplications once, each vertex only needs 16.
+      That's about 3 times less work, every single frame. That's why games combine matrices."
+    </aside>
+  </section>
+
+  <!-- ============================================================ 7 -->
+  <section class="slide" id="end" data-name="8 · Conclusion and reflection">
+    <h2 class="local">Conclusion &amp; reflection</h2>
+    <div class="abs found">
+      <div class="colhead">What I found</div>
+      <p>A game object is a <span class="warm">matrix</span>, with one column per vertex.</p>
+      <p>Moving it is matrix math: <span class="cool">multiply</span> to turn or grow, <span class="cool">add</span> to move.</p>
+      <p>The <span class="warm">determinant</span> checks the result: it's the area scale factor.</p>
+      <p>Combining matrices first saves millions of calculations every second.</p>
+    </div>
+    <div class="abs refl" data-step="1">
+      <div class="colhead">Reflection</div>
+      <p><b>Most interesting:</b> a matrix's columns are just where î and ĵ land, so I can write a rotation matrix by picturing it instead of memorizing it.</p>
+      <p><b>Surprising:</b> one frame of a game can take hundreds of thousands of multiplications, and graphics cards are built to do them all at once.</p>
+      <p><b>How my view changed:</b> I used to see matrices as tables of numbers. Now I see them as moves you can stack together.</p>
+      <p><b>Where else:</b> animated movies, phone camera filters and AR, map apps that turn as you walk, and AI models, which are mostly huge matrix multiplications.</p>
+    </div>
+    <aside class="notes">
+      (≈40 s) "To wrap up: in a video game, every object is a matrix of points. Turning and resizing are matrix multiplication,
+      moving is matrix addition, the determinant tells you how the size changed, and combining matrices first is what makes it fast enough for 60 frames a second."
+    </aside>
+    <aside class="notes" data-step="1">
+      Say these in your own words. "The most interesting part was that the columns of a matrix are just where the two arrows land,
+      so I can picture a rotation matrix instead of memorizing it. What surprised me was how much math happens in every frame.
+      I used to see matrices as tables of numbers; now I see them as moves you can stack together. The same math shows up in animated movies,
+      phone filters and AR, map apps, and AI models."
+    </aside>
+  </section>
+
+  <!-- ============================================================ refs -->
+  <section class="slide" id="references" data-name="Works Cited" data-transition="fade">
+    <h2 class="local">Works Cited</h2>
+    <div class="references">
+      <p>Adobe. “3D Polygon Modeling.” <i>Adobe Substance 3D</i>, www.adobe.com/products/substance3d/discover/3d-polygon-modeling. Accessed 7 Dec. 2026.</p>
+      <p>de Vries, Joey. “Coordinate Systems.” <i>LearnOpenGL</i>, learnopengl.com/Getting-started/Coordinate-Systems. Accessed 7 Dec. 2026.</p>
+      <p>---. “Transformations.” <i>LearnOpenGL</i>, learnopengl.com/Getting-started/Transformations. Accessed 7 Dec. 2026.</p>
+      <p>Khronos Group. “Vertex Shader.” <i>OpenGL Wiki</i>, www.opengl.org/wiki/Vertex_Shader. Accessed 7 Dec. 2026.</p>
+      <p>Mozilla. “WebGL Model View Projection.” <i>MDN Web Docs</i>, developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection. Accessed 7 Dec. 2026.</p>
+      <p>“Polygon Mesh.” <i>Wikipedia</i>, Wikimedia Foundation, en.wikipedia.org/wiki/Polygon_mesh. Accessed 7 Dec. 2026.</p>
+      <p>Sanderson, Grant. “Linear Transformations and Matrices.” <i>3Blue1Brown</i>, 7 Aug. 2016, www.3blue1brown.com/lessons/linear-transformations.</p>
+      <p>Shreiner, Dave, et al. <i>OpenGL Programming Guide: The Official Guide to Learning OpenGL, Version 4.3</i>. 8th ed., Addison-Wesley, 2013.</p>
+      <p>Unity Technologies. “Transform.localToWorldMatrix.” <i>Unity Scripting API</i>, docs.unity3d.com/ScriptReference/Transform-localToWorldMatrix.html. Accessed 7 Dec. 2026.</p>
+      <p>Wright, Richard S., Jr. “Basic Rendering in OpenGL.” <i>InformIT</i>, www.informit.com/articles/article.aspx?p=1616796. Accessed 7 Dec. 2026.</p>
+      <p><b>Visuals:</b> all animations are original, made for this project with Manim Community v0.22.1 (scenes/game.py). The ship, its coordinates and the 10,000-vertex character are invented examples.</p>
+      <p>Set in Fira Sans (SIL Open Font License). Equations typeset with KaTeX (MIT).</p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

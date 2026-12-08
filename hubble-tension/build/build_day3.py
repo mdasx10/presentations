@@ -8,6 +8,44 @@ from svgkit import Axis, COL, band, errbar, esc, fill, h0_axis, whisker  # noqa:
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "day3")
 
+import re
+
+
+def shift_steps(svg, k=1):
+    """Show a whole group one advance later: wrap it in data-step=k and push inner steps by k."""
+    svg = re.sub(r'data-step="(\d+)"', lambda m: f'data-step="{int(m.group(1)) + k}"', svg)
+    return f'<g data-step="{k}">' + svg + '</g>'
+
+HUBBLE1929 = [(0.03, 45), (0.03, -20), (0.21, 55), (0.26, 10), (0.27, -55), (0.27, -110), (0.45, 385), (0.50, 450),
+              (0.50, 410), (0.63, 330), (0.80, 360), (0.90, 580), (0.90, 420), (0.90, 230), (0.90, 120), (1.00, 820),
+              (1.10, 710), (1.10, 560), (1.40, 600), (1.70, 1060), (2.00, 1120), (2.00, 890), (2.00, 845), (2.00, 540)]
+
+
+def hubble1929():
+    """Hubble's 1929 velocity-distance diagram, points digitized from Freedman & Madore 2010 Fig. 1."""
+    X0, X1, Y0, Y1 = 420, 1500, 880, 170
+    px = lambda d: X0 + (X1 - X0) * d / 2.2
+    py = lambda v: Y0 - (Y0 - Y1) * (v + 300) / 1500
+    o = ['<g data-exit="1">']
+    for v in [0, 500, 1000]:
+        o.append(f'<line x1="{X0}" y1="{py(v):.1f}" x2="{X1}" y2="{py(v):.1f}" stroke="var(--rule)" stroke-width="1.5"/>'
+                 f'<text x="{X0 - 16}" y="{py(v) + 9:.1f}" font-size="26" fill="var(--muted)" text-anchor="end">{v:,}</text>')
+    o.append(f'<line x1="{X0}" y1="{Y0}" x2="{X1}" y2="{Y0}" stroke="var(--muted)" stroke-width="3"/>')
+    for d in [0, 0.5, 1.0, 1.5, 2.0]:
+        o.append(f'<line x1="{px(d):.1f}" y1="{Y0}" x2="{px(d):.1f}" y2="{Y0 + 12}" stroke="var(--muted)" stroke-width="3"/>'
+                 f'<text x="{px(d):.1f}" y="{Y0 + 46}" font-size="26" fill="var(--muted)" text-anchor="middle">{d:g}</text>')
+    o.append(f'<text x="{(X0 + X1) / 2:.0f}" y="{Y0 + 96}" font-size="26" fill="var(--muted)" text-anchor="middle">distance (Mpc), as Hubble estimated it</text>')
+    o.append(f'<text x="{X0}" y="{Y1 - 30}" font-size="26" fill="var(--muted)">velocity (km/s)</text>')
+    o.append(f'<line x1="{px(0):.1f}" y1="{py(0):.1f}" x2="{px(2.15):.1f}" y2="{py(500 * 2.15):.1f}" stroke="var(--warm)" stroke-width="4"/>'
+             f'<text x="{px(2.15) + 18:.1f}" y="{py(1075) + 10:.1f}" font-size="32" fill="var(--warm)">≈ 500 km/s per Mpc</text>')
+    for d, v in HUBBLE1929:
+        o.append(f'<circle cx="{px(d):.1f}" cy="{py(v):.1f}" r="11" fill="var(--ink)"/>')
+    o.append(f'<circle cx="{px(1.4):.1f}" cy="{py(600):.1f}" r="11" fill="var(--cool)"/>'
+             f'<text x="{px(1.4) + 24:.1f}" y="{py(600) + 2:.1f}" font-size="28" fill="var(--cool)">NGC 4258</text>'
+             f'<text x="{px(1.4) + 24:.1f}" y="{py(600) + 34:.1f}" font-size="24" fill="var(--muted)">today: 7.6 Mpc</text>')
+    o.append('</g>')
+    return "\n".join(o)
+
 
 def history():
     X0, X1, Y0, Y1 = 210, 1180, 860, 170
@@ -166,7 +204,7 @@ def verdict():
 
 if __name__ == "__main__":
     fill(os.path.join(ROOT, "src", "index.src.html"), os.path.join(ROOT, "index.html"), {
-        "history": history(), "knockout": knockout(), "crowd": crowd(), "dispute": dispute(), "camps": camps(),
+        "history": hubble1929() + "\n" + shift_steps(history()), "knockout": knockout(), "crowd": crowd(), "dispute": dispute(), "camps": camps(),
         "verdict": verdict(),
     })
     print("built day3/index.html")

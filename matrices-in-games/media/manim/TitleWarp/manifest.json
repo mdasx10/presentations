@@ -1,0 +1,29 @@
+{
+  "scene": "TitleWarp",
+  "source": "../../scenes/game.py",
+  "manim_version": "0.22.1",
+  "width": 1060,
+  "height": 1080,
+  "fps": 30,
+  "region": [
+    1060,
+    1080
+  ],
+  "sections": [
+    {
+      "name": "The grid turns inside out and every straight line becomes a circle",
+      "src": "s00.mp4",
+      "duration": 6.1
+    }
+  ],
+  "states": [
+    {
+      "still": "state00.png",
+      "label": "Before: The grid turns inside out and every straight line becomes a circle"
+    },
+    {
+      "still": "state01.png",
+      "label": "The grid turns inside out and every straight line becomes a circle"
+    }
+  ]
+}

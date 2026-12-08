@@ -1,0 +1,29 @@
+{
+  "scene": "ShipMesh",
+  "source": "../../scenes/game.py",
+  "manim_version": "0.22.1",
+  "width": 900,
+  "height": 900,
+  "fps": 30,
+  "region": [
+    900,
+    900
+  ],
+  "sections": [
+    {
+      "name": "Every corner of the mesh is a point with coordinates",
+      "src": "s00.mp4",
+      "duration": 2.6
+    }
+  ],
+  "states": [
+    {
+      "still": "state00.png",
+      "label": "Before: Every corner of the mesh is a point with coordinates"
+    },
+    {
+      "still": "state01.png",
+      "label": "Every corner of the mesh is a point with coordinates"
+    }
+  ]
+}

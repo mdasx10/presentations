@@ -29,6 +29,9 @@
   .eqcol .eq { margin-bottom: 18px; }
   img.paper { position: absolute; background: #fff; border-radius: 6px; }
   .cover { position: absolute; inset: 0; background: #111111; }
+  .lv { font-size: 24px; line-height: 1.3; color: var(--ink); }
+  .lv .mut { color: var(--muted); }
+  .lv b { font-weight: 500; color: var(--warm); }
   #references .references { top: 46px; line-height: 1.28; }
   #references .references p { margin: 0 0 14px; }
   .credit { position: absolute; right: 40px; bottom: 30px; font-size: 24px; color: var(--muted); }
@@ -241,6 +244,12 @@
     <aside class="notes" data-step="0"><b>Say:</b> Cepheids are giant pulsating stars. This light curve shows one brightening and dimming. Its period is 30 days.</aside>
     <div class="cover" data-step="1" data-exit="2"></div>
     <img class="paper" src="media/leavitt1912_figs.png" alt="Henrietta Leavitt's 1912 plots of 25 Cepheids in the Small Magellanic Cloud: magnitude against period, and against log period, where the points follow straight lines" data-step="1" data-exit="2" style="left:240px;top:190px;width:1440px">
+    <div class="abs lv" data-step="1" data-exit="2" style="left:310px;top:128px;width:620px;text-align:center">Fig. 1: brightness against <b>period</b></div>
+    <div class="abs lv" data-step="1" data-exit="2" style="left:1090px;top:128px;width:520px;text-align:center">Fig. 2: brightness against <b>log of period</b></div>
+    <div class="abs lv" data-step="1" data-exit="2" style="left:20px;top:330px;width:205px;text-align:right">apparent magnitude<br><span class="mut">smaller number = brighter, so brighter is up</span><br><br><span class="mut">12</span> brighter<br>↑<br>↓<br><span class="mut">16</span> fainter</div>
+    <div class="abs lv" data-step="1" data-exit="2" style="left:310px;top:915px;width:620px;text-align:center">period in days</div>
+    <div class="abs lv" data-step="1" data-exit="2" style="left:1090px;top:915px;width:520px;text-align:center">log₁₀(period): 0 = 1 day, 1 = 10 days, 2 = 100 days</div>
+    <div class="abs lv" data-step="1" data-exit="2" style="left:1700px;top:330px;width:200px">25 Cepheids in the Small Magellanic Cloud, all at about the same distance<br><br><span class="mut">upper line: each star at its brightest<br>lower line: at its faintest</span></div>
     <div class="credit" data-step="1" data-exit="2">Leavitt &amp; Pickering 1912, Harvard College Observatory Circular 173</div>
     <aside class="notes" data-step="1"><b>Say:</b> In 1912 Henrietta Leavitt measured 25 Cepheids in the Small Magellanic Cloud. These are her actual plots. Up is brighter. On the left, brightness against period; on the right, against the log of the period, where the points fall on straight lines. Brighter Cepheids pulse more slowly. Because all these stars are at about the same distance, the pattern is about their true brightness.</aside>
     <aside class="notes" data-step="2"><b>Say:</b> Once that law is calibrated with parallaxes, the period tells you the star's true brightness: a 30-day Cepheid has absolute magnitude about −5.2.</aside>

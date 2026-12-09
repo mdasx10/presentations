@@ -95,6 +95,17 @@
   .eqs .katex-display { margin: 0; }
   .eqs.pill { background: rgba(17,17,17,.88); padding: 8px 16px; border-radius: 8px; }
   .eqs .lab { display: block; font-size: 24px; color: var(--muted); font-family: "Fira Sans", sans-serif; margin-bottom: 4px; }
+  .px { position: absolute; top: 230px; width: 780px; height: 540px; border-radius: 10px; overflow: hidden; background: url(media/starfield_omegacen.jpg) -560px -300px / 1920px 1080px; border: 1px solid #333; }
+  .px::after { content: ""; position: absolute; inset: 0; background: rgba(17,17,17,.55); z-index: 1; }
+  .px .ns { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; z-index: 2;
+    background: radial-gradient(circle, #fff 0 18%, rgba(255,240,200,.9) 30%, rgba(255,220,150,.35) 55%, rgba(255,220,150,0) 72%); }
+  .px .ghost { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 3px dashed var(--muted); z-index: 2; }
+  .px .ref { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 3px solid var(--cool); z-index: 2; }
+  .px .vl { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed rgba(255,255,255,.35); z-index: 2; }
+  .pxl { position: absolute; top: 175px; width: 780px; font-size: 32px; }
+  .pxl span { color: var(--muted); font-size: 24px; margin-left: 12px; }
+  .pxn { position: absolute; top: 800px; left: 120px; width: 1680px; font-size: 28px; line-height: 1.4; }
+  .pxn .mut { color: var(--muted); font-size: 24px; }
 </style>
 </head>
 <body>
@@ -140,7 +151,6 @@
     <img class="abs" src="media/r22_ngc4258.jpg" alt="The spiral galaxy NGC 4258, about 7.6 megaparsecs away" data-step="1" style="left:1590px;top:110px;width:230px;height:230px">
     <div class="abs" data-step="1" style="left:1500px;top:350px;width:410px;text-align:center;font-size:24px;color:var(--muted)">a nearby galaxy (NGC 4258)</div>
     <div class="credit" data-step="1">ESA and the Planck Collaboration · Riess et al. 2022, Fig. 4</div>
-    <div class="eqs" data-step="2" style="left:610px;top:40px;width:700px;text-align:center;font-size:34px;"><div data-tex="\frac{73.0 - 67.4}{\sqrt{0.5^2 + 1.0^2}} \approx 5\sigma"></div></div>
     <aside class="notes" data-step="0"><b>Say:</b> This week is about one number, H₀: how fast the universe is expanding today. Two very good ways of getting it disagree. Point at each: 67.4 on the left, 73.0 on the right.</aside>
     <aside class="notes" data-step="1"><b>Say:</b> The left value is a <i>prediction</i>: take this picture of the universe when it was 380,000 years old (the cosmic microwave background, top left) and run our standard model forward to today. The right value is a <i>measurement</i>: find distances to nearby galaxies like this one directly and compare them with how fast those galaxies recede.</aside>
     <aside class="notes" data-step="2"><b>Say:</b> They differ by about 9%. Each error bar is only about 1%. That combination is why nobody can shrug this off.</aside>
@@ -231,7 +241,7 @@
 <line x1="1110.0" y1="730" x2="1110.0" y2="742" stroke="var(--muted)" stroke-width="3"/><text x="1110.0" y="774" font-size="26" fill="var(--muted)" text-anchor="middle">600</text>
 <line x1="1410.0" y1="730" x2="1410.0" y2="742" stroke="var(--muted)" stroke-width="3"/><text x="1410.0" y="774" font-size="26" fill="var(--muted)" text-anchor="middle">650</text>
 <line x1="1710.0" y1="730" x2="1710.0" y2="742" stroke="var(--muted)" stroke-width="3"/><text x="1710.0" y="774" font-size="26" fill="var(--muted)" text-anchor="middle">700</text>
-<text x="1710" y="774" font-size="26" fill="var(--muted)" text-anchor="end" dx="110">nm</text>
+<text x="960.0" y="814" font-size="26" fill="var(--muted)" text-anchor="middle">wavelength (nm)</text>
     </svg>
     <div class="abs eqcol" data-step="2" style="left:420px;top:840px;width:1100px;text-align:center">
       <div class="eq" data-tex="z = \frac{\Delta\lambda}{\lambda} = 0.0243 \quad\Rightarrow\quad v \approx c\,z \approx \warm{7{,}300\ \text{km/s}}"></div>
@@ -289,11 +299,18 @@
   <section class="slide" id="parallax" data-name="Rung 1: parallax">
     <figure class="manim-clip" data-manim-clip="Parallax" data-steps-from="1" style="left:0;top:0;width:1920px;height:1080px"></figure>
     <div class="eqs" data-step="3" style="left:1330px;top:930px;width:480px;text-align:center;font-size:34px;"><div data-tex="d\,[\text{pc}] = \frac{1}{p\,[\text{arcsec}]}"></div></div>
+    <div class="cover" data-step="4"></div>
+    <div class="pxl" data-step="4" style="left:120px">January<span>photo of one small patch of sky</span></div>
+    <div class="px" data-step="4" style="left:120px"><div class="vl" style="left:390px"></div><div class="ref" style="left:563px;top:222px;width:62px;height:62px;margin:-31px 0 0 -31px"></div><div class="ns" style="left:390px;top:300px"></div></div>
+    <div class="pxl" data-step="4" style="left:1020px">July<span>same patch, six months later</span></div>
+    <div class="px" data-step="4" style="left:1020px"><div class="vl" style="left:390px"></div><div class="ref" style="left:563px;top:222px;width:62px;height:62px;margin:-31px 0 0 -31px"></div><div class="ghost" style="left:390px;top:300px"></div><div class="ns" style="left:470px;top:300px"></div></div>
+    <div class="pxn" data-step="4">The background stars (blue circle marks one) sit in exactly the same place in both photos. Only the nearby star has moved: the dashed circle shows where it was in January.<br><span class="mut">Shift hugely exaggerated: for real stars it is a small fraction of a pixel, which is why Gaia needed years of repeated measurements. Background: Hubble image of Omega Centauri (NASA, ESA, Hubble SM4 ERO Team).</span></div>
         <aside class="notes" data-step="0"><b>Say:</b> The bottom rung: how do you measure a distance with no assumptions at all? With triangles.</aside>
     <aside class="notes" data-step="1"><b>Say:</b> In January we see the nearby star lined up with one patch of distant background stars.</aside>
     <aside class="notes" data-step="2"><b>Say:</b> Six months later Earth is on the other side of its orbit, 2 AU away. The star appears to have shifted against the background.</aside>
     <aside class="notes" data-step="3"><b>Say:</b> The parallax angle p is the angle that 1 AU (the Earth–Sun distance) makes at the star. Knowing the baseline and the angle gives the distance: d = 1 AU / p.</aside>
     <aside class="notes" data-step="3"><b>Say:</b> The unit “parsec” is defined by this: parallax of one arcsecond. For Milky Way Cepheids the angles are tiny, about a milliarcsecond, like a coin seen from 5,000 km. The Gaia satellite and the Hubble Space Telescope measure these.</aside>
+    <aside class="notes" data-step="4"><b>Say:</b> Here's what that looks like in practice. Two photos of the same patch of sky, six months apart. Every background star is in the same place; look at the blue circle. But the nearby star has moved: the dashed circle is where it was in January. Measure that shift, halve it, and that's p. Real shifts are far smaller than this, a fraction of a pixel, which is why it takes a satellite like Gaia years of repeated measurements.</aside>
     <aside class="notes"><b>Understand it.</b> Small angle: p (radians) = 1 AU / d, so d[pc] = 1/p[arcsec]. 1 mas = 4.85 × 10⁻⁹ rad; a 2.4 cm coin at 4,950 km subtends 1 mas [calc]. The drawing is not to scale: real parallaxes are millions of times smaller than drawn. The other anchors are also geometric. Detached eclipsing binaries (LMC, SMC) give stellar radii from eclipse timing and orbital speeds. Masers (NGC 4258) give a disk’s physical size from its rotation [guide §6].<br><b>If asked</b> “Why not use parallax further out?”: beyond a few thousand parsecs the angles become too small to measure precisely, and other galaxies are far beyond reach. That’s why we need “standard candles”, objects of known brightness.</aside>
   </section>
 
@@ -308,11 +325,11 @@
 <text x="525.0" y="660" font-size="26" fill="var(--muted)" text-anchor="middle">30</text>
 <text x="702.5" y="660" font-size="26" fill="var(--muted)" text-anchor="middle">45</text>
 <text x="880.0" y="660" font-size="26" fill="var(--muted)" text-anchor="middle">60</text>
-<text x="525.0" y="704" font-size="26" fill="var(--muted)" text-anchor="middle">days</text>
+<text x="525.0" y="704" font-size="26" fill="var(--muted)" text-anchor="middle">time (days)</text>
 <text x="156" y="337.3" font-size="26" fill="var(--muted)" text-anchor="end">25.6</text>
 <text x="156" y="454.0" font-size="26" fill="var(--muted)" text-anchor="end">26.0</text>
 <text x="156" y="570.7" font-size="26" fill="var(--muted)" text-anchor="end">26.4</text>
-<text x="170" y="174" font-size="26" fill="var(--muted)">apparent magnitude m (brighter ↑)</text>
+<text x="170" y="174" font-size="26" fill="var(--muted)">apparent magnitude m (mag, brighter ↑)</text>
 <line x1="170" y1="445.0" x2="880" y2="445.0" stroke="var(--muted)" stroke-width="2" stroke-dasharray="10 10"/>
 <text x="894" y="454.0" font-size="28" fill="var(--muted)">average</text>
 <path d="M399.9 280 V264 H754.9 V280" fill="none" stroke="var(--warm)" stroke-width="4"/><text x="577.4" y="250" font-size="34" fill="var(--warm)" text-anchor="middle">P = 30 days</text>
@@ -325,7 +342,7 @@
 <text x="1136" y="559.0" font-size="26" fill="var(--muted)" text-anchor="end">−3</text>
 <text x="1136" y="419.0" font-size="26" fill="var(--muted)" text-anchor="end">−5</text>
 <text x="1136" y="279.0" font-size="26" fill="var(--muted)" text-anchor="end">−7</text>
-<text x="1150" y="174" font-size="26" fill="var(--muted)">absolute magnitude M (brighter ↑)</text>
+<text x="1150" y="174" font-size="26" fill="var(--muted)">absolute magnitude M (mag, brighter ↑)</text>
 <line x1="1172.9" y1="570.1" x2="1780.9" y2="343.8" stroke="var(--ink)" stroke-width="6"/>
 <text x="1250.6" y="593.1" font-size="30" fill="var(--ink)">Leavitt law</text>
 <g data-step="2"><line x1="1642.4" y1="620" x2="1642.4" y2="395.3" stroke="var(--warm)" stroke-width="3" stroke-dasharray="10 8"/><line x1="1642.4" y1="395.3" x2="1150" y2="395.3" stroke="var(--warm)" stroke-width="3" stroke-dasharray="10 8"/><circle cx="1642.4" cy="395.3" r="12" fill="var(--warm)"/><text x="1168" y="377.3" font-size="34" fill="var(--warm)">M = −5.2</text></g>
@@ -339,7 +356,7 @@
     <img class="paper" src="media/leavitt1912_figs.png" alt="Henrietta Leavitt's 1912 plots of 25 Cepheids in the Small Magellanic Cloud: magnitude against period, and against log period, where the points follow straight lines" data-step="1" data-exit="2" style="left:240px;top:190px;width:1440px">
     <div class="abs lv" data-step="1" data-exit="2" style="left:310px;top:128px;width:620px;text-align:center">Fig. 1: brightness against <b>period</b></div>
     <div class="abs lv" data-step="1" data-exit="2" style="left:1090px;top:128px;width:520px;text-align:center">Fig. 2: brightness against <b>log of period</b></div>
-    <div class="abs lv" data-step="1" data-exit="2" style="left:20px;top:330px;width:205px;text-align:right">apparent magnitude<br><span class="mut">smaller number = brighter, so brighter is up</span><br><br><span class="mut">12</span> brighter<br>↑<br>↓<br><span class="mut">16</span> fainter</div>
+    <div class="abs lv" data-step="1" data-exit="2" style="left:20px;top:330px;width:205px;text-align:right">apparent magnitude (mag)<br><span class="mut">smaller number = brighter, so brighter is up</span><br><br><span class="mut">12</span> brighter<br>↑<br>↓<br><span class="mut">16</span> fainter</div>
     <div class="abs lv" data-step="1" data-exit="2" style="left:310px;top:915px;width:620px;text-align:center">period in days</div>
     <div class="abs lv" data-step="1" data-exit="2" style="left:1090px;top:915px;width:520px;text-align:center">log₁₀(period): 0 = 1 day, 1 = 10 days, 2 = 100 days</div>
     <div class="abs lv" data-step="1" data-exit="2" style="left:1700px;top:330px;width:200px">25 Cepheids in the Small Magellanic Cloud, all at about the same distance<br><br><span class="mut">upper line: each star at its brightest<br>lower line: at its faintest</span></div>
@@ -376,12 +393,12 @@
 <text x="580.0" y="760" font-size="26" fill="var(--muted)" text-anchor="middle">+15</text>
 <text x="770.0" y="760" font-size="26" fill="var(--muted)" text-anchor="middle">+30</text>
 <text x="960.0" y="760" font-size="26" fill="var(--muted)" text-anchor="middle">+45</text>
-<text x="580.0" y="804" font-size="26" fill="var(--muted)" text-anchor="middle">days from peak</text>
+<text x="580.0" y="804" font-size="26" fill="var(--muted)" text-anchor="middle">time from peak (days)</text>
 <text x="186" y="296.6" font-size="26" fill="var(--muted)" text-anchor="end">12</text>
 <text x="186" y="440.8" font-size="26" fill="var(--muted)" text-anchor="end">13</text>
 <text x="186" y="584.9" font-size="26" fill="var(--muted)" text-anchor="end">14</text>
 <text x="186" y="729.0" font-size="26" fill="var(--muted)" text-anchor="end">15</text>
-<text x="200" y="184" font-size="26" fill="var(--muted)">apparent magnitude (brighter ↑)</text>
+<text x="200" y="184" font-size="26" fill="var(--muted)">apparent magnitude m (mag, brighter ↑)</text>
 <text x="618.0" y="518.2" font-size="30" fill="var(--cool)">Type Ia supernova</text>
 <g data-step="1"><line x1="363.9" y1="287.6" x2="1020" y2="287.6" stroke="var(--warm)" stroke-width="3" stroke-dasharray="10 8"/><circle cx="363.9" cy="287.6" r="12" fill="var(--warm)"/></g>
     </svg>
@@ -608,7 +625,7 @@
       <p><b>Course sources.</b> Cai &amp; Wang 2026, “The Hubble tension: A decade review”, arXiv:2606.20434 (CW26). Di Valentino et al. 2021, CQG 38, 153001 (DV21). PDG Reviews 22 (Big-Bang Cosmology) and 25 (Cosmological Parameters), 2025. Ord, “The edges of our universe”. Presenter’s study guide (Oct 2026).</p>
       <p><b>Measurements.</b> Riess et al. 2022, ApJL 934, L7 (SH0ES, 73.04 ± 1.04; M<sub>B</sub> = −19.253 ± 0.027). Planck Collaboration 2020, A&amp;A 641, A6. Riess et al. 2024, ApJL 962, L17 and 2025, ApJL 992, L34 (JWST Cepheids). H0DN Collaboration 2026, A&amp;A 708, A166. Freedman et al. 2025, ApJ 985, 203 (CCHP). TDCOSMO 2026, arXiv:2610.14781. Values on slide 13 as compiled in CW26 and the study guide §10.</p>
       <p><b>Deep field (slide 2):</b> Hubble Ultra Deep Field, NASA, ESA, S. Beckwith (STScI) and the HUDF Team (Hubble ACS); crop of the NASA 2024 HUDF poster image. The 35 galaxies that fly into the diagram are cut from the same crop.</p>
-      <p><b>Images, slides 1 and 5:</b> Planck all-sky CMB map (SMICA), ESA and the Planck Collaboration. Milky Way, LMC, NGC 4258 and six supernova hosts: tiles cropped from Riess et al. 2022, Fig. 4 (ESA/Hubble, ESA/Gaia). Hubble-flow thumbnail: HUDF crop as above.</p>
+      <p><b>Images, slides 1 and 5:</b> Planck all-sky CMB map (SMICA), ESA and the Planck Collaboration. Milky Way, LMC, NGC 4258 and six supernova hosts: tiles cropped from Riess et al. 2022, Fig. 4 (ESA/Hubble, ESA/Gaia). Hubble-flow thumbnail: HUDF crop as above. Parallax photo pair (slide 6): a crop of the Hubble image of Omega Centauri (NASA, ESA and the Hubble SM4 ERO Team), dimmed, with a drawn nearby star whose shift is hugely exaggerated.</p>
       <p><b>Historical figures (slides 7 and 8):</b> Leavitt &amp; Pickering 1912, Harvard College Observatory Circular 173, Figs 1 and 2 (public domain), via NASA ADS. Calan/Tololo Type Ia light curves before and after the stretch correction: Perlmutter, Nobel Lecture 2011, Fig. 16, after Kim et al. 1997; caption cropped, shown for classroom use with credit.</p>
       <p><b>Reproduced figure (slide 11):</b> Riess et al. 2022, “A Comprehensive Measurement of the Local Value of the Hubble Constant…”, ApJL 934, L7, arXiv:2112.04510, Fig. 12 (complete distance ladder), cropped, shown for classroom use with credit.</p>
       <p><b>Leavitt law (slide 7):</b> V-band calibration from HST parallaxes, Benedict et al. 2007, AJ 133, 1810: M<sub>V</sub> = −2.43 (log P − 1) − 4.05. The 30-day Cepheid, its light curve and its host galaxy are illustrative examples, not catalogue objects.</p>
@@ -709,8 +726,8 @@
         HT.line(ctx, px(z * c), Y0, px(z * c), Y0 + 12, K.muted, 3);
         HT.text(ctx, String(z), px(z * c), Y0 + 44, { align: "center" });
       });
-      HT.text(ctx, "redshift z (measured)", (X0 + X1) / 2, Y0 + 92, { align: "center" });
-      HT.text(ctx, "apparent magnitude", X0, Y1 - 112, { align: "left" });
+      HT.text(ctx, "redshift z (measured, no units)", (X0 + X1) / 2, Y0 + 92, { align: "center" });
+      HT.text(ctx, "apparent magnitude m (mag)", X0, Y1 - 112, { align: "left" });
       if (step >= 1) HT.text(ctx, "z < 0.023", X0 + 14, Y1 + 40, { size: 26 });
       // points
       SN.forEach(function (p) {

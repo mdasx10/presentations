@@ -74,7 +74,7 @@ def spectrum():
     for lam in range(450, 701, 50):
         o.append(f'<line x1="{x(lam):.1f}" y1="{ya}" x2="{x(lam):.1f}" y2="{ya + 12}" stroke="var(--muted)" stroke-width="3"/>'
                  f'<text x="{x(lam):.1f}" y="{ya + 44}" font-size="26" fill="var(--muted)" text-anchor="middle">{lam}</text>')
-    o.append(f'<text x="{X1}" y="{ya + 44}" font-size="26" fill="var(--muted)" text-anchor="end" dx="110">nm</text>')
+    o.append(f'<text x="{(X0 + X1) / 2}" y="{ya + 84}" font-size="26" fill="var(--muted)" text-anchor="middle">wavelength (nm)</text>')
     return "\n".join(o)
 
 
@@ -96,10 +96,10 @@ def cepheid():
     o.append(f'<line x1="{LX0}" y1="{LY0}" x2="{LX0}" y2="{LY1 - 20}" stroke="var(--muted)" stroke-width="3"/>')
     for t in [0, 15, 30, 45, 60]:
         o.append(f'<text x="{tx(t):.1f}" y="{LY0 + 40}" font-size="26" fill="var(--muted)" text-anchor="middle">{t}</text>')
-    o.append(f'<text x="{(LX0 + LX1) / 2}" y="{LY0 + 84}" font-size="26" fill="var(--muted)" text-anchor="middle">days</text>')
+    o.append(f'<text x="{(LX0 + LX1) / 2}" y="{LY0 + 84}" font-size="26" fill="var(--muted)" text-anchor="middle">time (days)</text>')
     for m in [25.6, 26.0, 26.4]:
         o.append(f'<text x="{LX0 - 14}" y="{my(m) + 9:.1f}" font-size="26" fill="var(--muted)" text-anchor="end">{m:.1f}</text>')
-    o.append(f'<text x="{LX0}" y="{LY1 - 96}" font-size="26" fill="var(--muted)">apparent magnitude m (brighter ↑)</text>')
+    o.append(f'<text x="{LX0}" y="{LY1 - 96}" font-size="26" fill="var(--muted)">apparent magnitude m (mag, brighter ↑)</text>')
     o.append(f'<line x1="{LX0}" y1="{my(m0):.1f}" x2="{LX1}" y2="{my(m0):.1f}" stroke="var(--muted)" stroke-width="2" stroke-dasharray="10 10"/>')
     o.append(f'<text x="{LX1 + 14}" y="{my(m0) + 9:.1f}" font-size="28" fill="var(--muted)">average</text>')
     # period bracket between successive maxima
@@ -123,7 +123,7 @@ def cepheid():
     o.append(f'<text x="{(RX0 + RX1) / 2}" y="{RY0 + 84}" font-size="26" fill="var(--muted)" text-anchor="middle">period (days, log scale)</text>')
     for M in [-3, -5, -7]:
         o.append(f'<text x="{RX0 - 14}" y="{My(M) + 9:.1f}" font-size="26" fill="var(--muted)" text-anchor="end">−{-M}</text>')
-    o.append(f'<text x="{RX0}" y="{RY1 - 96}" font-size="26" fill="var(--muted)">absolute magnitude M (brighter ↑)</text>')
+    o.append(f'<text x="{RX0}" y="{RY1 - 96}" font-size="26" fill="var(--muted)">absolute magnitude M (mag, brighter ↑)</text>')
     o.append(f'<line x1="{lx(0.45):.1f}" y1="{My(law(0.45)):.1f}" x2="{lx(1.78):.1f}" y2="{My(law(1.78)):.1f}" stroke="var(--ink)" stroke-width="6"/>')
     o.append(f'<text x="{lx(0.62):.1f}" y="{My(law(0.62)) + 52:.1f}" font-size="30" fill="var(--ink)">Leavitt law</text>')
     lp = math.log10(30); M30 = law(lp)
@@ -153,10 +153,10 @@ def calibrate():
     o.append(f'<line x1="{X0}" y1="{Y0}" x2="{X0}" y2="{Y1 - 20}" stroke="var(--muted)" stroke-width="3"/>')
     for t in [-15, 0, 15, 30, 45]:
         o.append(f'<text x="{tx(t):.1f}" y="{Y0 + 40}" font-size="26" fill="var(--muted)" text-anchor="middle">{t:+d}</text>'.replace("+0", "0"))
-    o.append(f'<text x="{(X0 + X1) / 2}" y="{Y0 + 84}" font-size="26" fill="var(--muted)" text-anchor="middle">days from peak</text>')
+    o.append(f'<text x="{(X0 + X1) / 2}" y="{Y0 + 84}" font-size="26" fill="var(--muted)" text-anchor="middle">time from peak (days)</text>')
     for m in [12, 13, 14, 15]:
         o.append(f'<text x="{X0 - 14}" y="{my(m) + 9:.1f}" font-size="26" fill="var(--muted)" text-anchor="end">{m}</text>')
-    o.append(f'<text x="{X0}" y="{Y1 - 46}" font-size="26" fill="var(--muted)">apparent magnitude (brighter ↑)</text>')
+    o.append(f'<text x="{X0}" y="{Y1 - 46}" font-size="26" fill="var(--muted)">apparent magnitude m (mag, brighter ↑)</text>')
     o.append(f'<text x="{tx(18):.1f}" y="{my(13.6):.1f}" font-size="30" fill="var(--cool)">Type Ia supernova</text>')
     t_pk = np.linspace(-15, 45, 6001)[np.argmin(shape(np.linspace(-15, 45, 6001)))]
     o.append(f'<g data-step="1"><line x1="{tx(t_pk):.1f}" y1="{my(mpk):.1f}" x2="{X1 + 60}" y2="{my(mpk):.1f}" stroke="var(--warm)" stroke-width="3" stroke-dasharray="10 8"/>'

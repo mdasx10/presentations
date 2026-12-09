@@ -37,8 +37,8 @@ class Standardize(Scene):
                       for d in [-15, 0, 15, 30, 45]])
         yl = VGroup(*[Text(f"−{v}", **SMALL).set_color(MUTED).next_to(ax.c2p(0, v), LEFT, buff=0.18)
                       for v in [17, 18, 19, 20]])
-        xt = Text("days from peak", **SMALL).set_color(MUTED).next_to(ax, DOWN, buff=0.75)
-        yt = Text("absolute magnitude (brighter ↑)", **SMALL).set_color(MUTED).rotate(PI / 2)
+        xt = Text("time from peak (days)", **SMALL).set_color(MUTED).next_to(ax, DOWN, buff=0.75)
+        yt = Text("absolute magnitude M (mag, brighter ↑)", **SMALL).set_color(MUTED).rotate(PI / 2)
         yt.next_to(yl, LEFT, buff=0.3)
         self.add(ax, xl, yl, xt, yt)
 

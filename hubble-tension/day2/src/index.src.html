@@ -42,6 +42,10 @@
   #cmbzoom.dimmed { opacity: 0; transform: translate(-19822px, -10605px) scale(15.5); }
   #cmb .patch.shown { transition-delay: 1.5s; transition-duration: .8s; }
   #cmb .patch-marks.shown { transition-delay: 2.4s; }
+  .eqs { position: absolute; font-size: 36px; line-height: 1.2; color: var(--ink); }
+  .eqs .katex-display { margin: 0; }
+  .eqs.pill { background: rgba(17,17,17,.88); padding: 8px 16px; border-radius: 8px; }
+  .eqs .lab { display: block; font-size: 24px; color: var(--muted); font-family: "Fira Sans", sans-serif; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -65,6 +69,7 @@
       <text x="510" y="1030" font-size="26" fill="var(--muted)">10° × 10°</text>
     </svg>
     <div class="credit">Planck Collaboration 2018 · ESA</div>
+    <div class="eqs" data-step="2" style="left:1450px;top:360px;width:420px;text-align:center;font-size:34px;"><div data-tex="T_0 = 2.7255\ \text{K} \\[6pt] \Delta T / T \sim 10^{-5} \\[6pt] 1 + z_* \approx 1090"></div></div>
     <aside class="notes" data-step="0"><b>Say:</b> This is the oldest light in the universe: the cosmic microwave background, or CMB, mapped over the whole sky by the Planck satellite. It left the hot gas 380,000 years after the Big Bang. Hot spots are orange, cold spots blue. The differences are tiny: about one part in 100,000 of 2.7 kelvin.</aside>
     <aside class="notes" data-step="1"><b>Say:</b> Let's zoom into one small square of sky, ten degrees on a side.</aside>
     <aside class="notes" data-step="2"><b>Say:</b> Here's a one-degree circle, about twice the width of the full Moon. Look at the blotches: lots of them are about this size. The spots have a preferred size. That size is the key to today's number. Why would the baby universe have a preferred size?</aside>
@@ -74,6 +79,7 @@
   <!-- 2 ─────────────────────────────────────────────── Sound waves (Manim) -->
   <section class="slide" id="sound-waves" data-name="Sound waves in the early universe">
     <figure class="manim-clip" data-manim-clip="SoundWave" data-steps-from="1" style="left:0;top:0;width:1920px;height:1080px"></figure>
+    <div class="eqs pill" data-step="1" style="left:1260px;top:12px;width:600px;text-align:center;font-size:30px;"><div data-tex="r_s = \int c_s\, dt \approx 144\ \text{Mpc}"></div></div>
     <aside class="notes" data-step="0"><b>Say:</b> Go back to before 380,000 years. The universe is a hot plasma that light can't cross. Here's one spot with a bit of extra dark matter: gravity pulls the plasma toward it.</aside>
     <aside class="notes" data-step="1"><b>Say:</b> But photons push back with enormous pressure. The plasma bounces outward as a spherical sound wave, moving at more than half the speed of light.</aside>
     <aside class="notes" data-step="2"><b>Say:</b> At 380,000 years the gas cools enough to become transparent. Light escapes (that's the CMB we just saw), and with no photon pressure the sound wave stops dead.</aside>
@@ -127,6 +133,7 @@
       <div class="label">vs Planck</div>
       <div class="readout" id="th-sig">56σ</div>
     </div>
+    <div class="eqs" style="left:1440px;top:700px;width:460px;text-align:left;font-size:32px;"><div data-tex="\theta_* = \frac{r_s}{D_M}, \qquad D_M \propto \frac{1}{H_0}"></div></div>
     <aside class="notes" data-step="0"><b>Say:</b> Let's test that. Keep the matter densities the CMB measures, and try different values of H₀. The curve is the angle each one predicts; the orange line is what Planck measures. <i>(The slider sweeps, pausing at 67.4, then ending at 73.)</i> At 67.4 the prediction sits right on the measurement. At 73 it's way off.</aside>
     <aside class="notes" data-step="0"><b>Say:</b> At H₀ = 73 the CMB spots would look 1.6% bigger. That sounds small, but Planck measures the angle to 0.03%, so 73 is ruled out about 56 times over. Within the standard model, the CMB simply can't accept 73.</aside>
     <aside class="notes"><b>Understand it.</b> Curve computed with CAMB, holding ω<sub>b</sub> = 0.02237 and ω<sub>c</sub> = 0.1200 fixed, flat, Σm<sub>ν</sub> = 0.06 eV [calc]: 100θ<sub>*</sub> = 1.0412 at H₀ = 67.36 and 1.0578 at 73.0. (1.0578 − 1.0411)/0.0003 ≈ 56. Why hold ω<sub>b</sub> and ω<sub>c</sub> fixed? Because the peak heights measure them; changing them to rescue θ<sub>*</sub> would spoil the peak heights. The CMB alone pins the combination Ω<sub>m</sub>h³ = 0.09633 ± 0.00029 [PDG-BB p.24].<br><b>The way out</b> (Thursday): change the physics so that r<sub>s</sub> itself is smaller. Then a bigger H₀ (smaller D<sub>M</sub>) keeps the same angle.<br><b>Tip:</b> grab the slider during questions.</aside>
@@ -205,6 +212,7 @@
     <img class="abs" src="media/starfield_omegacen.jpg" alt="Hubble image of the core of the globular cluster Omega Centauri: a dense field of old stars" data-step="2" style="left:1230px;top:230px;width:620px;height:349px;object-fit:cover;border-radius:8px">
     <div class="abs" data-step="2" style="left:1230px;top:170px;width:640px;font-size:24px;color:var(--muted)">globular clusters hold the oldest stars we can date</div>
     <div class="credit" data-step="2">Omega Centauri: NASA, ESA and the Hubble SM4 ERO Team</div>
+    <div class="eqs" style="left:1230px;top:760px;width:620px;text-align:center;font-size:34px;"><div data-tex="t_0 = \int_0^\infty \frac{dz}{(1+z)\,H(z)}"></div></div>
     <aside class="notes" data-step="0"><b>Say:</b> One consequence you can feel. Keep the CMB's matter density and ask how old the universe is for each H₀. At 67.4: 13.8 billion years.</aside>
     <aside class="notes" data-step="1"><b>Say:</b> At 73: 13.3 billion years. A faster expansion means less time to get here.</aside>
     <aside class="notes" data-step="2"><b>Say:</b> The oldest stars, in globular clusters like this one, are about 13 billion years old, so 73 still works, but it's getting tight. Age is one more cross-check any solution has to respect.</aside>

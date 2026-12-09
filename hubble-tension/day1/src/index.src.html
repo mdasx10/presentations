@@ -91,6 +91,10 @@
   .exgrid img { width: 128px; height: 128px; border-radius: 8px; object-fit: cover; }
   .exwide { width: 410px; border-radius: 10px; display: block; }
   .excap { font-size: 24px; color: var(--muted); margin-top: 14px; line-height: 1.3; }
+  .eqs { position: absolute; font-size: 36px; line-height: 1.2; color: var(--ink); }
+  .eqs .katex-display { margin: 0; }
+  .eqs.pill { background: rgba(17,17,17,.88); padding: 8px 16px; border-radius: 8px; }
+  .eqs .lab { display: block; font-size: 24px; color: var(--muted); font-family: "Fira Sans", sans-serif; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -106,6 +110,7 @@
     <img class="abs" src="media/r22_ngc4258.jpg" alt="The spiral galaxy NGC 4258, about 7.6 megaparsecs away" data-step="1" style="left:1590px;top:110px;width:230px;height:230px">
     <div class="abs" data-step="1" style="left:1500px;top:350px;width:410px;text-align:center;font-size:24px;color:var(--muted)">a nearby galaxy (NGC 4258)</div>
     <div class="credit" data-step="1">ESA and the Planck Collaboration · Riess et al. 2022, Fig. 4</div>
+    <div class="eqs" data-step="2" style="left:610px;top:40px;width:700px;text-align:center;font-size:34px;"><div data-tex="\frac{73.0 - 67.4}{\sqrt{0.5^2 + 1.0^2}} \approx 5\sigma"></div></div>
     <aside class="notes" data-step="0"><b>Say:</b> This week is about one number, H₀: how fast the universe is expanding today. Two very good ways of getting it disagree. Point at each: 67.4 on the left, 73.0 on the right.</aside>
     <aside class="notes" data-step="1"><b>Say:</b> The left value is a <i>prediction</i>: take this picture of the universe when it was 380,000 years old (the cosmic microwave background, top left) and run our standard model forward to today. The right value is a <i>measurement</i>: find distances to nearby galaxies like this one directly and compare them with how fast those galaxies recede.</aside>
     <aside class="notes" data-step="2"><b>Say:</b> They differ by about 9%. Each error bar is only about 1%. That combination is why nobody can shrug this off.</aside>
@@ -158,6 +163,7 @@
     <div class="mwrap" data-step="1" data-enter="none">
     <figure class="manim-clip" data-manim-clip="Expansion" data-steps-from="2" style="left:0;top:0;width:1920px;height:1080px"></figure>
     </div>
+    <div class="eqs pill" data-step="3" style="left:1500px;top:588px;width:380px;text-align:center;font-size:44px;"><div data-tex="v = H_0\, d"></div></div>
     <aside class="notes" data-step="0"><b>Say:</b> This is a real picture: part of the Hubble Ultra Deep Field. Almost every smudge is a galaxy, thousands of them, in a patch of sky less than a tenth the width of the full Moon.</aside>
     <aside class="notes" data-step="1"><b>Say:</b> Let's turn some of these galaxies into a simple model: galaxies scattered through space. We are the blue one. If space stretches uniformly, what do we see?</aside>
     <aside class="notes" data-step="2"><b>Say:</b> Every separation grows by the same factor, here 30%. The grey dots mark where the galaxies were. The galaxies themselves don't grow, because gravity holds each one together.</aside>
@@ -192,6 +198,7 @@
       <div class="label">1 / H₀</div>
       <div class="readout" id="t-val">13.4 billion yr</div>
     </div>
+    <div class="eqs" style="left:1290px;top:680px;width:560px;text-align:left;font-size:40px;"><div data-tex="d = \frac{v}{H_0} \qquad t \sim \frac{1}{H_0}"></div></div>
         <aside class="notes" data-step="0"><b>Say:</b> Here's v = H₀ d. The galaxy from the last slide recedes at 7,300 km/s. Watch its distance as H₀ changes. <i>(The slider sweeps by itself, pauses at 67.4, then ends at 73.)</i> At 67.4 it is 108 Mpc away; at 73 it is 100 Mpc away. Same redshift, different distance.</aside>
     <aside class="notes" data-step="0"><b>Say:</b> So H₀ is the exchange rate between redshift, which is easy to measure, and distance, which is hard. Change H₀ by 9% and every cosmic distance, and the time scale 1/H₀, changes by 9%. Flip it around: measure a distance independently and you get H₀. That's the whole game today.</aside>
     <aside class="notes"><b>Understand it.</b> 1 Mpc = 3.26 million light-years = 3.086 × 10¹⁹ km. 1/H₀ has units of time: 977.8/H₀ Gyr, which is 14.5 Gyr at 67.4 and 13.4 Gyr at 73 [calc]. The actual age also depends on the mix of matter and dark energy: ΛCDM with Planck gives 13.8 Gyr. “Little h” = H₀/100 appears in many formulas. Distances: 7,285/73.0 = 99.8 Mpc and 7,285/67.4 = 108.1 Mpc.<br><b>Tip:</b> you can grab the slider to answer questions. Arrow keys move it while it has focus. PageDown/clicker still advances.</aside>
@@ -225,6 +232,7 @@
   <!-- 6 ─────────────────────────────────────────────── Parallax (Manim) -->
   <section class="slide" id="parallax" data-name="Rung 1: parallax">
     <figure class="manim-clip" data-manim-clip="Parallax" data-steps-from="1" style="left:0;top:0;width:1920px;height:1080px"></figure>
+    <div class="eqs" data-step="3" style="left:1330px;top:930px;width:480px;text-align:center;font-size:34px;"><div data-tex="d\,[\text{pc}] = \frac{1}{p\,[\text{arcsec}]}"></div></div>
         <aside class="notes" data-step="0"><b>Say:</b> The bottom rung: how do you measure a distance with no assumptions at all? With triangles.</aside>
     <aside class="notes" data-step="1"><b>Say:</b> In January we see the nearby star lined up with one patch of distant background stars.</aside>
     <aside class="notes" data-step="2"><b>Say:</b> Six months later Earth is on the other side of its orbit, 2 AU away. The star appears to have shifted against the background.</aside>
@@ -241,6 +249,7 @@
     <div class="abs" data-step="3" style="left:180px;top:830px;width:1560px">
       <div class="eq" style="font-size:50px" data-tex="\mu = m - M = 26.0 - (-5.2) = 31.2 \;\;\Rightarrow\;\; d = 10^{\,\mu/5 + 1}\ \text{pc} = \warm{17.5\ \text{Mpc}}"></div>
     </div>
+    <div class="eqs" data-step="2" style="left:1080px;top:50px;width:760px;text-align:center;font-size:32px;"><span class="lab">Leavitt law, calibrated with parallaxes</span><div data-tex="M_V = -2.43\,(\log_{10} P - 1) - 4.05"></div></div>
     <aside class="notes" data-step="0"><b>Say:</b> Cepheids are giant pulsating stars. This light curve shows one brightening and dimming. Its period is 30 days.</aside>
     <div class="cover" data-step="1" data-exit="2"></div>
     <img class="paper" src="media/leavitt1912_figs.png" alt="Henrietta Leavitt's 1912 plots of 25 Cepheids in the Small Magellanic Cloud: magnitude against period, and against log period, where the points follow straight lines" data-step="1" data-exit="2" style="left:240px;top:190px;width:1440px">
@@ -264,6 +273,7 @@
     <div class="cover" data-step="3"></div>
     <img class="paper" src="media/kim1997_stretch.png" alt="Real Type Ia supernova light curves from the Calan/Tololo survey: top, as measured, spread over about a magnitude; bottom, after the stretch correction, lying on one curve" data-step="3" style="left:601px;top:50px;height:960px">
     <div class="credit" data-step="3">Kim et al. 1997, via Perlmutter, Nobel Lecture 2011, Fig. 16</div>
+    <div class="eqs" data-step="2" data-exit="3" style="left:330px;top:34px;width:1360px;text-align:center;font-size:34px;"><div data-tex="M_{\text{corrected}} = M_{\text{peak}} + \alpha\,(s - 1)\qquad s = \text{light-curve width}"></div></div>
     <aside class="notes" data-step="0"><b>Say:</b> Rung 3 uses Type Ia supernovae: exploding white dwarf stars, briefly as bright as a whole galaxy. This axis is true brightness against time from peak.</aside>
     <aside class="notes" data-step="1"><b>Say:</b> They're not identical. These three peak brightnesses differ by 0.7 magnitudes. But there's a pattern: the brighter ones fade more slowly, so their light curves are broader.</aside>
     <aside class="notes" data-step="2"><b>Say:</b> Correct each one for its width (and its colour) and they line up to about a tenth of a magnitude. That's why they're called standardizable candles.</aside>
@@ -298,6 +308,7 @@
       <input id="mb-slider" type="range" min="-19.6" max="-19.0" step="0.005" value="-19.25">
       <div class="readout" id="h0b-val" style="margin-top:40px">H₀ = 73.0</div>
     </div>
+    <div class="eqs" data-step="1" style="left:1270px;top:620px;width:620px;text-align:center;font-size:28px;"><div data-tex="m_B = 5\log_{10}(cz) + \warm{M_B} - 5\log_{10}H_0 + 25"></div></div>
     <aside class="notes" data-step="0"><b>Say:</b> Here are supernovae out in the Hubble flow. Across the bottom is redshift, which is measured precisely. Upward is how faint each one looks. (These points are simulated with the same scatter as the real data.)</aside>
     <aside class="notes" data-step="1"><b>Say:</b> Below z = 0.023, the shaded region, galaxies' own motions add noise to the redshift, so SH0ES leaves those out. Beyond that, the supernovae fall on one line with slope 5: farther means fainter. The data fix the height of that line, its intercept, very precisely.</aside>
     <aside class="notes" data-step="2"><b>Say:</b> But this line is in redshift, not distance. Turning it into distance needs the supernova brightness M<sub>B</sub>. Watch the distance scale along the top. Brighter supernovae must be farther away, which means a smaller H₀. <i>(Sweep pauses at −19.43.)</i> To get Planck's 67, supernovae would have to be 0.18 magnitudes brighter than the Cepheids say. <i>(It ends at −19.25.)</i> With the Cepheid calibration you get 73.</aside>
@@ -308,6 +319,7 @@
   <section class="slide" id="real-ladder" data-name="The real SH0ES ladder">
     <img class="paper" src="media/r22_fig12_ladder.png" alt="SH0ES 2022 complete distance ladder: three linked panels climbing from geometry to Cepheids, Cepheids to supernovae, and supernovae to redshift, each a tight straight line with small residuals" style="left:395px;top:30px;height:1020px">
     <div class="credit">Riess et al. 2022, Fig. 12</div>
+    <div class="eqs" style="left:1540px;top:440px;width:370px;text-align:center;font-size:30px;"><span class="lab">every axis is a distance modulus</span><div data-tex="\begin{gathered}\mu = m - M \\ = 5\log_{10}\dfrac{d}{10\ \text{pc}}\end{gathered}"></div></div>
     <aside class="notes" data-step="0"><b>Say:</b> Here's the real ladder, from the SH0ES paper. Read it as a staircase from bottom left. Rung one: geometric distances against Cepheid distances, Milky Way, LMC, M31, NGC 4258. Rung two: Cepheid distances against supernova distances, the 42 calibrators. Rung three: supernovae against redshift, out in the Hubble flow. Each rung is a straight line with small scatter underneath. Fit all three at once and out comes 73.</aside>
     <aside class="notes"><b>Understand it.</b> Riess et al. 2022 (ApJL 934, L7; arXiv:2112.04510), Fig. 12, “Complete distance ladder”. Each panel plots a distance modulus from one method against another; the line is the global fit, and the small panels show residuals (Δ mag). Rung 2 scatter is σ = 0.130 mag for N = 42 supernovae; rung 3 scatter is σ = 0.135 mag. Red points in the top panel are the Hubble-flow supernovae used in the baseline fit (0.0233 &lt; z &lt; 0.15). The y-axis of the top panel is μ(z, H₀ = 73), the distance modulus implied by redshift. The paper notes the figure is an approximation to the full simultaneous fit.<br><b>If asked</b> “Why do the last points spread more?”: per supernova the scatter is ≈ 0.13 mag (≈ 6% in distance), but there are hundreds of them, so the average is very precise.</aside>
   </section>

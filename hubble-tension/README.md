@@ -4,7 +4,7 @@ Four presenter-driven talks, one folder per day. Each one runs offline in a brow
 
 | Day | Folder | Topic | Slides / advances |
 |---|---|---|---|
-| 1 | day1 | The local measurement: H0 ≈ 73 (expansion, the distance ladder) | 15 / 49 |
+| 1 | day1 | The local measurement: H0 ≈ 73 (expansion, the distance ladder) | 17 / 56 |
 | 2 | day2 | The universe model: H0 ≈ 67 (CMB sound horizon, BAO + BBN, n-sigma) | 12 / 38 |
 | 3 | day3 | Explanation 1: a measurement error? (knockout tests, JWST, TRGB dispute) | 12 / 43 |
 | 4 | day4 | Explanation 2: new physics? (H0·r_s rule, early dark energy, M_B lock, scoreboard) | 11 / 22 |
@@ -36,10 +36,13 @@ Real images and paper figures (credited on the slide and on each references slid
 - Day 1 slide 1: the Planck CMB map and NGC 4258 beside the two numbers.
 - Day 1 slide 5: real examples of each rung beside the ladder (Milky Way, LMC, NGC 4258, six
   supernova hosts, a deep field for the Hubble flow), from Riess et al. 2022, Fig. 4.
-- Day 1 slide 7: Henrietta Leavitt's own 1912 plots (Harvard Circular 173, Figs 1 and 2).
-- Day 1 slide 8: real supernova light curves before and after the stretch correction
+- Day 1 slide 8: Henrietta Leavitt's own 1912 plots (Harvard Circular 173, Figs 1 and 2).
+- Day 1 slide 10: real supernova light curves before and after the stretch correction
   (Perlmutter's Nobel lecture, Fig. 16, after Kim et al. 1997).
-- Day 1 slide 11: the complete SH0ES distance ladder (Riess et al. 2022, Fig. 12).
+- Day 1 slide 7: the Gaia Hertzsprung–Russell diagram (Gaia Collaboration 2018, Fig. 1), with
+  main-sequence fitting and the Cepheid strip.
+- Day 1 slide 9: Hubble finds a Cepheid in Andromeda (1923), with today's distance.
+- Day 1 slide 13: the complete SH0ES distance ladder (Riess et al. 2022, Fig. 12).
 - Day 2 slide 1: the Planck 2018 CMB map and a 10° × 10° zoom (Planck 2018 I, Figs 6 and 7).
 - Day 2 slide 3: the Planck 2018 temperature power spectrum (Planck 2018 VI, Fig. 1).
 - Day 2 slide 8: the first BAO detection in SDSS galaxies (Eisenstein et al. 2005, Fig. 3).

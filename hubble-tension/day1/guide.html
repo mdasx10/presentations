@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 with speaking guide</title>
+<link rel="stylesheet" href="lib/fonts/fonts.css">
+<style>
+  /* Slides on the left, what to say on the right; the guide follows the slide you're on. */
+  :root { --bg:#111111; --panel:#181818; --ink:#ecebe8; --muted:#9c9a94; --rule:#2c2c2c; --warm:#f2a541; --cool:#6fb7e3; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: "Fira Sans", system-ui, sans-serif; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr); height: 100vh; }
+  .stage { display: flex; flex-direction: column; justify-content: center; padding: 16px; gap: 10px; }
+  .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #000; }
+  .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .bar { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
+  .bar button { font: inherit; color: var(--ink); background: #222; border: 1px solid var(--rule); border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+  .bar button:hover { background: #2a2a2a; }
+  .bar button:focus-visible { outline: 2px solid var(--cool); outline-offset: 2px; }
+  .bar .where { margin-left: auto; }
+  .guide { overflow-y: auto; border-left: 1px solid var(--rule); background: var(--panel); padding: 18px 22px 60vh; scroll-behavior: smooth; }
+  .slide { padding: 14px 0 18px; border-bottom: 1px solid var(--rule); opacity: .38; transition: opacity .2s; }
+  .slide.on { opacity: 1; }
+  .slide h2 { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
+  .slide h2 span { color: var(--muted); font-weight: 400; margin-right: 6px; }
+  .say { list-style: none; margin: 0; padding: 0; }
+  .say li { font-size: 15.5px; line-height: 1.45; padding: 6px 10px; border-left: 3px solid transparent; border-radius: 0 6px 6px 0; }
+  .say li .k { display: block; font-size: 11.5px; color: var(--muted); }
+  .slide.on .say li.now { border-left-color: var(--warm); background: rgba(242,165,65,.09); }
+  .know { margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .know b { color: var(--ink); font-weight: 500; }
+  .end { margin-top: 18px; font-size: 14.5px; line-height: 1.5; }
+  .end ol { padding-left: 20px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: auto; } .guide { border-left: 0; padding-bottom: 40px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <div class="frame"><iframe id="talk" src="index.html#/1/0" title="Day 1 slides"></iframe></div>
+    <div class="bar">
+      <button id="prev" type="button">← Back</button>
+      <button id="next" type="button">Next →</button>
+      <span>Arrow keys or clicker work anywhere on this page.</span>
+      <span class="where" id="where"></span>
+    </div>
+  </div>
+  <div class="guide" id="guide" aria-live="polite"></div>
+</div>
+<script>
+{
+  const S = [
+    ["Two numbers", [
+      "“This week is about one number, H₀: how fast the universe is expanding today. Two very good methods disagree: 67.4 and 73.0.”",
+      "“The left one is a prediction: take this baby picture of the universe and run our model forward. The right one is a measurement of nearby galaxies, like this one.”",
+      "“They differ by 9%, but each error bar is only about 1%. That’s why nobody can ignore it.”",
+      "“Today: the 73. Tomorrow: the 67. Wednesday: is it a mistake? Thursday: is it new physics?”"],
+      "<b>H₀</b> is in km/s per Mpc: for every megaparsec of distance, a galaxy recedes about 70 km/s faster. The gap is about 5σ (5.6 ÷ 1.1): very unlikely to be luck, but it doesn’t rule out a hidden mistake."],
+    ["Expansion", [
+      "“This is a real Hubble photo. Almost every smudge is a galaxy.”",
+      "“Turn them into a model. We’re the blue one.”",
+      "“Space stretches 30%. The galaxies don’t grow; gravity holds each one together.”",
+      "“Three times as far means three times as fast. That’s Hubble’s law, v = H₀d.”",
+      "“From the orange galaxy you see the same pattern, so there’s no centre.”"],
+      "Speed is proportional to distance because everything stretches by the same factor. Beyond about 4,400 Mpc galaxies recede faster than light, which is allowed: space stretching, not motion through space."],
+    ["Redshift", [
+      "“Lab spectrum: these elements always absorb at these exact colours.”",
+      "“A galaxy: the same pattern, shifted red by the same fraction.”",
+      "“That fraction is z = 0.0243. Times the speed of light, that’s about 7,300 km/s. Speed is the easy half.”"],
+      "Redshift is the light being stretched along with space. v ≈ cz only works for nearby galaxies."],
+    ["H₀ turns speed into distance", [
+      "(Slider moves by itself.) “Same galaxy at 7,300 km/s. At 67.4 it’s 108 Mpc away; at 73 it’s 100 Mpc. H₀ is the exchange rate between redshift, which is easy, and distance, which is hard. So measure a distance yourself and you get H₀. That’s today’s whole game.”"],
+      "1 Mpc = 3.26 million light-years. 1/H₀ is a time, roughly the age of the universe: 14.5 billion years at 67.4, 13.4 at 73."],
+    ["The distance ladder", [
+      "“We can’t reach 100 Mpc with a ruler, so each rung calibrates the next.”",
+      "“Rung 1, pure geometry: parallax in the Milky Way, eclipsing stars in the Magellanic Clouds, water masers in NGC 4258. Those are the real objects on the right.”",
+      "“Rung 2: Cepheid stars in 37 galaxies that also had a supernova.”",
+      "“Rung 3: supernovae far enough away that the expansion dominates their motion.”",
+      "“Divide speed by distance and you get 73.04 ± 1.04 (SH0ES, Riess et al. 2022).”"],
+      "Cepheids are too faint past about 40 Mpc. Supernovae are about 400,000× brighter."],
+    ["Parallax", [
+      "“How do you measure a distance with no assumptions? Triangles.”",
+      "“In January the nearby star lines up with some background stars.”",
+      "“Six months later we’re on the other side of the orbit, and it appears to have shifted.”",
+      "“The angle p plus the 1 AU baseline gives d = 1 AU / p. A parsec is where p is one arcsecond. Real angles are tiny, like a coin seen from 5,000 km. Gaia and Hubble measure them.”"],
+      "The drawing isn’t to scale. Parallax only works out to a few thousand parsecs, which is why we need stars of known brightness."],
+    ["Cepheids", [
+      "“Cepheids are pulsing stars. This one has a 30-day period.”",
+      "“These are Henrietta Leavitt’s real 1912 plots. Brighter Cepheids pulse more slowly.”",
+      "“Calibrate that with parallax, and a 30-day Cepheid has a true brightness of −5.2.”",
+      "“Compare with how bright it looks: the distance modulus is 31.2, which is 17.5 Mpc. Dust, metals and crowding could fool you; that’s Wednesday.”"],
+      "Magnitudes run backwards: smaller is brighter, and 5 magnitudes is a factor of 100. A 0.1 magnitude error means about a 5% error in distance."],
+    ["Supernovae", [
+      "“Type Ia supernovae: exploding white dwarfs.”",
+      "“They’re not identical, but the brighter ones fade more slowly.”",
+      "“Correct each one for its width and they line up.”",
+      "“Here’s the real data: before the correction, spread out; after it, one curve.”"],
+      "A white dwarf near 1.4 solar masses explodes, so similar fuel gives a similar peak. After the correction each supernova’s distance is good to about 5–7%."],
+    ["Calibrating the supernovae", [
+      "“One galaxy: its Cepheids say the distance modulus is 31.21.”",
+      "“Its supernova peaked at magnitude 12.0.”",
+      "“So its true peak brightness is −19.21.”",
+      "“Do that for 42 supernovae and you get −19.25. Remember that number; it comes back Thursday.”"],
+      "This step assumes Cepheids and supernovae behave the same in every galaxy."],
+    ["Hubble flow", [
+      "“Supernovae out in the Hubble flow. These dots are simulated.”",
+      "“Below z = 0.023, galaxies’ own motions add noise, so they’re left out.”",
+      "(Slider moves by itself.) “To get Planck’s 67, supernovae would have to be 0.18 magnitudes brighter than the Cepheids say. H₀ and the supernova brightness are locked together.”"],
+      "That’s why Day 4 also calls this a “supernova brightness tension”."],
+    ["The real SH0ES ladder", [
+      "“The real figure from the SH0ES paper. Read it as a staircase from the bottom left: geometry → Cepheids → supernovae → redshift. Each rung is a straight line. Fit them all together and you get 73.”"],
+      ""],
+    ["Barely needs a model", [
+      "“Here’s the distance to a nearby supernova written out.”",
+      "“The cosmological model only shows up in a tiny correction, under half a percent. Tomorrow’s 67 is the opposite: it’s a model prediction.”"],
+      ""],
+    ["Other local measurements", [
+      "“The main result again: 73.04.”",
+      "“Variations on the Cepheid ladder: 73.2 to 73.5.”",
+      "“Methods that drop a rung (megamasers, a two-rung ladder, galaxy graininess called SBF): 73 to 74.”",
+      "“No ladder at all: lenses give 71, gravitational waves 70. They fit both camps for now.”",
+      "“A network combining everything gets 73.50 ± 0.81.”",
+      "“Freedman’s team uses red giants with JWST and gets 70.4. That’s Wednesday’s fight.”"],
+      "Be honest that not every method is high: one lensed supernova gives about 65."],
+    ["Summary", [
+      "“So: geometry, then Cepheids, then supernovae, then the Hubble flow. Almost no cosmology assumed, and checked many ways.”",
+      "“Tomorrow, the 67, from a picture of the universe at 380,000 years old.”"],
+      ""],
+    ["References", ["Nothing to say. Leave it up for questions."], ""]
+  ];
+  const g = document.getElementById('guide');
+  g.innerHTML = S.map((s, i) => `<section class="slide" id="g${i + 1}"><h2><span>${i + 1}</span>${s[0]}</h2><ol class="say">${
+    s[1].map((t, k) => `<li data-k="${k}"><span class="k">${k === 0 ? 'on arrival' : 'click ' + k}</span>${t}</li>`).join('')
+  }</ol>${s[2] ? `<p class="know"><b>Know:</b> ${s[2]}</p>` : ''}</section>`).join('') +
+  `<div class="end"><b>Three sentences for questions</b><ol><li>H₀ converts redshift (easy) into distance (hard).</li><li>Parallax calibrates Cepheids, Cepheids calibrate supernovae (about −19.25), supernovae measure the expansion.</li><li>The result, about 73, barely depends on the model and holds up when you drop a rung.</li></ol></div>`;
+
+  const f = document.getElementById('talk'), where = document.getElementById('where');
+  let last = '';
+  const sync = () => {
+    let h = '';
+    try { h = f.contentWindow.location.hash; } catch (e) { return; }
+    if (h === last) return;
+    last = h;
+    const m = /^#\/(\d+)\/(\d+)$/.exec(h);
+    if (!m) return;
+    const n = +m[1], k = +m[2];
+    where.textContent = `Slide ${n}, step ${k}`;
+    g.querySelectorAll('.slide').forEach(el => el.classList.toggle('on', el.id === 'g' + n));
+    g.querySelectorAll('.say li').forEach(li => li.classList.remove('now'));
+    const cur = document.getElementById('g' + n);
+    if (!cur) return;
+    const items = cur.querySelectorAll('.say li');
+    const li = items[Math.min(k, items.length - 1)];
+    if (li) li.classList.add('now');
+    g.scrollTo({ top: cur.offsetTop - 12 });
+  };
+  const send = key => {
+    try {
+      const d = f.contentWindow.document;
+      d.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+    } catch (e) {}
+    setTimeout(sync, 60);
+  };
+  document.getElementById('next').addEventListener('click', () => send('ArrowRight'));
+  document.getElementById('prev').addEventListener('click', () => send('ArrowLeft'));
+  document.addEventListener('keydown', e => {
+    const map = { ArrowRight: 'ArrowRight', PageDown: 'ArrowRight', ' ': 'ArrowRight', ArrowLeft: 'ArrowLeft', PageUp: 'ArrowLeft' };
+    if (map[e.key]) { e.preventDefault(); send(map[e.key]); }
+  });
+  f.addEventListener('load', () => { last = ''; sync(); });
+  const poll = setInterval(sync, 250);
+  g.addEventListener('click', e => {
+    const s = e.target.closest('.slide');
+    if (s) { try { f.contentWindow.location.hash = '#/' + s.id.slice(1) + '/0'; } catch (err) {} }
+  });
+}
+</script>
+</body>
+</html>

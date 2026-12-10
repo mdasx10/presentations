@@ -4,7 +4,7 @@ Four presenter-driven talks, one folder per day. Each one runs offline in a brow
 
 | Day | Folder | Topic | Slides / advances |
 |---|---|---|---|
-| 1 | day1 | The local measurement: H0 ≈ 73 (expansion, the distance ladder) | 16 / 53 |
+| 1 | day1 | The local measurement: H0 ≈ 73 (expansion, the distance ladder) | 16 / 52 |
 | 2 | day2 | The universe model: H0 ≈ 67 (CMB sound horizon, BAO + BBN, n-sigma) | 12 / 38 |
 | 3 | day3 | Explanation 1: a measurement error? (knockout tests, JWST, TRGB dispute) | 12 / 43 |
 | 4 | day4 | Explanation 2: new physics? (H0·r_s rule, early dark energy, M_B lock, scoreboard) | 11 / 22 |

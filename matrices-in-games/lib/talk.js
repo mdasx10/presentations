@@ -8,7 +8,7 @@
  * its hook (Talk.define). See references/runtime.md for the full markup.
  *
  * Keys (audience or presenter window):
- *   Right / Space / PageDown / Enter   advance        Left / PageUp / Backspace  reverse
+ *   Right / Space / PageDown / Enter / L   advance    Left / PageUp / Backspace / K   reverse
  *   R  replay the current step         N  presenter window      Shift+N  notes overlay
  *   (N works with Caps Lock on. Where a second window can't open - a sandboxed viewer such as a
  *   claude.ai artifact, or a pop-up blocker - N shows the same presenter view beside the slide.)
@@ -316,8 +316,8 @@
     var k = e.key;
     // A focused slider keeps its arrow keys; clickers send PageUp/PageDown.
     if (inRange && (k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowUp" || k === "ArrowDown" || k === "Home" || k === "End")) return;
-    if (k === "ArrowRight" || k === " " || k === "PageDown" || k === "Enter") { e.preventDefault(); Talk.next(); }
-    else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace") { e.preventDefault(); Talk.prev(); }
+    if (k === "ArrowRight" || k === " " || k === "PageDown" || k === "Enter" || k === "l" || k === "L") { e.preventDefault(); Talk.next(); }
+    else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace" || k === "k" || k === "K") { e.preventDefault(); Talk.prev(); }
     else if (k === "Home") { e.preventDefault(); go(0, 0, "jump"); }
     else if (k === "End") { e.preventDefault(); var l = Talk.slides.length - 1; go(l, stepsOf(l), "jump"); }
     else if (k === "r" || k === "R") Talk.replay();
@@ -410,7 +410,7 @@
       '<div class="timer">' + Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0") + "</div>" +
       '<div class="where">' + (s.dataset.name || s.id) + " - step " + Talk.step + " of " + stepsOf(Talk.cur) + "</div>" +
       '<div class="next">' + describeNext() + "</div>" + notesHtml(s, Talk.step) +
-      '<div class="keys">Right/Space advance, Left reverse, R replay, B blank, Home/End. ' +
+      '<div class="keys">Right/Space/L advance, Left/K reverse, R replay, B blank, Home/End. ' +
       (inPage ? "Press N to hide these notes." : "This window drives the audience view.") + "</div>";
   }
 

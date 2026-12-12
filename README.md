@@ -8,7 +8,7 @@ Live site: https://mdasx10.github.io/presentations/
 - `matrices-in-games/` — Moving Pictures with Matrices: Linear Algebra in Video Games
 
 Open `index.html` in a browser, or any talk's `index.html` directly (extract first if downloaded as a zip).
-Keys: → / space advance, ← back, N presenter window with notes, F fullscreen, B blank.
+Keys: → / space / L advance, ← / K back, N presenter window with notes, F fullscreen, B blank.
 
 The site is public but asks search engines not to index it (robots meta tag and robots.txt). Some slides reproduce credited figures from published papers for classroom use.
 

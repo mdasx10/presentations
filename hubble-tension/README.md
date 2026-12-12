@@ -14,7 +14,7 @@ Four presenter-driven talks, one folder per day. Each one runs offline in a brow
 2. Press **N** to open the presenter window (the current step's notes, the next slide, a timer).
    If the browser blocks the pop-up, allow pop-ups for the file and press N again. Put the
    main window on the projector and **F** for fullscreen. Keys pressed in either window drive both.
-3. Right arrow / Space / PageDown (most clickers) = advance. Left = back. R = replay a step.
+3. Right arrow / Space / PageDown (most clickers) / L = advance. Left / K = back. R = replay a step.
    B = blank screen. Home / End = first / last. Shift+N = notes overlay for one-screen rehearsal.
 4. Sliders (Day 1 slides 4 and 10, Day 2 slide 5, Day 4 slide 3) sweep by themselves once, then
    you can drag them to answer questions.

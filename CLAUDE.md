@@ -1,0 +1,32 @@
+# prezzy: Raj's presenter-driven talks
+
+Static web talks, served by GitHub Pages from `main` (root) at https://mdasx10.github.io/prezzy/.
+The site is public but not indexed (`robots.txt` plus a `noindex` meta tag on every page): keep both.
+
+## Layout
+
+- One folder per talk (`hubble-tension/` has one per day). Each is self-contained: `index.html`, its own `lib/` and `media/`, Manim sources in `scenes/`, and any talk-specific sources.
+- The root `index.html` lists the talks by topic, and `README.md` lists the folders and each talk's private Claude page. Update both when a talk is added, renamed or removed.
+- Each talk keeps its own engine copy in `lib/`, and they differ: `matrices-in-games` has continuous transitions (`choreograph` in its `talk.js`), Hubble uses `hubble.js`, and `doppler-cooling/lib/talk.js` has a fix so a beat's `demo` doesn't hang when a drag control shares its key. Never copy `lib/` between talks or overwrite it with the skill's starter.
+- `hubble-tension/dayN/index.html` is generated: edit `dayN/src/index.src.html` or `build/build_dayN.py`, then run the build script.
+- Manim clips live in `media/manim/<Scene>/`, exported from `scenes/` with the manim skill's `manim_to_talk.py`. `matrices-in-games/scenes/build.sh` re-exports all of its clips. Re-export after every scene change; keep the `--region` matching the figure in `index.html`.
+
+## Building and checking
+
+- Build talks with the `talks` skill and clips with the `manim` skill. Start a new talk with the talks skill's `scripts/new_talk.py`.
+- Before calling a talk done: `check_talk.py <talk>/index.html` must give 0 errors and 0 warnings. Then look at its contact sheet at projector scale and rebuild the speaking guide with `speaking_guide.py`.
+- Don't commit `_check/`, `scenes/media/` render caches or `__pycache__/` (see `.gitignore`).
+
+## House style (Raj's preferences)
+
+- Dark charcoal ground, lower case, casual human voice, no slide titles.
+- Few words on stage. A label is a few words (a value with its unit, a name, a short phrase). At most one short earned takeaway per sequence. Context, asides, jokes and citations go in the speaker notes. Extra on-screen sentences read as AI-written and cluttered.
+- No boxes: no callout cards, panels, speech bubbles or boxed pop-ups. A label is plain text right beside what it describes, in that thing's colour, so the reference is implicit. It can spring in on its advance.
+- Notes per step: `Say:` lines the presenter can say in their own words, delivery cues in parentheses, `Next:` on the slide's last step, and an `Understand it:` block for depth.
+- Give each slide a `data-minutes` budget, and ask how long the talk should be if it isn't stated.
+- Real data and credited figures where they exist; anything computed or simulated says so on the references slide.
+
+## Publishing
+
+- Work on a branch and open a pull request; merge it into `main` when Raj says so. Pages redeploys within a minute or two.
+- Each talk is also a private Claude page (slugs in `README.md`). To update one, republish that folder to its slug, leaving out source folders (`src/`, `scenes/`, `build/`, `tools/`) and presenter notes (`guide/`, `presenter-notes.pdf`).

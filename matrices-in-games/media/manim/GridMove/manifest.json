@@ -18,7 +18,7 @@
     {
       "name": "The whole grid turns 90 degrees left and every arrow rides along",
       "src": "s01.mp4",
-      "duration": 3.566667
+      "duration": 3.4
     }
   ],
   "states": [
@@ -34,5 +34,11 @@
       "still": "state02.png",
       "label": "The whole grid turns 90 degrees left and every arrow rides along"
     }
-  ]
+  ],
+  "intro": {
+    "name": "the grid and the two arrows draw in",
+    "src": "in.mp4",
+    "duration": 2.9,
+    "still": "intro.png"
+  }
 }

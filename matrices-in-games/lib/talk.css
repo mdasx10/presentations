@@ -41,35 +41,21 @@ html, body {
 }
 
 /* ---------------------------------------------------------------- slides */
-.slide {
-  position: absolute; inset: 0; box-sizing: border-box;
-  opacity: 0; visibility: hidden;
-  transition: opacity var(--t-slide) var(--ease-out), transform var(--t-slide) var(--ease-out),
-              visibility 0s linear var(--t-slide);
-}
-.slide.before { transform: translateX(-56px); }
-.slide.after  { transform: translateX(56px); }
-.slide.current {
-  opacity: 1; visibility: visible; transform: none;
-  transition: opacity var(--t-slide) var(--ease-out), transform var(--t-slide) var(--ease-out), visibility 0s;
-}
-.slide[data-transition="fade"].before, .slide[data-transition="fade"].after { transform: none; }
-.slide[data-transition="cut"], .slide[data-transition="cut"] * { transition: none !important; }
+/* Slides never fade: talk.js writes each line on and erases it (see choreograph). */
+.slide { position: absolute; inset: 0; box-sizing: border-box; visibility: hidden; }
+.slide.current { visibility: visible; }
+.slide > :not(.manim-clip) { z-index: 1; }   /* text sits above a clip whose region it overlaps */
 .slide .notes { display: none; }
 
 /* ------------------------------------------------------- stepped reveals */
-[data-step], [data-exit], [data-dim-at] {
-  transition: opacity var(--t-reveal) var(--ease-out), transform calc(var(--t-reveal) + 80ms) var(--ease-out),
-              filter var(--t-reveal) var(--ease-out);
-}
-[data-step]:not(.shown) { opacity: 0; transform: translateY(16px); pointer-events: none; }
-[data-step][data-enter="left"]:not(.shown)  { transform: translateX(-48px); }
-[data-step][data-enter="right"]:not(.shown) { transform: translateX(48px); }
-[data-step][data-enter="none"]:not(.shown)  { transform: none; }
-[data-step][data-enter="spring"]:not(.shown) { transform: translateY(20px) scale(.97); }
-[data-step][data-enter="spring"].shown { transition-timing-function: var(--ease-out), var(--ease-spring), var(--ease-out); }
-.exited { opacity: 0 !important; pointer-events: none; }
+[data-step]:not(.shown) { visibility: hidden; pointer-events: none; }
+.exited { visibility: hidden; pointer-events: none; }
+[data-dim-at] { transition: opacity var(--t-reveal) var(--ease-out); }
 .dimmed { opacity: .32; }
+
+/* a value on its way from one place to another (talk.js fly) */
+.morph-ghost { position: absolute; z-index: 40; pointer-events: none; white-space: nowrap; margin: 0;
+  line-height: normal; will-change: transform; }
 
 /* ------------------------------------------------------------ typography */
 .body  { font-size: var(--size-body); line-height: 1.25; }

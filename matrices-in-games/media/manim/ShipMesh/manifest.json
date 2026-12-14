@@ -2,12 +2,12 @@
   "scene": "ShipMesh",
   "source": "../../scenes/game.py",
   "manim_version": "0.22.1",
-  "width": 900,
-  "height": 900,
+  "width": 1060,
+  "height": 1080,
   "fps": 30,
   "region": [
-    900,
-    900
+    1060,
+    1080
   ],
   "sections": [
     {
@@ -25,5 +25,11 @@
       "still": "state01.png",
       "label": "Every corner of the mesh is a point with coordinates"
     }
-  ]
+  ],
+  "intro": {
+    "name": "the circles straighten out into the ship's grid and the mesh draws in",
+    "src": "in.mp4",
+    "duration": 5.1,
+    "still": "intro.png"
+  }
 }

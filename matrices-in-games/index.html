@@ -104,8 +104,8 @@
       <div class="cap" style="margin-top:8px">row 1 = x &nbsp;·&nbsp; row 2 = y &nbsp;·&nbsp; one column per vertex</div>
     </div>
 
-    <figure class="manim-clip" data-manim-clip="ShipMesh" data-steps-from="1"
-            style="left:960px;top:90px;width:900px;height:900px"></figure>
+    <figure class="manim-clip" data-manim-clip="ShipMesh" data-steps-from="1" data-intro="continue"
+            style="left:860px;top:0;width:1060px;height:1080px"></figure>
 
     <aside class="notes">
       (≈35 s) "Have you ever wondered how a game knows where to draw your character after you press a key?
@@ -165,7 +165,7 @@
 
   <!-- ============================================================ 3 -->
   <section class="slide" id="move" data-name="4 · Connection: a matrix is a move">
-    <figure class="manim-clip" data-manim-clip="GridMove" data-steps-from="1"
+    <figure class="manim-clip" data-manim-clip="GridMove" data-steps-from="1" data-intro="draw"
             style="left:40px;top:40px;width:1040px;height:1000px"></figure>
     <h2 class="local" style="left:1160px;top:64px">Connection: a matrix is a move</h2>
 
@@ -173,13 +173,13 @@
       <div class="eq e44" data-tex="\green{\hat\imath}=\begin{bmatrix}1\\0\end{bmatrix}\quad \rose{\hat\jmath}=\begin{bmatrix}0\\1\end{bmatrix}"></div>
     </div>
     <div class="abs" data-step="1" data-dim-at="2" style="left:1160px;top:320px">
-      <div class="eq e44" data-tex="\warm{v} = 2\,\green{\hat\imath} + 1\,\rose{\hat\jmath}"></div>
+      <div class="eq e44" data-tex="\warm{v} = \htmlData{morphsrc=c1}{2}\,\green{\hat\imath} + \htmlData{morphsrc=c2}{1}\,\rose{\hat\jmath}"></div>
     </div>
     <div class="abs" data-step="2" style="left:1160px;top:430px">
-      <div class="row"><div class="eq e44" data-tex="R=\begin{bmatrix}\green{0}&\rose{-1}\\\green{1}&\rose{0}\end{bmatrix}"></div>
+      <div class="row"><div class="eq e44" data-tex="R=\begin{bmatrix}\htmlData{morphsrc=r11}{\green{0}}&\htmlData{morphsrc=r12}{\rose{-1}}\\\htmlData{morphsrc=r21}{\green{1}}&\htmlData{morphsrc=r22}{\rose{0}}\end{bmatrix}"></div>
         <div class="cap" style="width:330px">columns = where <span class="green">î</span> and <span class="rose">ĵ</span> land <span class="cite">(Sanderson)</span></div></div>
       <div class="eq e40" style="margin-top:34px"
-           data-tex="R\warm{v}=2\begin{bmatrix}\green{0}\\\green{1}\end{bmatrix}+1\begin{bmatrix}\rose{-1}\\\rose{0}\end{bmatrix}=\begin{bmatrix}\warm{-1}\\\warm{2}\end{bmatrix}"></div>
+           data-tex="R\warm{v}=\htmlData{morph=c1}{2}\begin{bmatrix}\htmlData{morph=r11}{\green{0}}\\\htmlData{morph=r21}{\green{1}}\end{bmatrix}+\htmlData{morph=c2}{1}\begin{bmatrix}\htmlData{morph=r12}{\rose{-1}}\\\htmlData{morph=r22}{\rose{0}}\end{bmatrix}=\begin{bmatrix}\warm{-1}\\\warm{2}\end{bmatrix}"></div>
     </div>
     <div class="abs" data-step="3" style="left:1160px;top:800px">
       <div class="eq e36" data-tex="R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}"></div>
@@ -209,8 +209,8 @@
   <!-- ============================================================ 4 -->
   <section class="slide" id="demo" data-name="5 · Mathematical demonstration">
     <h2 class="local">Demonstration: turn, power-up, move</h2>
-    <figure class="manim-clip" data-manim-clip="ShipDemo" data-steps-from="1"
-            style="left:30px;top:170px;width:1100px;height:760px"></figure>
+    <figure class="manim-clip" data-manim-clip="ShipDemo" data-steps-from="1" data-intro="continue"
+            style="left:30px;top:40px;width:1100px;height:1000px"></figure>
 
     <div class="abs rcol" style="top:130px">
       <div class="eq e44" data-tex="P=\begin{bmatrix}0&-1&1\\2&-1&-1\end{bmatrix}"></div>
@@ -227,10 +227,10 @@
     <div class="abs rcol" data-step="1" data-exit="2" style="top:300px">
       <div class="row"><div class="eq e36" data-tex="R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}"></div>
         <div class="cap">turn 90° left</div></div>
-      <div class="eq e32" style="margin-top:22px" data-tex="R\,A=\begin{bmatrix}0\cdot0+(-1)\cdot2\\1\cdot0+0\cdot2\end{bmatrix}=\begin{bmatrix}-2\\0\end{bmatrix}"></div>
-      <div class="eq e32" style="margin-top:14px" data-tex="R\,B=\begin{bmatrix}0\cdot(-1)+(-1)(-1)\\1\cdot(-1)+0\cdot(-1)\end{bmatrix}=\begin{bmatrix}1\\-1\end{bmatrix}"></div>
-      <div class="eq e32" style="margin-top:14px" data-tex="R\,C=\begin{bmatrix}0\cdot1+(-1)(-1)\\1\cdot1+0\cdot(-1)\end{bmatrix}=\begin{bmatrix}1\\1\end{bmatrix}"></div>
-      <div class="eq e36" style="margin-top:22px" data-tex="RP=\warm{\begin{bmatrix}-2&1&1\\0&-1&1\end{bmatrix}}"></div>
+      <div class="eq e32" style="margin-top:22px" data-tex="R\,A=\begin{bmatrix}0\cdot0+(-1)\cdot2\\1\cdot0+0\cdot2\end{bmatrix}=\begin{bmatrix}\htmlData{morphsrc=ra1}{-2}\\\htmlData{morphsrc=ra2}{0}\end{bmatrix}"></div>
+      <div class="eq e32" style="margin-top:14px" data-tex="R\,B=\begin{bmatrix}0\cdot(-1)+(-1)(-1)\\1\cdot(-1)+0\cdot(-1)\end{bmatrix}=\begin{bmatrix}\htmlData{morphsrc=rb1}{1}\\\htmlData{morphsrc=rb2}{-1}\end{bmatrix}"></div>
+      <div class="eq e32" style="margin-top:14px" data-tex="R\,C=\begin{bmatrix}0\cdot1+(-1)(-1)\\1\cdot1+0\cdot(-1)\end{bmatrix}=\begin{bmatrix}\htmlData{morphsrc=rc1}{1}\\\htmlData{morphsrc=rc2}{1}\end{bmatrix}"></div>
+      <div class="eq e36" style="margin-top:22px" data-tex="RP=\warm{\begin{bmatrix}\htmlData{morph=ra1}{-2}&\htmlData{morph=rb1}{1}&\htmlData{morph=rc1}{1}\\\htmlData{morph=ra2}{0}&\htmlData{morph=rb2}{-1}&\htmlData{morph=rc2}{1}\end{bmatrix}}"></div>
     </div>
 
     <!-- step 2: power-up, combine S and R -->
@@ -243,20 +243,20 @@
 
     <!-- step 3: M times P -->
     <div class="abs rcol" data-step="3" data-exit="4" style="top:575px">
-      <div class="eq e30" data-tex="M A=\begin{bmatrix}0\cdot0+(-2)\cdot2\\2\cdot0+0\cdot2\end{bmatrix}=\begin{bmatrix}-4\\0\end{bmatrix}"></div>
-      <div class="eq e30" style="margin-top:10px" data-tex="M B=\begin{bmatrix}0\cdot(-1)+(-2)(-1)\\2\cdot(-1)+0\cdot(-1)\end{bmatrix}=\begin{bmatrix}2\\-2\end{bmatrix}"></div>
-      <div class="eq e30" style="margin-top:10px" data-tex="M C=\begin{bmatrix}0\cdot1+(-2)(-1)\\2\cdot1+0\cdot(-1)\end{bmatrix}=\begin{bmatrix}2\\2\end{bmatrix}"></div>
-      <div class="row" style="margin-top:16px"><div class="eq e36" data-tex="MP=\warm{\begin{bmatrix}-4&2&2\\0&-2&2\end{bmatrix}}"></div>
+      <div class="eq e30" data-tex="M A=\begin{bmatrix}0\cdot0+(-2)\cdot2\\2\cdot0+0\cdot2\end{bmatrix}=\begin{bmatrix}\htmlData{morphsrc=ma1}{-4}\\\htmlData{morphsrc=ma2}{0}\end{bmatrix}"></div>
+      <div class="eq e30" style="margin-top:10px" data-tex="M B=\begin{bmatrix}0\cdot(-1)+(-2)(-1)\\2\cdot(-1)+0\cdot(-1)\end{bmatrix}=\begin{bmatrix}\htmlData{morphsrc=mb1}{2}\\\htmlData{morphsrc=mb2}{-2}\end{bmatrix}"></div>
+      <div class="eq e30" style="margin-top:10px" data-tex="M C=\begin{bmatrix}0\cdot1+(-2)(-1)\\2\cdot1+0\cdot(-1)\end{bmatrix}=\begin{bmatrix}\htmlData{morphsrc=mc1}{2}\\\htmlData{morphsrc=mc2}{2}\end{bmatrix}"></div>
+      <div class="row" style="margin-top:16px"><div class="eq e36" data-tex="MP=\warm{\htmlData{morphsrc=mp}{\begin{bmatrix}\htmlData{morph=ma1}{-4}&\htmlData{morph=mb1}{2}&\htmlData{morph=mc1}{2}\\\htmlData{morph=ma2}{0}&\htmlData{morph=mb2}{-2}&\htmlData{morph=mc2}{2}\end{bmatrix}}}"></div>
         <div class="cap">= 2 × RP ✓</div></div>
     </div>
 
     <!-- step 4: move, matrix addition -->
     <div class="abs rcol" data-step="4" style="top:300px">
-      <div class="row"><div class="eq e36" data-tex="T=\begin{bmatrix}5&5&5\\2&2&2\end{bmatrix}"></div>
+      <div class="row"><div class="eq e36" data-tex="T=\htmlData{morphsrc=t}{\begin{bmatrix}5&5&5\\2&2&2\end{bmatrix}}"></div>
         <div class="cap" style="width:360px">ship's spot in the world, (5, 2), in every column</div></div>
-      <div class="eq e32" style="margin-top:26px" data-tex="MP+T=\begin{bmatrix}-4&2&2\\0&-2&2\end{bmatrix}+\begin{bmatrix}5&5&5\\2&2&2\end{bmatrix}"></div>
-      <div class="eq e32" style="margin-top:16px" data-tex="=\begin{bmatrix}-4+5&2+5&2+5\\0+2&-2+2&2+2\end{bmatrix}=\warm{\begin{bmatrix}1&7&7\\2&0&4\end{bmatrix}}"></div>
-      <p class="cap ink" style="margin:34px 0 0">The game draws the ship through <span class="warm">(1, 2), (7, 0), (7, 4)</span>: facing left, twice as big, parked at (5, 2).</p>
+      <div class="eq e32" style="margin-top:26px" data-tex="MP+T=\htmlData{morph=mp}{\begin{bmatrix}-4&2&2\\0&-2&2\end{bmatrix}}+\htmlData{morph=t}{\begin{bmatrix}5&5&5\\2&2&2\end{bmatrix}}"></div>
+      <div class="eq e32" style="margin-top:16px" data-tex="=\begin{bmatrix}-4+5&2+5&2+5\\0+2&-2+2&2+2\end{bmatrix}=\warm{\begin{bmatrix}\htmlData{morphsrc=f11}{1}&\htmlData{morphsrc=f12}{7}&\htmlData{morphsrc=f13}{7}\\\htmlData{morphsrc=f21}{2}&\htmlData{morphsrc=f22}{0}&\htmlData{morphsrc=f23}{4}\end{bmatrix}}"></div>
+      <p class="cap ink" style="margin:34px 0 0">The game draws the ship through <span class="warm">(<span data-morph="f11">1</span>, <span data-morph="f21">2</span>), (<span data-morph="f12">7</span>, <span data-morph="f22">0</span>), (<span data-morph="f13">7</span>, <span data-morph="f23">4</span>)</span>: facing left, twice as big, parked at (5, 2).</p>
     </div>
 
     <aside class="notes">
@@ -289,8 +289,8 @@
   <!-- ============================================================ 5 -->
   <section class="slide" id="det" data-name="6 · Check with the determinant">
     <h2 class="local">Checking the answer: the determinant</h2>
-    <figure class="manim-clip" data-manim-clip="AreaCheck" data-steps-from="1"
-            style="left:60px;top:150px;width:1000px;height:860px"></figure>
+    <figure class="manim-clip" data-manim-clip="AreaCheck" data-steps-from="1" data-intro="continue"
+            style="left:30px;top:40px;width:1100px;height:1000px"></figure>
 
     <div class="abs rcol" style="top:150px;left:1130px;width:740px">
       <div class="eq e40" data-tex="\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc"></div>
@@ -302,8 +302,8 @@
     </div>
     <div class="abs" data-step="2" style="top:540px;left:1130px;width:740px">
       <div class="eq e36" data-tex="\det S=2\cdot2-0\cdot0=4"></div>
-      <div class="eq e36" style="margin-top:14px" data-tex="\det M=0\cdot0-(-2)\cdot2=\warm{4}"></div>
-      <div class="eq e36" style="margin-top:14px" data-tex="\text{new area}=\tfrac12\cdot4\cdot6=12=\warm{4}\times3\ \checkmark"></div>
+      <div class="eq e36" style="margin-top:14px" data-tex="\det M=0\cdot0-(-2)\cdot2=\warm{\htmlData{morphsrc=d4}{4}}"></div>
+      <div class="eq e36" style="margin-top:14px" data-tex="\text{new area}=\tfrac12\cdot4\cdot6=12=\warm{\htmlData{morph=d4}{4}}\times3\ \checkmark"></div>
       <p class="cap" style="margin:6px 0 0">base 4, from (2, −2) to (2, 2); height 6, back to x = −4</p>
     </div>
     <div class="abs" data-step="3" style="top:875px;left:1130px;width:740px">
@@ -335,11 +335,11 @@
 
     <div class="abs" style="left:120px;top:150px;width:860px">
       <p class="cap ink" style="margin:0 0 14px">Write each point as (x, y, <span class="warm">1</span>). Then moving is a multiplication too: <span class="cite">(Shreiner et al.; de Vries, “Transformations”)</span></p>
-      <div class="eq e36" data-tex="\begin{bmatrix}1&0&5\\0&1&2\\0&0&1\end{bmatrix}\begin{bmatrix}x\\y\\\warm{1}\end{bmatrix}=\begin{bmatrix}x+5\\y+2\\1\end{bmatrix}"></div>
+      <div class="eq e36" data-tex="\htmlData{morphsrc=tr}{\begin{bmatrix}1&0&5\\0&1&2\\0&0&1\end{bmatrix}}\begin{bmatrix}x\\y\\\warm{1}\end{bmatrix}=\begin{bmatrix}x+5\\y+2\\1\end{bmatrix}"></div>
     </div>
     <div class="abs" data-step="1" style="left:120px;top:480px;width:860px">
       <p class="cap ink" style="margin:0 0 14px">So turn, grow <i>and</i> move combine into <span class="warm">one</span> matrix:</p>
-      <div class="eq e30" data-tex="G=\begin{bmatrix}1&0&5\\0&1&2\\0&0&1\end{bmatrix}\begin{bmatrix}0&-2&0\\2&0&0\\0&0&1\end{bmatrix}=\begin{bmatrix}0&-2&5\\2&0&2\\0&0&1\end{bmatrix}"></div>
+      <div class="eq e30" data-tex="G=\htmlData{morph=tr}{\begin{bmatrix}1&0&5\\0&1&2\\0&0&1\end{bmatrix}}\begin{bmatrix}0&-2&0\\2&0&0\\0&0&1\end{bmatrix}=\begin{bmatrix}0&-2&5\\2&0&2\\0&0&1\end{bmatrix}"></div>
       <div class="eq e30" style="margin-top:18px" data-tex="G\begin{bmatrix}0\\2\\1\end{bmatrix}=\begin{bmatrix}0\cdot0+(-2)\cdot2+5\cdot1\\2\cdot0+0\cdot2+2\cdot1\\0+0+1\end{bmatrix}=\begin{bmatrix}\warm{1}\\\warm{2}\\1\end{bmatrix}"></div>
       <p class="cap" style="margin:8px 0 0">the nose lands at (1, 2), same as before ✓</p>
     </div>
@@ -349,13 +349,13 @@
     </div>
     <div class="abs bars" data-step="2" style="top:330px">
       <div class="barlab">One matrix at a time: 3 × 16 = 48 multiplications per vertex</div>
-      <div class="bar" style="width:700px;background:var(--rose)"></div>
-      <div class="barlab rose">480,000 multiplications</div>
+      <div class="bar" data-enter="grow" style="width:700px;background:var(--rose)"></div>
+      <div class="barlab rose"><span data-count>480,000</span> multiplications</div>
     </div>
     <div class="abs bars" data-step="3" style="top:560px">
       <div class="barlab">Combine first: 16 per vertex (plus 128 once)</div>
-      <div class="bar" style="width:234px;background:var(--green)"></div>
-      <div class="barlab green">160,128 multiplications</div>
+      <div class="bar" data-enter="grow" style="width:234px;background:var(--green)"></div>
+      <div class="barlab green"><span data-count>160,128</span> multiplications</div>
       <p class="cap ink" style="margin:40px 0 0">About <span class="warm">3× less work</span>. At 60 frames per second that's 9.6 million instead of 28.8 million multiplications every second.</p>
     </div>
 

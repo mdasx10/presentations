@@ -23,6 +23,11 @@
  *
  * Events: the figure dispatches "manimstate" ({detail: {state, steps, playing}})
  * after every change, so a talk can keep its scrubber and notes in sync.
+ *
+ * Intro: a manifest may carry "intro" ({src, still, duration}), a clip that
+ * leads into state 0 - for example from the previous slide's last picture.
+ * playIntro() plays it (the talk calls it when the slide is entered going
+ * forward); any other move settles it at state 0 first.
  */
 (function () {
   "use strict";
@@ -65,6 +70,20 @@
       return im;
     });
     this.img = el("img", { "class": "manim-still", alt: "", style: fill }, f);
+    this.introPlaying = false;
+    if (clip.intro) {
+      this.introStill = new Image();
+      this.introStill.src = clip.base + clip.intro.still;
+      if (this.introStill.decode) this.introStill.decode().catch(function () {});
+      this.introVideo = el("video", {
+        "class": "manim-video manim-intro", muted: "", playsinline: "", preload: "auto",
+        "aria-hidden": "true", style: fill + "visibility:hidden;"
+      }, f);
+      this.introVideo.muted = true;
+      this.introVideo.src = clip.base + clip.intro.src;
+      this.introVideo.addEventListener("ended", function () { self._introDone(); });
+      this.introVideo.addEventListener("error", function () { self._introDone(); });
+    }
     this.videos = clip.sections.map(function (s, i) {
       var v = el("video", {
         "class": "manim-video", muted: "", playsinline: "", preload: "auto",
@@ -91,7 +110,8 @@
   };
 
   ManimSteps.prototype._hideVideos = function () {
-    this.videos.forEach(function (v) {
+    var all = this.introVideo ? this.videos.concat([this.introVideo]) : this.videos;
+    all.forEach(function (v) {
       if (!v.paused) v.pause();
       v.style.visibility = "hidden";
     });
@@ -108,6 +128,7 @@
   ManimSteps.prototype.show = function (k) {
     k = Math.max(0, Math.min(this.steps, k | 0));
     this.playing = -1;
+    this.introPlaying = false;
     this._setStill(k);
     this._hideVideos();
     this.state = k;
@@ -120,6 +141,7 @@
   // Play the section that leads from the current state to the next one.
   // Returns false when the clip is already at its last state.
   ManimSteps.prototype.forward = function () {
+    if (this.introPlaying) this.show(0);   // advance pressed during the intro: settle it first
     if (this.playing >= 0) {
       // Advance pressed mid-section: settle it, then continue from there.
       var target = this.playing + 1;
@@ -166,6 +188,36 @@
     try { v.currentTime = 0; } catch (e) {}
     var p = v.play();
     if (p && p.catch) p.catch(function () { self._fail(i); });
+  };
+
+  // Play the intro into state 0. Returns false when there is none to play.
+  ManimSteps.prototype.playIntro = function () {
+    if (!this.introVideo) return false;
+    if (this._reduced()) { this.show(0); return false; }
+    var self = this, v = this.introVideo;
+    this._hideVideos();
+    this.playing = -1;
+    this.state = 0;
+    this.introPlaying = true;
+    this.img.src = this.introStill.src;    // same picture as the intro's first frame
+    this.figure.setAttribute("aria-label", this.clip.intro.name || "");
+    this._emit();
+    var reveal = function () {
+      if (self.introPlaying) v.style.visibility = "visible";
+      v.removeEventListener("playing", reveal);
+    };
+    v.addEventListener("playing", reveal);
+    try { v.currentTime = 0; } catch (e) {}
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { self._introDone(); });
+    return true;
+  };
+
+  ManimSteps.prototype._introDone = function () {
+    if (!this.introPlaying) return;
+    var self = this, im = this.stills[0];
+    var swap = function () { if (self.introPlaying) self.show(0); };
+    if (im.decode) im.decode().then(swap, swap); else swap();
   };
 
   ManimSteps.prototype._finish = function (i) {

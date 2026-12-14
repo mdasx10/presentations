@@ -13,6 +13,16 @@
  *   (N works with Caps Lock on. Where a second window can't open - a sandboxed viewer such as a
  *   claude.ai artifact, or a pop-up blocker - N shows the same presenter view beside the slide.)
  *   Home / End  first / last state     B or .  blank screen     F  fullscreen
+ *
+ * Motion is continuous: nothing cross-fades. Going forward (or back), text and
+ * equations are written on with a soft left-to-right sweep and erased the
+ * other way; a value marked as the same thing in two places flies from one to
+ * the other (data-morph-src="k" -> data-morph="k", or \htmlData{morphsrc=k} /
+ * \htmlData{morph=k} inside TeX); bars grow (data-enter="grow") and numbers
+ * count up (data-count); a Manim clip with an intro plays it on entry, and a
+ * figure with data-intro="continue" picks up exactly where the previous
+ * slide's picture stopped, so the old picture is swapped out, not erased.
+ * Jumps, the scrubber and reduced motion change state with no motion.
  */
 (function () {
   "use strict";
@@ -28,6 +38,7 @@
 
   var stage, scrubber, fill, blank, overlay, live, panel;
   var clips = [];            // {slide, el, inst, from}
+  var running = [];          // choreography in flight: {anim, cleanup, done}
   var sweeps = new Set();    // active slider demonstrations
   var listeners = [];
   var peers = [];            // other talk windows (presenter <-> audience)
@@ -71,8 +82,8 @@
     return new Promise(function (resolve) {
       var calm = 0;
       (function check() {
-        var busy = sweeps.size > 0 ||
-          clips.some(function (c) { return c.inst.playing >= 0; }) ||
+        var busy = sweeps.size > 0 || running.length > 0 ||
+          clips.some(function (c) { return c.inst.playing >= 0 || c.inst.introPlaying; }) ||
           Object.keys(Talk.hooks).some(function (k) { var h = Talk.hooks[k]; return h.isSettled && h.isSettled() === false; }) ||
           (document.getAnimations && document.getAnimations().some(function (a) { return a.playState === "running"; }));
         calm = busy ? 0 : calm + 1;
@@ -127,6 +138,7 @@
       s.setAttribute("aria-label", s.dataset.name || s.id);
     });
     renderTex(document);
+    Talk.slides.forEach(function (sl) { sl._units = collectUnits(sl, []); });
     if (window.ManimSteps) {
       Talk.slides.forEach(function (s) {
         s.querySelectorAll("[data-manim-clip]").forEach(function (el) {
@@ -157,7 +169,7 @@
       try {
         katex.render(el.getAttribute("data-tex"), el, {
           displayMode: !el.hasAttribute("data-inline"), throwOnError: true, macros: Object.assign({}, macros),
-          trust: function (c) { return c.command === "\\htmlClass"; }, strict: "ignore", output: "htmlAndMathml"
+          trust: function (c) { return c.command === "\\htmlClass" || c.command === "\\htmlData"; }, strict: "ignore", output: "htmlAndMathml"
         });
       } catch (e) {
         el.textContent = el.getAttribute("data-tex");
@@ -238,20 +250,33 @@
     si = Math.max(0, Math.min(Talk.slides.length - 1, si | 0));
     st = Math.max(0, Math.min(stepsOf(si), st | 0));
     if (startedAt === null && !opt.initial) startedAt = Date.now();
+    settleAll();                                           // finish any motion still running
     sweeps.forEach(function (sw) { sw.cancel(true); });   // navigation finishes demonstrations
     var prevSlide = Talk.cur, prevStep = Talk.step, entering = opt.initial || si !== prevSlide;
     var reduced = Talk.reducedMotion;
+    var oldS = Talk.slides[prevSlide], s = Talk.slides[si];
+    var animate = !opt.initial && !reduced && how !== "jump" &&
+      s.dataset.transition !== "cut" && !(entering && oldS.dataset.transition === "cut");
+
+    // what was on screen before this move
+    var before = new Map();
+    if (animate) {
+      if (entering) oldS._units.forEach(function (u) { before.set(u, visibleIn(u, oldS)); });
+      else if (how === "replay") {
+        applyFragments(s, st - 1);
+        s._units.forEach(function (u) { before.set(u, st > 0 && visibleIn(u, s)); });
+      } else s._units.forEach(function (u) { before.set(u, visibleIn(u, s)); });
+    }
 
     if (entering && !opt.initial) {
-      var oldHook = Talk.hooks[Talk.slides[prevSlide].id];
-      if (oldHook && oldHook.leave) oldHook.leave({ slide: Talk.slides[prevSlide], dir: how, reduced: reduced });
-      clips.forEach(function (c) { if (c.slide === Talk.slides[prevSlide]) c.inst.stop(); });
+      var oldHook = Talk.hooks[oldS.id];
+      if (oldHook && oldHook.leave) oldHook.leave({ slide: oldS, dir: how, reduced: reduced });
+      clips.forEach(function (c) { if (c.slide === oldS) c.inst.stop(); });
     }
-    var s = Talk.slides[si];
-    var instant = how === "jump" || entering || reduced;
+    var instant = !animate;
     if (instant) s.classList.add("no-anim");
-    applyFragments(s, st, how);
-    applyClips(s, st, how, entering);
+    applyFragments(s, st);
+    var intros = applyClips(s, st, how, entering);
     if (instant) { void s.offsetWidth; s.classList.remove("no-anim"); }
 
     if (entering) {
@@ -262,11 +287,10 @@
         if (i === si) { x.removeAttribute("aria-hidden"); x.inert = false; }
         else { x.setAttribute("aria-hidden", "true"); x.inert = true; }
       });
-      if (how === "jump" || reduced) {
-        stage.classList.add("no-anim"); void stage.offsetWidth; stage.classList.remove("no-anim");
-      }
       live.textContent = s.dataset.name || s.id;
     }
+    if (animate) choreograph({ from: oldS, to: s, entering: entering, how: how, before: before, intros: intros });
+
     Talk.cur = si; Talk.step = st;
     var hook = Talk.hooks[s.id];
     var ctx = { slide: s, step: st, prev: entering ? null : prevStep, dir: how, reduced: reduced, entering: entering };
@@ -279,30 +303,277 @@
     listeners.forEach(function (fn) { fn({ slide: si, step: st, how: how }); });
   }
 
-  function applyFragments(s, st, how) {
-    s.querySelectorAll("[data-step]").forEach(function (e) {
-      var on = st >= +e.dataset.step;
-      if (how === "replay" && +e.dataset.step === st) {
-        e.classList.add("no-anim"); e.classList.remove("shown"); void e.offsetWidth; e.classList.remove("no-anim");
-      }
-      e.classList.toggle("shown", on);
-    });
+  function applyFragments(s, st) {
+    s.querySelectorAll("[data-step]").forEach(function (e) { e.classList.toggle("shown", st >= +e.dataset.step); });
     s.querySelectorAll("[data-exit]").forEach(function (e) { e.classList.toggle("exited", st >= +e.dataset.exit); });
     s.querySelectorAll("[data-dim-at]").forEach(function (e) { e.classList.toggle("dimmed", st >= +e.dataset.dimAt); });
   }
 
+  // Returns the figures whose intro started playing (they are not written on).
   function applyClips(s, st, how, entering) {
+    var intros = [];
     clips.forEach(function (c) {
       if (c.slide !== s) return;
       var clip = c.inst;
       var want = Math.max(0, Math.min(clip.steps, st - c.from + 1));
       var shown = clip.playing >= 0 ? clip.playing + 1 : clip.state;   // where the clip is heading
+      if (want === 0 && ((entering && how === "forward") || (how === "replay" && st === 0))) {
+        if (clip.playIntro()) { intros.push(c.el); return; }
+      }
       if (how === "replay") {
         if (want > 0 && want === shown && st - c.from + 1 === want) clip.replay();
         return;
       }
       if (!entering && how === "forward" && want === shown + 1) clip.forward();
-      else if (want !== shown || clip.playing >= 0) clip.show(want);
+      else if (want !== shown || clip.playing >= 0 || clip.introPlaying) clip.show(want);
+    });
+    return intros;
+  }
+
+  /* -------------------------------------------------------- choreography */
+
+  // A unit is the smallest thing that is written on as a whole: an equation,
+  // a line of text, a box, a bar, a figure. Containers are walked into.
+  function isUnit(el) {
+    if (el.matches(".eq, .manim-clip, figure, img, svg, video, canvas, h1, h2, h3, [data-enter], [data-unit]")) return true;
+    var cs = getComputedStyle(el);
+    if (parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0) return true;
+    if (cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent") return true;
+    if (!el.children.length) return true;
+    for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim()) return true;
+    return Array.prototype.every.call(el.children, function (k) {
+      return k.tagName === "BR" || getComputedStyle(k).display.indexOf("inline") === 0;
+    });
+  }
+  function collectUnits(root, out) {
+    Array.prototype.forEach.call(root.children, function (el) {
+      if (el.matches(".notes, script, style, template")) return;
+      if (isUnit(el)) out.push(el); else collectUnits(el, out);
+    });
+    return out;
+  }
+  // Is the unit shown in its slide's current state (ignoring which slide is current)?
+  function visibleIn(u, slide) {
+    for (var n = u; n && n !== slide; n = n.parentElement) {
+      if (n.hasAttribute("data-step") && !n.classList.contains("shown")) return false;
+      if (n.classList.contains("exited")) return false;
+    }
+    return true;
+  }
+
+  var scale = function () { return stage.getBoundingClientRect().width / 1920 || 1; };
+  function stageRect(el, k) {
+    var r = el.getBoundingClientRect(), b = stage.getBoundingClientRect();
+    k = k || scale();
+    return { x: (r.left - b.left) / k, y: (r.top - b.top) / k, w: r.width / k, h: r.height / k };
+  }
+
+  function track(anim, cleanup) {
+    var r = { anim: anim, cleanup: cleanup, done: false };
+    running.push(r);
+    anim.onfinish = function () { finish(r); };
+    return r;
+  }
+  function finish(r) {
+    if (r.done) return;
+    r.done = true;
+    var i = running.indexOf(r);
+    if (i >= 0) running.splice(i, 1);
+    if (r.cleanup) r.cleanup();
+    try { r.anim.cancel(); } catch (e) {}   // drop any held end state (erase holds "gone" until here)
+  }
+  function settleAll() {
+    running.slice().forEach(function (r) { try { r.anim.cancel(); } catch (e) {} finish(r); });
+  }
+
+  var EASE = "cubic-bezier(.3, .1, .25, 1)";
+  function sweepMask(el, w) {
+    var band = Math.max(16, Math.min(90, w * 0.12));
+    var img = "linear-gradient(90deg, #000 " + w + "px, transparent " + (w + 2 * band) + "px)";
+    var size = (2 * w + 2 * band) + "px 100%";
+    el.style.webkitMaskImage = el.style.maskImage = img;
+    el.style.webkitMaskSize = el.style.maskSize = size;
+    el.style.webkitMaskRepeat = el.style.maskRepeat = "no-repeat";
+    return -(w + 2 * band) + "px 0px";
+  }
+  function clearMask(el) {
+    ["webkitMaskImage", "maskImage", "webkitMaskSize", "maskSize", "webkitMaskRepeat", "maskRepeat"]
+      .forEach(function (p) { el.style[p] = ""; });
+  }
+  function writeDur(w, fast) { return Math.max(300, Math.min(850, 240 + w * 0.35)) * fast; }
+
+  // Write a unit on: a soft edge sweeps left to right while it settles into place.
+  function write(el, o) {
+    var w = Math.max(1, el.offsetWidth), dur = o.dur || writeDur(w, o.fast);
+    if (el.dataset.enter === "grow") {
+      el.style.transformOrigin = "0 50%";
+      track(el.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+        { duration: 900 * o.fast, delay: o.delay, easing: "cubic-bezier(.2, .7, .2, 1)", fill: "backwards" }),
+        function () { el.style.transformOrigin = ""; });
+      return o.delay + 900 * o.fast;
+    }
+    var hidden = sweepMask(el, w);
+    var from = { transform: "translate(" + o.dx + "px, " + o.dy + "px)" };
+    from.webkitMaskPosition = from.maskPosition = hidden;
+    var to = { transform: "translate(0, 0)", webkitMaskPosition: "0px 0px", maskPosition: "0px 0px" };
+    track(el.animate([from, to], { duration: dur, delay: o.delay, easing: EASE, fill: "backwards" }),
+      function () { clearMask(el); });
+    el.querySelectorAll("[data-count]").forEach(function (n) { countUp(n, o.delay, Math.max(dur, 900 * o.fast)); });
+    if (el.hasAttribute("data-count")) countUp(el, o.delay, Math.max(dur, 900 * o.fast));
+    return o.delay + dur;
+  }
+
+  // Erase a unit: the edge sweeps back right to left as it drifts away.
+  function erase(el, o) {
+    var w = Math.max(1, el.offsetWidth), dur = Math.max(220, Math.min(420, 180 + w * 0.12)) * o.fast;
+    el.style.visibility = "visible";                  // keep it on screen until it is gone
+    var cleanup = function () { el.style.visibility = ""; el.style.transformOrigin = ""; clearMask(el); };
+    if (el.dataset.enter === "grow") {
+      el.style.transformOrigin = "0 50%";
+      track(el.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }],
+        { duration: dur, delay: o.delay, easing: EASE, fill: "forwards" }), cleanup);
+      return;
+    }
+    var hidden = sweepMask(el, w);
+    var to = { transform: "translate(" + o.dx + "px, " + o.dy + "px)" };
+    to.webkitMaskPosition = to.maskPosition = hidden;
+    track(el.animate([{ transform: "translate(0, 0)", webkitMaskPosition: "0px 0px", maskPosition: "0px 0px" }, to],
+      { duration: dur, delay: o.delay, easing: EASE, fill: "forwards" }), cleanup);
+  }
+
+  // Count a number up from 0 while its line is written.
+  function countUp(n, delay, dur) {
+    var text = n.dataset.countText || (n.dataset.countText = n.textContent);
+    var target = parseFloat(text.replace(/[^0-9.\-]/g, "")) || 0;
+    var grouped = /,/.test(text), deci = (text.split(".")[1] || "").replace(/[^0-9]/g, "").length;
+    var fmt = function (v) {
+      var s = v.toFixed(deci);
+      return grouped ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : s;
+    };
+    // a timer that is not on the number itself, so the number's own style is never animated
+    var anim = document.createElement("i").animate([{ opacity: 1 }, { opacity: 1 }], { duration: dur, delay: delay });
+    var raf = 0;
+    (function tick() {
+      var t = anim.currentTime == null ? 0 : Math.max(0, anim.currentTime - delay) / dur;
+      var e = 1 - Math.pow(1 - Math.min(1, t), 3);
+      n.textContent = fmt(target * e);
+      if (t < 1 && anim.playState !== "finished" && anim.playState !== "idle") raf = requestAnimationFrame(tick);
+    })();
+    track(anim, function () { cancelAnimationFrame(raf); n.textContent = text; });
+  }
+
+  // A value flies from one place to another: a copy of the source travels to
+  // the target (scaling and recolouring on the way); the target appears as it lands.
+  function planFlight(src, dst, k) {
+    var sr = stageRect(src, k), tr = stageRect(dst, k);
+    if (!sr.w || !tr.w) return null;
+    var g = document.createElement("div");
+    g.className = "morph-ghost";
+    g.setAttribute("aria-hidden", "true");
+    var clone = src.cloneNode(true);
+    clone.removeAttribute("data-morph-src"); clone.removeAttribute("data-morphsrc");
+    clone.style.visibility = "";             // follow the ghost (hidden until its flight starts)
+    var holder = clone;
+    if (src.closest(".katex")) {
+      holder = document.createElement("span");
+      holder.className = "katex";
+      holder.style.fontSize = getComputedStyle(src.parentElement).fontSize;
+      holder.appendChild(clone);
+    } else g.style.font = getComputedStyle(src).font;
+    g.appendChild(holder);
+    g.style.left = sr.x + "px"; g.style.top = sr.y + "px";
+    g.style.visibility = "hidden";
+    stage.appendChild(g);
+    // Line the copy's centre up with the source's; it scales about that centre.
+    var cr = stageRect(clone, k);
+    var gx = sr.x + (sr.x + sr.w / 2) - (cr.x + cr.w / 2), gy = sr.y + (sr.y + sr.h / 2) - (cr.y + cr.h / 2);
+    g.style.left = gx + "px"; g.style.top = gy + "px";
+    g.style.transformOrigin = (cr.x - sr.x + cr.w / 2) + "px " + (cr.y - sr.y + cr.h / 2) + "px";
+    var f = sr.h > 4 && tr.h > 4 ? tr.h / sr.h : tr.w / sr.w;
+    return { g: g, src: src, dst: dst, f: f,
+      dx: (tr.x + tr.w / 2) - (sr.x + sr.w / 2), dy: (tr.y + tr.h / 2) - (sr.y + sr.h / 2),
+      c0: getComputedStyle(src).color, c1: getComputedStyle(dst).color };
+  }
+  function fly(p, delay, dur, hideSrc) {
+    var g = p.g;
+    p.dst.style.visibility = "hidden";
+    if (hideSrc) p.src.style.visibility = "hidden";
+    var anim = g.animate([
+      { transform: "translate(0px, 0px) scale(1)", color: p.c0, visibility: "visible" },
+      { transform: "translate(" + p.dx + "px, " + p.dy + "px) scale(" + p.f + ")", color: p.c1, visibility: "visible" }
+    ], { duration: dur, delay: delay, easing: "cubic-bezier(.45, 0, .2, 1)" });
+    track(anim, function () {
+      g.remove();
+      p.dst.style.visibility = "";
+      if (hideSrc) p.src.style.visibility = "";
+    });
+  }
+
+  function findSource(key, slides) {
+    var sel = '[data-morph-src="' + key + '"], [data-morphsrc="' + key + '"]';
+    for (var i = 0; i < slides.length; i++) {
+      var list = slides[i].querySelectorAll(sel);
+      for (var j = 0; j < list.length; j++) return list[j];
+    }
+    return null;
+  }
+  function unitOf(el, slide) {
+    for (var n = el; n && n !== slide; n = n.parentElement) if (slide._units.indexOf(n) >= 0) return n;
+    return null;
+  }
+
+  function choreograph(c) {
+    var back = c.how === "back", fast = back ? 0.6 : 1, dir = back ? -1 : 1;
+    var k = scale();
+    var exits = [], enters = [];
+    if (c.entering) {
+      c.from._units.forEach(function (u) { if (c.before.get(u)) exits.push(u); });
+      c.to._units.forEach(function (u) { if (visibleIn(u, c.to)) enters.push(u); });
+      // A picture that continues the previous one replaces it in place.
+      var cont = c.intros.some(function (f) { return f.dataset.intro === "continue"; });
+      if (cont) exits = exits.filter(function (u) { return !u.matches(".manim-clip"); });
+    } else {
+      c.to._units.forEach(function (u) {
+        var was = !!c.before.get(u), now = visibleIn(u, c.to);
+        if (was && !now) exits.push(u); else if (!was && now) enters.push(u);
+      });
+    }
+    enters = enters.filter(function (u) { return c.intros.indexOf(u) < 0; });   // intros draw themselves
+
+    // Measure every flight before anything moves.
+    var flights = [];
+    enters.forEach(function (u) {
+      var targets = Array.prototype.slice.call(u.querySelectorAll("[data-morph]"));
+      if (u.hasAttribute("data-morph")) targets.unshift(u);
+      targets.forEach(function (t) {
+        var src = findSource(t.getAttribute("data-morph"), c.entering ? [c.to, c.from] : [c.to]);
+        if (!src) return;
+        var srcSlide = c.to.contains(src) ? c.to : c.from;
+        var su = unitOf(src, srcSlide);
+        var srcVisibleBefore = su && (c.before.get(su) || false) && (srcSlide === c.from || !c.entering);
+        var srcVisibleAfter = su && srcSlide === c.to && visibleIn(su, c.to);
+        if (!srcVisibleBefore && !srcVisibleAfter) return;
+        var p = planFlight(src, t, k);
+        if (p) { p.srcUnit = su; p.moving = !srcVisibleAfter; flights.push(p); }
+      });
+    });
+
+    var ends = new Map();
+    var exDx = c.entering ? -28 * dir : 0, exDy = c.entering ? 0 : -14 * dir;
+    exits.forEach(function (u, i) {
+      var still = u.matches("h1, h2, h3, .manim-clip");
+      erase(u, { delay: i * 18 * fast, fast: fast, dx: still ? 0 : exDx, dy: still ? 0 : exDy });
+    });
+    var base = exits.length ? 200 * fast : 0;
+    var stag = c.entering ? Math.min(110, 1300 / Math.max(1, enters.length)) : 130;
+    var enDx = c.entering ? 28 * dir : 0, enDy = c.entering ? 0 : 10 * dir;
+    enters.forEach(function (u, i) {
+      var still = u.matches("h1, h2, h3, .manim-clip");
+      ends.set(u, write(u, { delay: base + i * stag * fast, fast: fast, dx: still ? 0 : enDx, dy: still ? 0 : enDy }));
+    });
+    flights.forEach(function (p) {
+      var start = ends.has(p.srcUnit) ? ends.get(p.srcUnit) + 60 * fast : (p.moving ? 0 : base + 60 * fast);
+      fly(p, start, 720 * fast, p.moving);
     });
   }
 

@@ -1,6 +1,6 @@
 # doppler cooling: how light makes atoms cold: speaking guide
 
-11 slides · 46 steps · planned 17:48
+11 slides · 45 steps · planned 17:48
 
 ## Light can push
 
@@ -18,13 +18,7 @@ temperature is just how fast atoms jiggle. Room-temperature sodium: about 330 m/
 
 ![Colder means slower, step 1](img/s01-1.jpg)
 
-laser cooling gets the same atoms down to about 30 cm/s. A quarter of a millikelvin. _(pause)_
-
-**step 2** · [open the talk here](../index.html#s1-2)
-
-![Colder means slower, step 2](img/s01-2.jpg)
-
-and it does it with light. Which is weird, because light normally heats things up. _(let them react)_
+laser cooling gets the same atoms down to about 30 cm/s: a thousand times slower, slower than you walk. A quarter of a millikelvin. _(pause)_ And it does it with light, which normally heats things up. _(ask your sunburn)_
 
 → so let's start with the smallest possible experiment: one atom, one photon.
 
@@ -60,7 +54,7 @@ a few nanoseconds later it spits the photon back out, in a random direction. Sam
 
 absorptions all point the same way, so they add up. Emissions point everywhere, so they mostly cancel. 68 photons: stopped. Notice the wobble, though. _(point at the trail)_ Remember it.
 
-> **understand it:** 2 m/s ÷ 2.95 cm/s = 68. After N emissions the spread is about √(N/3) × 2.95 cm/s per axis: 14 cm/s here.
+> **understand it:** a room-temperature atom (329 m/s) would need ~11,000 photons; at the maximum 30 million photons a second, under half a millisecond. 2 m/s ÷ 2.95 cm/s = 68. After N emissions the spread is about √(N/3) × 2.95 cm/s per axis: 14 cm/s here.
 
 **step 4** · [open the talk here](../index.html#s2-4)
 

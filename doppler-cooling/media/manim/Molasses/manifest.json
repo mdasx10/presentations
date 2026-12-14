@@ -1,0 +1,47 @@
+{
+  "scene": "Molasses",
+  "source": "../../scenes/molasses.py",
+  "manim_version": "0.22.1",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "region": [
+    1920,
+    1080
+  ],
+  "sections": [
+    {
+      "name": "Lasers on: the cloud of velocities shrinks",
+      "src": "s00.mp4",
+      "duration": 6.2
+    },
+    {
+      "name": "And then it stops shrinking: the temperature levels off near 235 microkelvin",
+      "src": "s01.mp4",
+      "duration": 5.2
+    },
+    {
+      "name": "Zoom in five times on one atom: every photon is a kick, and it never sits still",
+      "src": "s02.mp4",
+      "duration": 8.5
+    }
+  ],
+  "states": [
+    {
+      "still": "state00.png",
+      "label": "Before: Lasers on: the cloud of velocities shrinks"
+    },
+    {
+      "still": "state01.png",
+      "label": "Lasers on: the cloud of velocities shrinks"
+    },
+    {
+      "still": "state02.png",
+      "label": "And then it stops shrinking: the temperature levels off near 235 microkelvin"
+    },
+    {
+      "still": "state03.png",
+      "label": "Zoom in five times on one atom: every photon is a kick, and it never sits still"
+    }
+  ]
+}

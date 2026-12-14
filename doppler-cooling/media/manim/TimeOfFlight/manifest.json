@@ -1,0 +1,56 @@
+{
+  "scene": "TimeOfFlight",
+  "source": "../../scenes/time_of_flight.py",
+  "manim_version": "0.22.1",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "region": [
+    1920,
+    1080
+  ],
+  "sections": [
+    {
+      "name": "Release: the atoms puff up a little and fall; none reach the probe above",
+      "src": "s00.mp4",
+      "duration": 5.066667
+    },
+    {
+      "name": "Move the probe 12 millimetres below and load a fresh cloud",
+      "src": "s01.mp4",
+      "duration": 2.4
+    },
+    {
+      "name": "Release again: atoms cross the probe, and the probe sees a pulse",
+      "src": "s02.mp4",
+      "duration": 6.566667
+    },
+    {
+      "name": "The pulse a 240 microkelvin cloud would give: twice as wide",
+      "src": "s03.mp4",
+      "duration": 2.1
+    }
+  ],
+  "states": [
+    {
+      "still": "state00.png",
+      "label": "Before: Release: the atoms puff up a little and fall; none reach the probe above"
+    },
+    {
+      "still": "state01.png",
+      "label": "Release: the atoms puff up a little and fall; none reach the probe above"
+    },
+    {
+      "still": "state02.png",
+      "label": "Move the probe 12 millimetres below and load a fresh cloud"
+    },
+    {
+      "still": "state03.png",
+      "label": "Release again: atoms cross the probe, and the probe sees a pulse"
+    },
+    {
+      "still": "state04.png",
+      "label": "The pulse a 240 microkelvin cloud would give: twice as wide"
+    }
+  ]
+}

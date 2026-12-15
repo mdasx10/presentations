@@ -29,5 +29,5 @@ The site is public but not indexed (`robots.txt` plus a `noindex` meta tag on ev
 
 ## Publishing
 
-- Work on a branch and open a pull request; merge it into `main` when Raj says so. Pages redeploys within a minute or two.
+- Work on a branch and open a pull request. Raj's standing instruction: whenever he asks for edits to the talks, open the pull request and merge it into `main` yourself once the checks above pass, without asking again. Pages redeploys within a minute or two.
 - Each talk is also a private Claude page (slugs in `README.md`). To update one, republish that folder to its slug, leaving out source folders (`src/`, `scenes/`, `build/`, `tools/`) and presenter notes (`guide/`, `presenter-notes.pdf`).

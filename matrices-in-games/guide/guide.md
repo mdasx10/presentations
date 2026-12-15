@@ -14,7 +14,7 @@ My project is about video games, and the linear algebra that moves everything yo
 
 That ship on the left is a real game object, and by the end you'll see it's really just a matrix.
 
-_(point at the ship, then at the corners breaking into the grid)_
+_(point at the ship; on the next advance it stays put while the title clears)_
 
 → so let's take that ship apart.
 

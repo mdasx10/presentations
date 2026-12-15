@@ -5,7 +5,7 @@ Presenter-driven talks, built as static web pages.
 Live site: https://mdasx10.github.io/prezzy/
 
 - `hubble-tension/` — The Hubble tension, Days 1–4 (sources in `src/`, `scenes/` and `build/`)
-- `matrices-in-games/` — Moving Pictures with Matrices: Linear Algebra in Video Games
+- `matrices-in-games/` — Moving Pictures with Matrices: Linear Algebra in Video Games (slides in `src/parts/`, built by `src/build.py`; speaking guide in `guide/`)
 - `doppler-cooling/` — Doppler cooling: how light makes atoms cold (sources in `scenes/` and `tools/`, speaking guide in `guide/`)
 
 Open `index.html` in a browser, or any talk's `index.html` directly (extract first if downloaded as a zip).

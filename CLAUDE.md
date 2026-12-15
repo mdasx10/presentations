@@ -7,9 +7,10 @@ The site is public but not indexed (`robots.txt` plus a `noindex` meta tag on ev
 
 - One folder per talk (`hubble-tension/` has one per day). Each is self-contained: `index.html`, its own `lib/` and `media/`, Manim sources in `scenes/`, and any talk-specific sources.
 - The root `index.html` lists the talks by topic, and `README.md` lists the folders and each talk's private Claude page. Update both when a talk is added, renamed or removed.
-- Each talk keeps its own engine copy in `lib/`, and they differ: `matrices-in-games` has continuous transitions (`choreograph` in its `talk.js`), Hubble uses `hubble.js`, and `doppler-cooling/lib/talk.js` has a fix so a beat's `demo` doesn't hang when a drag control shares its key. Never copy `lib/` between talks or overwrite it with the skill's starter.
+- Each talk keeps its own engine copy in `lib/`, and they differ: `matrices-in-games` has continuous transitions (`choreograph` in its `talk.js`) plus `Talk.beats` and its own canvas helpers in `lib/fig.js`, Hubble uses `hubble.js`, and `doppler-cooling/lib/talk.js` has a fix so a beat's `demo` doesn't hang when a drag control shares its key. Never copy `lib/` between talks or overwrite it with the skill's starter.
 - `hubble-tension/dayN/index.html` is generated: edit `dayN/src/index.src.html` or `build/build_dayN.py`, then run the build script.
-- Manim clips live in `media/manim/<Scene>/`, exported from `scenes/` with the manim skill's `manim_to_talk.py`. `matrices-in-games/scenes/build.sh` re-exports all of its clips. Re-export after every scene change; keep the `--region` matching the figure in `index.html`.
+- `matrices-in-games/index.html` is generated too: each slide is one file in `src/parts/` (its section, then the script that draws its live canvas figure). Edit those or `src/head.html`, then run `python3 matrices-in-games/src/build.py`. Its look (near-black ground, warm off-white ink, yellow for the key term and chrome, teal for the object followed, sentence-case labels) follows a reference deck Raj chose; keep it.
+- Manim clips live in `media/manim/<Scene>/`, exported from `scenes/` with the manim skill's `manim_to_talk.py`. Re-export after every scene change; keep the `--region` matching the figure in `index.html`.
 
 ## Building and checking
 

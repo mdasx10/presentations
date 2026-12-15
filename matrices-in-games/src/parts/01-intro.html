@@ -1,0 +1,45 @@
+<section class="slide" id="intro" data-name="Title" data-module="Introduction" data-minutes="0.25">
+  <canvas class="fig" width="3840" height="2160" aria-hidden="true"></canvas>
+  <div class="abs" id="coverTitle" style="left:1010px;top:250px">
+    <div style="font-size:110px;font-weight:600;letter-spacing:-.046em;line-height:1.1">Moving Pictures with</div>
+    <div style="font-size:236px;font-weight:600;letter-spacing:-.065em;line-height:1.05;margin-left:-10px">Matrices</div>
+  </div>
+  <div class="abs axis" style="left:1014px;top:790px">Linear algebra in video games</div>
+  <aside class="notes">
+    Say: My project is about video games, and the linear algebra that moves everything you see on the screen.
+    Say: That ship on the left is a real game object, and by the end you'll see it's really just a matrix.
+    (point at the ship, then at the corners breaking into the grid)
+    Next: so let's take that ship apart.
+    Understand it: Topic 6 of Linear Algebra in Everyday Life. The ship is drawn live from the same 8 vertices used on the next slide.
+  </aside>
+</section>
+<script>
+(function () {
+  var F = Fig, C = F.C, cv = document.querySelector("#intro canvas");
+  Talk.beats("intro", {
+    base: {},
+    beats: [{}],
+    draw: function () {
+      var g = F.begin(cv), pl = F.plane(470, 560, 118);
+      // A faint grid that breaks into loose cells towards the title.
+      var seed = 7, rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      F.grid(g, pl, -4, 2, -4, 4, { color: C.faint, width: 1.5 });
+      for (var i = 2; i < 6; i++) for (var j = -4; j < 4; j++) {
+        var keep = 1 - (i - 2) / 4;
+        for (var k = 0; k < 4; k++) {
+          if (rnd() > keep * .9) continue;
+          var p = pl.at(i + rnd() * .9 + (i - 2) * rnd() * .5, j + rnd());
+          var s = 10 + rnd() * 26 * keep;
+          g.fillStyle = "rgba(134,216,202," + (.06 + .2 * keep * rnd()) + ")";
+          g.fillRect(p[0], p[1], s, s);
+        }
+      }
+      // The mesh ship: 7 triangles, 8 corners.
+      F.MESH_T.forEach(function (t) {
+        F.poly(g, t.map(function (k) { return pl.at.apply(null, F.MESH_V[k]); }), { fill: "rgba(134,216,202,.10)", stroke: C.teal, width: 3 });
+      });
+      F.MESH_KEYS.forEach(function (k) { var p = pl.at.apply(null, F.MESH_V[k]); F.dot(g, p[0], p[1], 8, C.gold); });
+    }
+  });
+})();
+</script>

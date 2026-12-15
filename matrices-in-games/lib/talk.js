@@ -128,6 +128,128 @@
     return sw;
   };
 
+  // Opacity for a point at a given depth (from Talk.project): nearer is brighter.
+  // The manim skill's talkcam.depth_alpha is the same function, so a Manim clip
+  // and the live canvas shade a point cloud identically.
+  Talk.depthAlpha = function (depth, o) {
+    o = o || {};
+    var a0 = o.a0 != null ? o.a0 : 0.7, k = o.k != null ? o.k : 1.2, lo = o.min != null ? o.min : 0.25, hi = o.max != null ? o.max : 1;
+    return Math.max(lo, Math.min(hi, a0 - k * depth));
+  };
+
+  // Parameter beats. Each step names target values for the slide's parameters
+  // (a camera angle, a grid size, a highlighted index); draw(p, info) renders a
+  // parameter set. Numbers animate from what is on screen, so an interrupted
+  // move continues from where it stopped; other values switch when the move
+  // starts. Arriving any other way (entering, reverse, jump, reduced motion)
+  // draws the step's settled parameters directly. A beat may carry
+  // demo: { key, seq: [..], duration } to sweep one parameter through a sequence
+  // once after its move (navigation finishes it); it ends on the beat's value.
+  // controls: [{ key, input }] binds range inputs both ways.
+  Talk.beats = function (id, spec) {
+    var beats = spec.beats && spec.beats.length ? spec.beats : [{}];
+    var dur = spec.duration || 900, shown = null, step = 0, raf = 0, running = false;
+    var controls = spec.controls || [];
+    var ease = function (u) { return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+    var meta = { demo: 1, cue: 1 };
+    function target(k) {
+      var p = {}, b = spec.base || {}, key;
+      for (key in b) p[key] = b[key];
+      for (var i = 0; i <= Math.min(k, beats.length - 1); i++) for (key in beats[i]) if (!meta[key]) p[key] = beats[i][key];
+      return p;
+    }
+    function render(p) {
+      shown = p;
+      controls.forEach(function (c) { if (c.input && p[c.key] != null && document.activeElement !== c.input) c.input.value = p[c.key]; });
+      spec.draw(p, { step: step, slide: document.getElementById(id), beat: beats[Math.min(step, beats.length - 1)] });
+    }
+    function stop() { cancelAnimationFrame(raf); running = false; }
+    function tween(to, done) {
+      var from = shown || to, t0 = performance.now(), key, mid = {};
+      for (key in to) mid[key] = (typeof to[key] === "number" && typeof from[key] === "number") ? from[key] : to[key];
+      running = true;
+      (function frame(now) {
+        var u = Math.min(1, (now - t0) / dur), e = ease(u), p = {};
+        for (key in to) p[key] = (typeof to[key] === "number" && typeof mid[key] === "number") ? mid[key] + (to[key] - mid[key]) * e : to[key];
+        render(p);
+        if (u < 1) raf = requestAnimationFrame(frame); else { running = false; if (done) done(); }
+      })(t0);
+    }
+    function demo(d, settledP) {
+      var seq = d.seq, n = seq.length, t0 = performance.now(), dd = d.duration || 3000, live = true;
+      var sw = { owner: id, cancel: function (finish) { if (!live) return; live = false; cancelAnimationFrame(raf); sweeps.delete(sw); running = false; if (finish) render(settledP); } };
+      sweeps.add(sw); running = true;
+      controls.forEach(function (c) { if (c.key === d.key) c.input.addEventListener("pointerdown", function once() { c.input.removeEventListener("pointerdown", once); if (live) { live = false; cancelAnimationFrame(raf); sweeps.delete(sw); running = false; } }); });
+      (function frame(now) {
+        if (!live) return;
+        var u = Math.min(1, (now - t0) / dd), x = u * (n - 1), i = Math.min(n - 2, Math.floor(x)), f = ease(x - i), p = {};
+        for (var key in shown) p[key] = shown[key];
+        p[d.key] = seq[i] + (seq[i + 1] - seq[i]) * f;
+        if (d.round) p[d.key] = Math.round(p[d.key]);
+        render(p);
+        if (u < 1) raf = requestAnimationFrame(frame); else sw.cancel(true);
+      })(t0);
+    }
+    function move(ctx) {
+      stop(); step = ctx.step;
+      var to = target(step), beat = beats[Math.min(step, beats.length - 1)];
+      var animate = (ctx.dir === "forward" || ctx.dir === "replay") && !ctx.entering && !ctx.reduced;
+      if (ctx.dir === "replay") shown = target(Math.max(0, step - 1));
+      if (!animate) { render(to); return; }
+      tween(to, beat.demo ? function () { demo(beat.demo, to); } : null);
+    }
+    function takeOver() { stop(); sweeps.forEach(function (sw) { if (sw.owner === id) sw.cancel(); }); }
+    function setParam(key, v, c) {
+      if (!shown || Talk.slides[Talk.cur].id !== id) return;
+      if (c && c.min != null) v = Math.max(c.min, v);
+      if (c && c.max != null) v = Math.min(c.max, v);
+      var p = {}; for (var k in shown) p[k] = shown[k];
+      p[key] = v; render(p);
+    }
+    controls.forEach(function (c) {
+      if (c.input) c.input.addEventListener("input", function () { setParam(c.key, +c.input.value, c); });
+      if (!c.drag && !c.wheel) return;
+      // Direct manipulation: drag (or scroll) on the picture itself. Manual
+      // changes are temporary: the next advance animates on from here, and
+      // reverse, jumps and reloads land on the step's settled picture.
+      var target = c.el || document.querySelector("#" + id + " canvas") || document.getElementById(id);
+      target.style.touchAction = "none"; target.style.cursor = "grab";
+      var last = null;
+      if (c.drag) {
+        target.addEventListener("pointerdown", function (e) {
+          if (!shown || Talk.slides[Talk.cur].id !== id) return;
+          takeOver(); last = [e.clientX, e.clientY]; target.setPointerCapture(e.pointerId); target.style.cursor = "grabbing";
+        });
+        target.addEventListener("pointermove", function (e) {
+          if (!last) return;
+          var k = 1920 / stage.getBoundingClientRect().width;     // screen px -> stage px
+          var d = (c.drag === "y" ? e.clientY - last[1] : e.clientX - last[0]) * k;
+          last = [e.clientX, e.clientY];
+          setParam(c.key, shown[c.key] + d * (c.per || 0.01), c);
+        });
+        var end = function () { last = null; target.style.cursor = "grab"; };
+        target.addEventListener("pointerup", end); target.addEventListener("pointercancel", end);
+      }
+      if (c.wheel) target.addEventListener("wheel", function (e) {
+        if (!shown || Talk.slides[Talk.cur].id !== id) return;
+        e.preventDefault(); takeOver(); setParam(c.key, shown[c.key] * Math.exp(-e.deltaY * (c.per || 0.001)), c);
+      }, { passive: false });
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (shown) render(shown); });
+    Talk.define(id, { steps: beats.length - 1, enter: move, update: move, leave: stop,
+      isSettled: function () { return !running; } });
+    return { redraw: function () { if (shown) render(shown); }, params: function () { return shown; }, target: target };
+  };
+
+  // Project a z-up world point for a camera {yaw, pitch, dist, scale, cx, cy}.
+  // Returns [x, y, depth] in stage pixels; draw far points first (sort by depth, descending).
+  Talk.project = function (pt, cam) {
+    var cy = Math.cos(cam.yaw || 0), sy = Math.sin(cam.yaw || 0), cp = Math.cos(cam.pitch || 0), sp = Math.sin(cam.pitch || 0);
+    var x = pt[0] * cy - pt[1] * sy, y = pt[0] * sy + pt[1] * cy, z = pt[2];
+    var depth = y * cp + z * sp, up = z * cp - y * sp, dist = cam.dist || 6, f = dist / (dist + depth);
+    return [(cam.cx || 960) + (cam.scale || 300) * f * x, (cam.cy || 540) - (cam.scale || 300) * f * up, depth];
+  };
+
   /* -------------------------------------------------------------- setup */
 
   function init() {
@@ -163,7 +285,8 @@
     var macros = {
       "\\warm": "\\htmlClass{term-warm}{#1}", "\\cool": "\\htmlClass{term-cool}{#1}",
       "\\green": "\\htmlClass{term-green}{#1}", "\\rose": "\\htmlClass{term-rose}{#1}",
-      "\\violet": "\\htmlClass{term-violet}{#1}", "\\muted": "\\htmlClass{term-muted}{#1}"
+      "\\violet": "\\htmlClass{term-violet}{#1}", "\\muted": "\\htmlClass{term-muted}{#1}",
+      "\\pink": "\\htmlClass{term-pink}{#1}", "\\blue": "\\htmlClass{term-blue}{#1}"
     };
     root.querySelectorAll("[data-tex]").forEach(function (el) {
       try {
@@ -183,6 +306,14 @@
     scrubber = el("div", { id: "scrubber", role: "slider", tabindex: "0", "aria-label": "Talk position",
       "aria-valuemin": "0" }, stage);
     fill = el("div", { "class": "fill" }, scrubber);
+    // Small chevrons at the bottom right, as in a projected lecture deck.
+    var chev = el("nav", { id: "chevrons", "aria-label": "Talk navigation" }, stage);
+    [["Previous", "M15 5l-7 7 7 7", function () { Talk.prev(); }],
+     ["Next", "M9 5l7 7-7 7", function () { Talk.next(); }]].forEach(function (d) {
+      var b = el("button", { type: "button", "aria-label": d[0], title: d[0] }, chev);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d[1] + '"/></svg>';
+      b.addEventListener("click", function (e) { e.stopPropagation(); d[2](); b.blur(); });
+    });
     blank = el("div", { id: "blank" }, stage);
     overlay = el("div", { id: "notes-overlay", "aria-hidden": "true" }, stage);
     live = el("div", { "class": "sr-only", "aria-live": "polite" }, document.body);

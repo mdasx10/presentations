@@ -21,9 +21,9 @@
  * Time budgets: data-minutes="2" on a slide gives the presenter window a slide
  * clock and an ahead/behind line against the planned schedule.
  *
- * Motion is continuous: nothing cross-fades. Going forward (or back), text and
- * equations are written on with a soft left-to-right sweep and erased the
- * other way; a value marked as the same thing in two places flies from one to
+ * Going forward (or back), text and equations fade in while settling a few px
+ * into place and fade out the same way (data-enter="sweep" keeps the old
+ * left-to-right write-on for a line where the sweep means something); a value marked as the same thing in two places flies from one to
  * the other (data-morph-src="k" -> data-morph="k", or \htmlData{morphsrc=k} /
  * \htmlData{morph=k} inside TeX); bars grow (data-enter="grow") and numbers
  * count up (data-count); a Manim clip with an intro plays it on entry, and a
@@ -451,6 +451,10 @@
       });
       live.textContent = s.dataset.name || s.id;
     }
+    // Chrome can keep a stale "hidden" on a unit that faded out (with its slide, or
+    // by data-exit) after it should show again; touching a custom property makes
+    // it recompute.
+    s._units.forEach(function (u) { u.style.setProperty("--seen", String((+u.style.getPropertyValue("--seen") || 0) + 1)); });
     if (animate) choreograph({ from: oldS, to: s, entering: entering, how: how, before: before, intros: intros });
 
     Talk.cur = si; Talk.step = st;
@@ -541,8 +545,11 @@
     r.done = true;
     var i = running.indexOf(r);
     if (i >= 0) running.splice(i, 1);
+    // Drop any held end state first (erase holds "gone" until here), then restore
+    // inline styles: in the other order Chrome can keep a stale inherited
+    // visibility on a faded element after its slide comes back.
+    try { r.anim.cancel(); } catch (e) {}
     if (r.cleanup) r.cleanup();
-    try { r.anim.cancel(); } catch (e) {}   // drop any held end state (erase holds "gone" until here)
   }
   function settleAll() {
     running.slice().forEach(function (r) { try { r.anim.cancel(); } catch (e) {} finish(r); });
@@ -564,20 +571,29 @@
   }
   function writeDur(w, fast) { return Math.max(300, Math.min(850, 240 + w * 0.35)) * fast; }
 
-  // Write a unit on: a soft edge sweeps left to right while it settles into place.
+  // Bring a unit in. Default: a plain fade while it settles a few px into place.
+  // data-enter="grow" scales a bar out from its left end; data-enter="sweep" keeps
+  // the old left-to-right write-on for the rare line where the sweep itself means something.
   function write(el, o) {
-    var w = Math.max(1, el.offsetWidth), dur = o.dur || writeDur(w, o.fast);
-    if (el.dataset.enter === "grow") {
+    var w = Math.max(1, el.offsetWidth), mode = el.dataset.enter;
+    if (mode === "grow") {
       el.style.transformOrigin = "0 50%";
       track(el.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
         { duration: 900 * o.fast, delay: o.delay, easing: "cubic-bezier(.2, .7, .2, 1)", fill: "backwards" }),
         function () { el.style.transformOrigin = ""; });
       return o.delay + 900 * o.fast;
     }
-    var hidden = sweepMask(el, w);
-    var from = { transform: "translate(" + o.dx + "px, " + o.dy + "px)" };
-    from.webkitMaskPosition = from.maskPosition = hidden;
-    var to = { transform: "translate(0, 0)", webkitMaskPosition: "0px 0px", maskPosition: "0px 0px" };
+    var dur, from, to;
+    if (mode === "sweep") {
+      dur = o.dur || writeDur(w, o.fast);
+      from = { transform: "translate(" + o.dx + "px, " + o.dy + "px)" };
+      from.webkitMaskPosition = from.maskPosition = sweepMask(el, w);
+      to = { transform: "translate(0, 0)", webkitMaskPosition: "0px 0px", maskPosition: "0px 0px" };
+    } else {
+      dur = o.dur || 520 * o.fast;
+      from = { opacity: 0, transform: "translate(" + o.dx * 0.5 + "px, " + o.dy * 0.6 + "px)" };
+      to = { opacity: 1, transform: "translate(0, 0)" };
+    }
     track(el.animate([from, to], { duration: dur, delay: o.delay, easing: EASE, fill: "backwards" }),
       function () { clearMask(el); });
     el.querySelectorAll("[data-count]").forEach(function (n) { countUp(n, o.delay, Math.max(dur, 900 * o.fast)); });
@@ -585,22 +601,34 @@
     return o.delay + dur;
   }
 
-  // Erase a unit: the edge sweeps back right to left as it drifts away.
+  // Take a unit away: the reverse of how it came in (a fade by default).
   function erase(el, o) {
-    var w = Math.max(1, el.offsetWidth), dur = Math.max(220, Math.min(420, 180 + w * 0.12)) * o.fast;
+    var w = Math.max(1, el.offsetWidth), dur = Math.max(220, Math.min(420, 180 + w * 0.12)) * o.fast, mode = el.dataset.enter;
     el.style.visibility = "visible";                  // keep it on screen until it is gone
     var cleanup = function () { el.style.visibility = ""; el.style.transformOrigin = ""; clearMask(el); };
-    if (el.dataset.enter === "grow") {
+    if (mode === "grow") {
       el.style.transformOrigin = "0 50%";
       track(el.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }],
         { duration: dur, delay: o.delay, easing: EASE, fill: "forwards" }), cleanup);
       return;
     }
-    var hidden = sweepMask(el, w);
-    var to = { transform: "translate(" + o.dx + "px, " + o.dy + "px)" };
-    to.webkitMaskPosition = to.maskPosition = hidden;
-    track(el.animate([{ transform: "translate(0, 0)", webkitMaskPosition: "0px 0px", maskPosition: "0px 0px" }, to],
-      { duration: dur, delay: o.delay, easing: EASE, fill: "forwards" }), cleanup);
+    var from, to;
+    if (mode === "sweep") {
+      from = { transform: "translate(0, 0)", webkitMaskPosition: "0px 0px", maskPosition: "0px 0px" };
+      to = { transform: "translate(" + o.dx + "px, " + o.dy + "px)" };
+      to.webkitMaskPosition = to.maskPosition = sweepMask(el, w);
+    } else {
+      from = { opacity: 1, transform: "translate(0, 0)" };
+      to = { opacity: 0, transform: "translate(" + o.dx * 0.5 + "px, " + o.dy * 0.6 + "px)" };
+    }
+    track(el.animate([from, to], { duration: dur, delay: o.delay, easing: EASE, fill: "forwards" }), cleanup);
+  }
+
+  // Keep a unit of the slide being left on screen, unchanged, for dur ms.
+  function hold(el, dur) {
+    el.style.visibility = "visible";
+    track(el.animate([{ opacity: 1 }, { opacity: 1 }], { duration: dur, fill: "forwards" }),
+      function () { el.style.visibility = ""; });
   }
 
   // Count a number up from 0 while its line is written.
@@ -722,15 +750,21 @@
 
     var ends = new Map();
     var exDx = c.entering ? -28 * dir : 0, exDy = c.entering ? 0 : -14 * dir;
+    // A figure that carries over (canvas.fig[data-carry] on the new slide) is drawn
+    // in the same place as the old one: the old figure holds still under the new one
+    // while it fades in, so what the two share never dims.
+    var carry = c.entering && c.to.querySelector("canvas.fig[data-carry]");
     exits.forEach(function (u, i) {
       var still = u.matches("h1, h2, h3, .manim-clip");
+      if (carry && u.matches("canvas.fig")) { hold(u, 560 * fast); return; }
       erase(u, { delay: i * 18 * fast, fast: fast, dx: still ? 0 : exDx, dy: still ? 0 : exDy });
     });
     var base = exits.length ? 200 * fast : 0;
-    var stag = c.entering ? Math.min(110, 1300 / Math.max(1, enters.length)) : 130;
+    var stag = c.entering ? Math.min(45, 500 / Math.max(1, enters.length)) : 70;
     var enDx = c.entering ? 28 * dir : 0, enDy = c.entering ? 0 : 10 * dir;
     enters.forEach(function (u, i) {
       var still = u.matches("h1, h2, h3, .manim-clip");
+      if (carry && u === carry) { ends.set(u, write(u, { delay: 0, fast: fast, dx: 0, dy: 0 })); return; }
       ends.set(u, write(u, { delay: base + i * stag * fast, fast: fast, dx: still ? 0 : enDx, dy: still ? 0 : enDy }));
     });
     flights.forEach(function (p) {

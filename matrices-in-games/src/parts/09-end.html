@@ -1,0 +1,58 @@
+<section class="slide" id="end" data-name="Conclusion" data-module="Conclusion and reflection" data-minutes="0.35">
+  <style>
+    #end .refl { width: 700px; }
+    #end .refl .axis { display: block; }
+    #end .refl .ink { display: block; font-size: 40px; line-height: 1.2; margin: 4px 0 34px; }
+  </style>
+  <canvas class="fig" width="3840" height="2160" aria-hidden="true"></canvas>
+  <div class="tag">Conclusion</div>
+
+  <div class="abs axis" style="left:1140px;top:150px">One column per corner</div>
+  <div class="abs eq e40" id="endM" style="left:1140px;top:200px"></div>
+  <div class="abs take" style="left:96px;top:850px;width:960px">A game object is a <b>matrix</b>. Every move is matrix math.</div>
+
+  <div class="abs refl" data-step="1" style="left:1140px;top:440px">
+    <span class="axis">Most interesting</span><span class="ink">columns are where <span class="cool">î</span> and <span class="cool">ĵ</span> land</span>
+    <span class="axis">Surprising</span><span class="ink">480,000 multiplications in one frame</span>
+    <span class="axis">Changed my view</span><span class="ink">matrices are moves you can stack</span>
+  </div>
+
+  <aside class="notes">
+    Say: To wrap up: in a game, every object is a matrix of points, one column per corner.
+    Say: Turning and resizing are matrix multiplication, moving is one more column, the determinant checks the size, and combining matrices first is what makes 60 frames a second possible.
+    (drag on the ship to turn it: the matrix updates live)
+    Understand it: the matrix holds the 8 corners of the ship from the start of the talk (nose, cockpit, wings, centre, tail), x in the top row and y in the bottom row.
+  </aside>
+  <aside class="notes" data-step="1">
+    Say: Most interesting for me: a matrix's columns are just where the two arrows land, so I can picture a rotation matrix instead of memorising it.
+    Say: What surprised me was how much maths one frame takes: hundreds of thousands of multiplications, and graphics cards are built to do them all at once.
+    Say: I used to see matrices as tables of numbers. Now I see them as moves you can stack together.
+    (the ship turns a quarter turn while you talk: the matrix is the move)
+    Understand it: the same maths shows up in animated films, phone camera filters and AR, map apps that turn as you walk, and AI models, which are mostly huge matrix multiplications.
+    Next: here are my sources.
+  </aside>
+</section>
+<script>
+(function () {
+  var F = Fig, C = F.C, cv = document.querySelector("#end canvas"), mEl = document.getElementById("endM");
+  Talk.beats("end", {
+    base: { th: 0 },
+    beats: [{}, { th: -Math.PI / 2 }],
+    duration: 1500,
+    controls: [{ key: "th", drag: "x", per: -0.006 }],
+    draw: function (p) {
+      var g = F.begin(cv), pl = F.plane(540, 470, 104);
+      var R = F.M2.rot(p.th);
+      F.grid(g, pl, -4, 4, -3, 3, { color: C.faint, width: 1.5 });
+      var at = function (k) { var v = F.M2.apply(R, F.MESH_V[k]); return pl.at(v[0], v[1]); };
+      F.MESH_T.forEach(function (t) {
+        F.poly(g, t.map(at), { fill: "rgba(134,216,202,.10)", stroke: C.teal, width: 3 });
+      });
+      F.MESH_KEYS.forEach(function (k) { var q = at(k); F.dot(g, q[0], q[1], 8, C.gold); });
+      // The ship's matrix: x on top, y below, one column per corner.
+      var cols = F.MESH_KEYS.map(function (k) { return F.M2.apply(R, F.MESH_V[k]); });
+      F.tex(mEl, F.bmatrix([cols.map(function (c) { return F.tnum(c[0], 1); }), cols.map(function (c) { return F.tnum(c[1], 1); })]));
+    }
+  });
+})();
+</script>

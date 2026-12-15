@@ -80,7 +80,7 @@
   <div class="abs axis" data-step="2" style="left:1130px;top:467px;line-height:49px">x<br>y</div>
   <div class="abs eq e40" id="meshMat" data-step="2" style="left:1166px;top:470px"
        data-tex="\begin{bmatrix}0&-1&1&-3&3&0&-1&1\\3&1&1&-1&-1&-1&-2&-2\end{bmatrix}"></div>
-  <div class="abs axis" data-step="2" style="left:1180px;top:640px">One column per vertex</div>
+  <div class="abs axis" id="meshCap" data-step="2" style="left:1180px;top:640px">One column per vertex</div>
 
   <aside class="notes">
     Say: In a game, every character, car or spaceship is a mesh: a shape built out of triangles.
@@ -104,7 +104,7 @@
 <script>
 (function () {
   var F = Fig, C = F.C, sl = document.getElementById("mesh"), cv = sl.querySelector("canvas");
-  var mat = document.getElementById("meshMat"), stage = document.getElementById("stage");
+  var mat = document.getElementById("meshMat"), cap = document.getElementById("meshCap"), stage = document.getElementById("stage");
   var pl = F.plane(560, 570, 118);
   // Coordinate labels beside the outer corners: [key, dx, dy, align].
   var LABELS = [["nose", 22, -26, "left"], ["wL", -14, 34, "right"], ["wR", 14, 34, "left"],
@@ -161,14 +161,15 @@
         if (u <= 0 || u >= 1) return;
         var q = at(k), fade = 1 - F.ramp(u, .8, 1);
         [0, 1].forEach(function (r) {
-          var s = [q[0] + (r ? 18 : -18), q[1] - 30];
-          var e = cell.rows[r] || s, c = [e[0] - 120, e[1] - 230];   // come down into the column from above
+          var s = [q[0] + (r ? 24 : -24), q[1] - 30];
+          var e = cell.rows[r] || s, c = [e[0] - 80, 830];   // swing low, then rise into the column
           var w = 1 - u, x = w * w * s[0] + 2 * w * u * c[0] + u * u * e[0], y = w * w * s[1] + 2 * w * u * c[1] + u * u * e[1];
           F.alpha(g, fade, function () {
             F.text(g, F.num(F.MESH_V[k][r]), x, y, { size: F.mix(30, 40, u), color: C.gold, weight: 500 });
           });
         });
       });
+      cap.style.opacity = F.ramp(p.f, .8, 1);   // the caption waits until the numbers have landed
       if (p.f <= 0) mat.querySelectorAll(".mtable > .col-align-c").forEach(function (c) { c.style.opacity = 0; });
     }
   });
@@ -180,14 +181,14 @@
   <canvas class="fig" width="3840" height="2160" aria-hidden="true"></canvas>
   <div class="tag">Research</div>
 
-  <div class="abs trace" data-dim-at="1" style="left:1240px;top:196px">Model space</div>
-  <div class="abs trace warm" data-step="1" data-dim-at="2" style="left:1240px;top:286px">× Model</div>
-  <div class="abs trace" data-step="1" data-dim-at="2" style="left:1240px;top:376px">World space</div>
-  <div class="abs trace warm" data-step="2" data-dim-at="3" style="left:1240px;top:466px">× View</div>
-  <div class="abs trace" data-step="2" data-dim-at="3" style="left:1240px;top:556px">Camera space</div>
-  <div class="abs trace warm" data-step="3" style="left:1240px;top:646px">× Projection</div>
-  <div class="abs trace" data-step="3" style="left:1240px;top:736px">Screen pixels</div>
-  <div class="abs axis" data-step="1" style="left:1240px;top:870px">Every vertex, every frame</div>
+  <div class="abs trace" data-dim-at="1" style="left:1180px;top:196px">Model space</div>
+  <div class="abs trace warm" data-step="1" data-dim-at="2" style="left:1180px;top:286px">× Model</div>
+  <div class="abs trace" data-step="1" data-dim-at="2" style="left:1180px;top:376px">World space</div>
+  <div class="abs trace warm" data-step="2" data-dim-at="3" style="left:1180px;top:466px">× View</div>
+  <div class="abs trace" data-step="2" data-dim-at="3" style="left:1180px;top:556px">Camera space</div>
+  <div class="abs trace warm" data-step="3" style="left:1180px;top:646px">× Projection</div>
+  <div class="abs trace" data-step="3" style="left:1180px;top:736px">Screen pixels</div>
+  <div class="abs axis" data-step="1" style="left:1180px;top:870px">Every vertex, every frame</div>
 
   <aside class="notes">
     Say: So what does a game actually do with those vertices? I found it's the same three steps in basically every engine.
@@ -217,7 +218,7 @@
 (function () {
   var F = Fig, C = F.C, cv = document.querySelector("#pipeline canvas");
   var C0 = [570, 545];                        // figure centre on stage
-  var U0 = 62, UW = 34, UC = 52;              // px per unit: model space, world space, camera space
+  var U0 = 80, UW = 34, UC = 52;              // px per unit: model space, world space, camera space
   var SHIP = { pos: [5, 3], ang: 25 * Math.PI / 180, k: 1 };   // the model matrix: turn 25°, place at (5, 3)
   var CAM = { pos: [3.5, 2], ang: 15 * Math.PI / 180, w: 16, h: 9 };
   var NX = 48, NY = 27;                       // the screen's (coarse) pixel grid
@@ -286,7 +287,11 @@
       });
       F.alpha(g, F.ramp(p.s1, .35, 1) * vec, function () {
         ROCKS.forEach(function (r) {
-          F.poly(g, r.map(function (q) { return world(q[0], q[1]); }), { fill: "rgba(125,136,143,.22)", stroke: C.dim, width: 2 });
+          var pts = r.map(function (q) { return world(q[0], q[1]); });
+          var mx = pts.reduce(function (a, q) { return [a[0] + q[0] / pts.length, a[1] + q[1] / pts.length]; }, [0, 0]);
+          F.alpha(g, 1 - F.ramp(Math.hypot(mx[0] - C0[0], mx[1] - C0[1]), 470, 580), function () {   // soft edge, like the grid
+            F.poly(g, pts, { fill: "rgba(125,136,143,.22)", stroke: C.dim, width: 2 });
+          });
         });
       });
       // The ship's own grid shrinks away with it.
@@ -327,7 +332,7 @@
       // The camera: a thin outline of what it can see.
       var fa = F.ramp(p.s2, 0, .3);
       F.alpha(g, fa, function () {
-        F.poly(g, frame, { stroke: C.ink, width: 2.5 });
+        F.poly(g, frame, { stroke: C.ink, width: 2 });
         F.alpha(g, 1 - F.ramp(s3, 0, .3), function () {
           F.text(g, "camera", frame[0][0] + 4, frame[0][1] - 22, { size: 28, color: C.muted, align: "left", rotate: -(CAM.ang + phi) });
         });
@@ -762,6 +767,129 @@
 })();
 </script>
 
+<!-- ===================================================== 07-det.html -->
+<section class="slide" id="det" data-name="Determinant check" data-module="Checking the answer" data-minutes="0.6">
+  <canvas class="fig" width="3840" height="2160" aria-hidden="true"></canvas>
+  <div class="tag">Check</div>
+  <input type="range" id="detK" min="-1.5" max="2" step="0.01" value="1" hidden>
+
+  <div class="abs" style="left:1150px;top:150px">
+    <div class="axis">Ship area</div>
+    <div class="metric" id="detArea" style="color:var(--cool);font-variant-numeric:tabular-nums">3</div>
+  </div>
+  <div class="abs" style="left:1520px;top:150px">
+    <div class="axis">det</div>
+    <div class="metric" id="detVal" style="color:var(--warm);font-variant-numeric:tabular-nums">1</div>
+  </div>
+  <div class="abs" style="left:1150px;top:370px">
+    <div class="eq" id="detA"></div>
+  </div>
+
+  <div class="abs" data-exit="1" style="left:1150px;top:600px">
+    <div class="axis">Area scale factor</div>
+    <div class="eq e40" data-tex="\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc"></div>
+  </div>
+  <div class="abs" data-step="1" data-exit="2" style="left:1150px;top:600px">
+    <div class="axis">Turn 90°</div>
+    <div class="eq e40" data-tex="\det R=0\cdot0-(-1)\cdot1=\warm{1}"></div>
+  </div>
+  <div class="abs take" data-step="1" data-exit="2" style="left:1150px;top:800px;width:700px">Turning <b>never</b> changes size.</div>
+  <div class="abs" data-step="2" data-exit="3" style="left:1150px;top:600px">
+    <div class="axis">Turn and double</div>
+    <div class="eq e40" data-tex="\det M=0\cdot0-(-2)\cdot2=\warm{4}"></div>
+    <div class="eq e40" style="margin-top:28px" data-tex="\cool{12}=\warm{4}\times\cool{3}\ \warm{\checkmark}"></div>
+  </div>
+  <div class="abs" data-step="3" style="left:1150px;top:600px">
+    <div class="axis">Stretch sideways by k</div>
+    <div class="eq e40" data-tex="\det\begin{bmatrix}k&0\\0&1\end{bmatrix}=k"></div>
+  </div>
+  <div class="abs axis" data-step="3" style="left:880px;top:900px;color:var(--dim)">drag</div>
+
+  <aside class="notes">
+    Say: How do I know my answer is right? I connected it to determinants.
+    Say: For a 2×2 matrix it's ad minus bc, and it's the number the matrix multiplies every area by.
+    Say: The gold square has area 1, and the ship has area 3: half of base 2 times height 3.
+    (point at the square, then the ship)
+    Understand it: |det A| is the area of the parallelogram the unit square lands on; every shape's area gets multiplied by the same number.
+  </aside>
+  <aside class="notes" data-step="1">
+    Say: The turn R has determinant 0 times 0 minus negative 1 times 1, which is 1. So turning shouldn't change any area.
+    Say: And it doesn't: still 1 and 3.
+  </aside>
+  <aside class="notes" data-step="2">
+    Say: The turn-and-double matrix M from my demonstration has determinant 4, so every area should get 4 times bigger.
+    Say: The square becomes 2 by 2, area 4. The ship: base 4, height 6, half of that is 12, which is 4 times 3. It checks out.
+    (point at the 12, then the 4)
+    Understand it: M's corners are (−4, 0), (2, −2), (2, 2): base from (2, −2) to (2, 2) is 4, height back to x = −4 is 6. Moving with T doesn't change size, so the final ship is 12 too. det(SR) = det S · det R = 4 · 1.
+  </aside>
+  <aside class="notes" data-step="3">
+    Say: Bonus: what does the sign mean? Stretch the ship sideways by k and the determinant is just k.
+    (let the sweep play: it squashes flat, then comes back)
+    Say: At 0 the ship is squashed flat into a line: no area at all. Go negative and it comes back mirrored: wings B and C swap. That's how a game flips a sprite to face the other way.
+    (drag left and right on the picture to replay it)
+    Understand it: det 0 means the matrix has no inverse: the flat ship can't be un-squashed. A negative determinant reverses orientation (clockwise corners become anticlockwise).
+    Next: so the maths checks out. But why do games bother with matrices at all? Speed.
+  </aside>
+</section>
+<script>
+(function () {
+  var F = Fig, C = F.C, M2 = F.M2, sl = document.getElementById("det"), cv = sl.querySelector("canvas");
+  var elArea = document.getElementById("detArea"), elDet = document.getElementById("detVal"), elA = document.getElementById("detA");
+  var X0 = -4.5, X1 = 4.5, Y0 = -3, Y1 = 3.5, SQ = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  var NAMES = ["A", "B", "C"];
+  // The matrix on screen: scale s, turn th, after a sideways stretch k.
+  // The stretch only acts once the turn and scale are undone (it is the last step's move).
+  function matrix(p) {
+    var plain = Math.abs(p.th) < 1e-3 && Math.abs(p.s - 1) < 1e-3;
+    return M2.mul(M2.mul(M2.scale(p.s), M2.rot(p.th)), [plain ? p.k : 1, 0, 0, 1]);
+  }
+  Talk.beats("det", {
+    base: { th: 0, s: 1, k: 1 },
+    beats: [{}, { th: Math.PI / 2 }, { s: 2 }, { th: 0, s: 1, k: -1, demo: { key: "k", seq: [1, 0, 0, -1], duration: 4200 } }],
+    duration: 1100,
+    controls: [{ key: "k", drag: "x", per: 0.006, min: -1.5, max: 2, input: document.getElementById("detK") }],
+    draw: function (p) {
+      var g = F.begin(cv), pl = F.plane(570, 534, 104);
+      var A = matrix(p), d = M2.det(A), ad = Math.abs(d);
+      var a0 = pl.at(X0, Y1), a1 = pl.at(X1, Y0);
+      F.grid(g, pl, X0, X1, Y0, Y1, { color: C.faint, axes: true, axisColor: C.rule });
+      for (var i = Math.ceil(X0); i <= X1; i++) { var tx = pl.at(i, Y0); F.text(g, F.num(i), tx[0], tx[1] + 30, { size: 26, color: C.dim }); }
+      for (var j = Math.ceil(Y0); j <= Y1; j++) { var ty = pl.at(X0, j); F.text(g, F.num(j), ty[0] - 16, ty[1], { size: 26, color: C.dim, align: "right" }); }
+
+      // The plane's grid, carried along by A.
+      g.save(); g.beginPath(); g.rect(a0[0], a0[1], a1[0] - a0[0], a1[1] - a0[1]); g.clip();
+      F.alpha(g, .55, function () { F.grid(g, pl, -8, 8, -8, 8, { m: A, color: C.rule, width: 1.5 }); });
+      g.restore();
+
+      // Unit square (gold) and ship (teal; red when flat, pink when mirrored).
+      F.poly(g, SQ.map(function (q) { return pl.map(A, null, q[0], q[1]); }), { fill: "rgba(255,213,74,.14)", stroke: C.gold, width: 3.5 });
+      var pts = F.P.map(function (q) { return pl.map(A, null, q[0], q[1]); });
+      var flat = 1 - F.ramp(ad, .04, .3), base = d >= 0 ? C.teal : C.pink;
+      var fill = d >= 0 ? "rgba(134,216,202,.14)" : "rgba(239,159,202,.14)";
+      F.alpha(g, 1 - flat, function () { F.poly(g, pts, { fill: fill, stroke: base, width: 4 }); pts.forEach(function (q, n) { F.dot(g, q[0], q[1], n ? 7 : 9, base); }); });
+      F.alpha(g, flat, function () { F.poly(g, pts, { stroke: C.red, width: 5 }); pts.forEach(function (q, n) { F.dot(g, q[0], q[1], n ? 7 : 9, C.red); }); });
+      // Corner names, pushed out from the ship's centre (which stays at the origin).
+      var o = pl.at(0, 0);
+      pts.forEach(function (q, n) {
+        if (!n) return;
+        var dx = q[0] - o[0], dy = q[1] - o[1], L = Math.hypot(dx, dy) || 1;
+        F.alpha(g, 1 - flat, function () { F.text(g, NAMES[n], q[0] + dx / L * 30, q[1] + dy / L * 30, { size: 26, color: C.muted }); });
+      });
+
+      // What the sign means, beside the ship.
+      var lab = pl.at(0, 2.75);
+      F.alpha(g, flat, function () { F.text(g, "squashed flat", lab[0], lab[1], { size: 30, color: C.red }); });
+      F.alpha(g, F.ramp(-d, .3, .7), function () { F.text(g, "mirrored", lab[0], lab[1], { size: 30, color: C.pink }); });
+
+      F.put(elArea, F.num(3 * ad, 2));
+      F.put(elDet, F.num(d, 2));
+      elDet.style.color = flat > .5 ? "var(--rose)" : d < 0 ? "var(--pink)" : "var(--warm)";
+      F.tex(elA, "A=" + F.bmatrix([[A[0], A[1]], [A[2], A[3]]], 2));
+    }
+  });
+})();
+</script>
+
 <!-- ===================================================== 08-speed.html -->
 <section class="slide" id="speed" data-name="Why it is fast" data-module="Efficiency" data-minutes="0.65">
   <style>
@@ -891,7 +1019,7 @@
       // --- the 10,000-vertex ship (steps 2-3)
       var ca = F.ramp(p.cloud, .3, 1);
       if (ca > 0) {
-        var cam = { yaw: p.yaw, pitch: 0.6, dist: 12, scale: 185, cx: 580, cy: 480 };
+        var cam = { yaw: p.yaw, pitch: -0.6, dist: 12, scale: 185, cx: 580, cy: 460 };
         var buckets = [];
         for (var b = 0; b < 10; b++) buckets.push([]);
         CLOUD.forEach(function (pt) {
@@ -904,7 +1032,7 @@
           list.forEach(function (q) { g.fillRect(q[0] - 1.6, q[1] - 1.6, 3.2, 3.2); });
         });
         g.globalAlpha = 1;
-        F.alpha(g, ca, function () { F.text(g, "10,000 vertices", 580, 820, { size: 30, color: C.teal }); });
+        F.alpha(g, ca, function () { F.text(g, "10,000 vertices", 580, 862, { size: 30, color: C.teal }); });
       }
 
       // --- the bars, to scale: 700 px = 480,000 multiplications
@@ -923,6 +1051,97 @@
   });
 })();
 </script>
+
+<!-- ===================================================== 09-end.html -->
+<section class="slide" id="end" data-name="Conclusion" data-module="Conclusion and reflection" data-minutes="0.35">
+  <style>
+    #end .refl { width: 700px; }
+    #end .refl .axis { display: block; }
+    #end .refl .ink { display: block; font-size: 40px; line-height: 1.2; margin: 4px 0 34px; }
+  </style>
+  <canvas class="fig" width="3840" height="2160" aria-hidden="true"></canvas>
+  <div class="tag">Conclusion</div>
+
+  <div class="abs axis" style="left:1140px;top:150px">One column per corner</div>
+  <div class="abs eq e40" id="endM" style="left:1140px;top:200px"></div>
+  <div class="abs take" style="left:96px;top:850px;width:960px">A game object is a <b>matrix</b>. Every move is matrix math.</div>
+
+  <div class="abs refl" data-step="1" style="left:1140px;top:440px">
+    <span class="axis">Most interesting</span><span class="ink">columns are where <span class="cool">î</span> and <span class="cool">ĵ</span> land</span>
+    <span class="axis">Surprising</span><span class="ink">480,000 multiplications in one frame</span>
+    <span class="axis">Changed my view</span><span class="ink">matrices are moves you can stack</span>
+  </div>
+
+  <aside class="notes">
+    Say: To wrap up: in a game, every object is a matrix of points, one column per corner.
+    Say: Turning and resizing are matrix multiplication, moving is one more column, the determinant checks the size, and combining matrices first is what makes 60 frames a second possible.
+    (drag on the ship to turn it: the matrix updates live)
+    Understand it: the matrix holds the 8 corners of the ship from the start of the talk (nose, cockpit, wings, centre, tail), x in the top row and y in the bottom row.
+  </aside>
+  <aside class="notes" data-step="1">
+    Say: Most interesting for me: a matrix's columns are just where the two arrows land, so I can picture a rotation matrix instead of memorising it.
+    Say: What surprised me was how much maths one frame takes: hundreds of thousands of multiplications, and graphics cards are built to do them all at once.
+    Say: I used to see matrices as tables of numbers. Now I see them as moves you can stack together.
+    (the ship turns a quarter turn while you talk: the matrix is the move)
+    Understand it: the same maths shows up in animated films, phone camera filters and AR, map apps that turn as you walk, and AI models, which are mostly huge matrix multiplications.
+    Next: here are my sources.
+  </aside>
+</section>
+<script>
+(function () {
+  var F = Fig, C = F.C, cv = document.querySelector("#end canvas"), mEl = document.getElementById("endM");
+  Talk.beats("end", {
+    base: { th: 0 },
+    beats: [{}, { th: -Math.PI / 2 }],
+    duration: 1500,
+    controls: [{ key: "th", drag: "x", per: -0.006 }],
+    draw: function (p) {
+      var g = F.begin(cv), pl = F.plane(540, 470, 104);
+      var R = F.M2.rot(p.th);
+      F.grid(g, pl, -4, 4, -3, 3, { color: C.faint, width: 1.5 });
+      var at = function (k) { var v = F.M2.apply(R, F.MESH_V[k]); return pl.at(v[0], v[1]); };
+      F.MESH_T.forEach(function (t) {
+        F.poly(g, t.map(at), { fill: "rgba(134,216,202,.10)", stroke: C.teal, width: 3 });
+      });
+      F.MESH_KEYS.forEach(function (k) { var q = at(k); F.dot(g, q[0], q[1], 8, C.gold); });
+      // The ship's matrix: x on top, y below, one column per corner.
+      var cols = F.MESH_KEYS.map(function (k) { return F.M2.apply(R, F.MESH_V[k]); });
+      F.tex(mEl, F.bmatrix([cols.map(function (c) { return F.tnum(c[0], 1); }), cols.map(function (c) { return F.tnum(c[1], 1); })]));
+    }
+  });
+})();
+</script>
+
+<!-- ===================================================== 10-references.html -->
+<section class="slide" id="references" data-name="Works cited" data-module="Works cited" data-minutes="0.1" data-transition="fade">
+  <style>
+    #references .bib { position: absolute; left: 140px; top: 130px; width: 1660px; margin: 0; padding: 0 0 0 34px;
+      columns: 2; column-gap: 80px; font-size: 26px; line-height: 1.28; color: var(--muted); }
+    #references .bib li { margin-bottom: .72em; padding-left: .34em; break-inside: avoid; overflow-wrap: anywhere; }
+    #references .bib li::marker { font-variant-numeric: tabular-nums; color: var(--cool); font-weight: 600; }
+    #references .bib .work { color: var(--ink); font-weight: 600; }
+    #references .credit { position: absolute; left: 174px; top: 760px; width: 1620px; font-size: 26px; line-height: 1.3; color: var(--dim); }
+  </style>
+  <div class="tag">Works cited</div>
+  <ol class="bib">
+    <li>Adobe. <span class="work">“3D Polygon Modeling.”</span> <i>Adobe Substance 3D</i>, www.adobe.com/products/substance3d/discover/3d-polygon-modeling. Accessed 7 Dec. 2026.</li>
+    <li>de Vries, Joey. <span class="work">“Coordinate Systems.”</span> <i>LearnOpenGL</i>, learnopengl.com/Getting-started/Coordinate-Systems. Accessed 7 Dec. 2026.</li>
+    <li>---. <span class="work">“Transformations.”</span> <i>LearnOpenGL</i>, learnopengl.com/Getting-started/Transformations. Accessed 7 Dec. 2026.</li>
+    <li>Khronos Group. <span class="work">“Vertex Shader.”</span> <i>OpenGL Wiki</i>, www.opengl.org/wiki/Vertex_Shader. Accessed 7 Dec. 2026.</li>
+    <li>Mozilla. <span class="work">“WebGL Model View Projection.”</span> <i>MDN Web Docs</i>, developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection. Accessed 7 Dec. 2026.</li>
+    <li><span class="work">“Polygon Mesh.”</span> <i>Wikipedia</i>, Wikimedia Foundation, en.wikipedia.org/wiki/Polygon_mesh. Accessed 7 Dec. 2026.</li>
+    <li>Sanderson, Grant. <span class="work">“Linear Transformations and Matrices.”</span> <i>3Blue1Brown</i>, 7 Aug. 2016, www.3blue1brown.com/lessons/linear-transformations.</li>
+    <li>Shreiner, Dave, et al. <span class="work"><i>OpenGL Programming Guide: The Official Guide to Learning OpenGL, Version 4.3</i></span>. 8th ed., Addison-Wesley, 2013.</li>
+    <li>Unity Technologies. <span class="work">“Transform.localToWorldMatrix.”</span> <i>Unity Scripting API</i>, docs.unity3d.com/ScriptReference/Transform-localToWorldMatrix.html. Accessed 7 Dec. 2026.</li>
+    <li>Wright, Richard S., Jr. <span class="work">“Basic Rendering in OpenGL.”</span> <i>InformIT</i>, www.informit.com/articles/article.aspx?p=1616796. Accessed 7 Dec. 2026.</li>
+  </ol>
+  <p class="credit">All figures are drawn live in the page from the talk’s own numbers (lib/fig.js and src/parts/). The ship, its coordinates and the 10,000‑vertex character are invented examples. Set in Fira Sans (SIL OFL); equations by KaTeX (MIT).</p>
+  <aside class="notes">
+    Say: These are my sources. The worked example and the speed numbers are my own, built on them.
+    (leave this up for questions)
+    Understand it: MLA 9 format, alphabetical by author. Homogeneous coordinates and the model, view and projection matrices come from Shreiner et al. and LearnOpenGL; the 3Blue1Brown lesson is where the "columns are where î and ĵ land" picture comes from.
+  </aside>
+</section>
 
 </div>
 </body>

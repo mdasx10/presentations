@@ -13,6 +13,13 @@
  *   (N works with Caps Lock on. Where a second window can't open - a sandboxed viewer such as a
  *   claude.ai artifact, or a pop-up blocker - N shows the same presenter view beside the slide.)
  *   Home / End  first / last state     B or .  blank screen     F  fullscreen
+ *   C  bright-room mode (more contrast for a washed-out projector; also ?bright)
+ *   T  contents (slides grouped by data-module; Enter or click jumps, Esc closes)
+ *
+ * Deep links: the address bar shows #s3-2 (slide 3, step 2). Loading the page
+ * with #s3-2, #s3, #<slide-id>, #<slide-id>-2 or the old #/3/2 opens that state.
+ * Time budgets: data-minutes="2" on a slide gives the presenter window a slide
+ * clock and an ahead/behind line against the planned schedule.
  *
  * Motion is continuous: nothing cross-fades. Going forward (or back), text and
  * equations are written on with a soft left-to-right sweep and erased the
@@ -36,14 +43,15 @@
     get reducedMotion() { return !!(reduceQuery && reduceQuery.matches); }
   };
 
-  var stage, scrubber, fill, blank, overlay, live, panel;
+  var stage, scrubber, fill, blank, overlay, live, panel, contents;
   var clips = [];            // {slide, el, inst, from}
   var running = [];          // choreography in flight: {anim, cleanup, done}
   var sweeps = new Set();    // active slider demonstrations
   var listeners = [];
   var peers = [];            // other talk windows (presenter <-> audience)
   var startedAt = null;
-  var inPage = false, panelTimer = null, toastEl = null, toastTimer = null;  // in-page presenter view
+  var spent = [], enteredAt = null, furthest = 0;   // seconds banked per slide; when the current visit began
+  var inPage = false, panelTimer = null, toastEl = null, toastTimer = null, panelState = "";  // in-page presenter view
 
   /* ---------------------------------------------------------------- API */
 
@@ -66,7 +74,22 @@
     var si = typeof slide === "string" ? Talk.slides.findIndex(function (s) { return s.id === slide; }) : slide;
     go(Math.max(0, si), step || 0, "jump");
   };
-  Talk.position = function () { return positionOf(Talk.cur, Talk.step); };
+  // The plain hash for a state ("#s3-2"), for links from other pages or a guide.
+  // Hand-written links can use the slide id instead ("#fps-3"), which survives
+  // inserting slides before it.
+  Talk.hashFor = function (slide, step) {
+    var si = typeof slide === "string" ? Talk.slides.findIndex(function (s) { return s.id === slide; }) : slide;
+    return "#s" + (si + 1) + "-" + (step || 0);
+  };
+  // Each note of a slide split into its parts: { step, say: [html], next, understand: [html] }.
+  // Lines starting "Next:" bridge to the following slide; "Understand it:" starts
+  // the depth block the presenter reads rather than recites.
+  Talk.notes = function (slide) {
+    var s = typeof slide === "number" ? Talk.slides[slide] : slide, out = [];
+    s.querySelectorAll(".notes").forEach(function (n) { out.push(noteParts(n)); });
+    return out;
+  };
+  Talk.position =function () { return positionOf(Talk.cur, Talk.step); };
   Talk.total = function () { return totalAdvances(); };
   Talk.sequence = function () {
     var out = [];
@@ -128,6 +151,128 @@
     return sw;
   };
 
+  // Opacity for a point at a given depth (from Talk.project): nearer is brighter.
+  // The manim skill's talkcam.depth_alpha is the same function, so a Manim clip
+  // and the live canvas shade a point cloud identically.
+  Talk.depthAlpha = function (depth, o) {
+    o = o || {};
+    var a0 = o.a0 != null ? o.a0 : 0.7, k = o.k != null ? o.k : 1.2, lo = o.min != null ? o.min : 0.25, hi = o.max != null ? o.max : 1;
+    return Math.max(lo, Math.min(hi, a0 - k * depth));
+  };
+
+  // Parameter beats. Each step names target values for the slide's parameters
+  // (a camera angle, a grid size, a highlighted index); draw(p, info) renders a
+  // parameter set. Numbers animate from what is on screen, so an interrupted
+  // move continues from where it stopped; other values switch when the move
+  // starts. Arriving any other way (entering, reverse, jump, reduced motion)
+  // draws the step's settled parameters directly. A beat may carry
+  // demo: { key, seq: [..], duration } to sweep one parameter through a sequence
+  // once after its move (navigation finishes it); it ends on the beat's value.
+  // controls: [{ key, input }] binds range inputs both ways.
+  Talk.beats = function (id, spec) {
+    var beats = spec.beats && spec.beats.length ? spec.beats : [{}];
+    var dur = spec.duration || 900, shown = null, step = 0, raf = 0, running = false;
+    var controls = spec.controls || [];
+    var ease = function (u) { return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+    var meta = { demo: 1, cue: 1 };
+    function target(k) {
+      var p = {}, b = spec.base || {}, key;
+      for (key in b) p[key] = b[key];
+      for (var i = 0; i <= Math.min(k, beats.length - 1); i++) for (key in beats[i]) if (!meta[key]) p[key] = beats[i][key];
+      return p;
+    }
+    function render(p) {
+      shown = p;
+      controls.forEach(function (c) { if (c.input && p[c.key] != null && document.activeElement !== c.input) c.input.value = p[c.key]; });
+      spec.draw(p, { step: step, slide: document.getElementById(id), beat: beats[Math.min(step, beats.length - 1)] });
+    }
+    function stop() { cancelAnimationFrame(raf); running = false; }
+    function tween(to, done) {
+      var from = shown || to, t0 = performance.now(), key, mid = {};
+      for (key in to) mid[key] = (typeof to[key] === "number" && typeof from[key] === "number") ? from[key] : to[key];
+      running = true;
+      (function frame(now) {
+        var u = Math.min(1, (now - t0) / dur), e = ease(u), p = {};
+        for (key in to) p[key] = (typeof to[key] === "number" && typeof mid[key] === "number") ? mid[key] + (to[key] - mid[key]) * e : to[key];
+        render(p);
+        if (u < 1) raf = requestAnimationFrame(frame); else { running = false; if (done) done(); }
+      })(t0);
+    }
+    function demo(d, settledP) {
+      var seq = d.seq, n = seq.length, t0 = performance.now(), dd = d.duration || 3000, live = true;
+      var sw = { owner: id, cancel: function (finish) { if (!live) return; live = false; cancelAnimationFrame(raf); sweeps.delete(sw); running = false; if (finish) render(settledP); } };
+      sweeps.add(sw); running = true;
+      controls.forEach(function (c) { if (c.key === d.key && c.input) c.input.addEventListener("pointerdown", function once() { c.input.removeEventListener("pointerdown", once); if (live) { live = false; cancelAnimationFrame(raf); sweeps.delete(sw); running = false; } }); });
+      (function frame(now) {
+        if (!live) return;
+        var u = Math.min(1, (now - t0) / dd), x = u * (n - 1), i = Math.min(n - 2, Math.floor(x)), f = ease(x - i), p = {};
+        for (var key in shown) p[key] = shown[key];
+        p[d.key] = seq[i] + (seq[i + 1] - seq[i]) * f;
+        if (d.round) p[d.key] = Math.round(p[d.key]);
+        render(p);
+        if (u < 1) raf = requestAnimationFrame(frame); else sw.cancel(true);
+      })(t0);
+    }
+    function move(ctx) {
+      stop(); step = ctx.step;
+      var to = target(step), beat = beats[Math.min(step, beats.length - 1)];
+      var animate = (ctx.dir === "forward" || ctx.dir === "replay") && !ctx.entering && !ctx.reduced;
+      if (ctx.dir === "replay") shown = target(Math.max(0, step - 1));
+      if (!animate) { render(to); return; }
+      tween(to, beat.demo ? function () { demo(beat.demo, to); } : null);
+    }
+    function takeOver() { stop(); sweeps.forEach(function (sw) { if (sw.owner === id) sw.cancel(); }); }
+    function setParam(key, v, c) {
+      if (!shown || Talk.slides[Talk.cur].id !== id) return;
+      if (c && c.min != null) v = Math.max(c.min, v);
+      if (c && c.max != null) v = Math.min(c.max, v);
+      var p = {}; for (var k in shown) p[k] = shown[k];
+      p[key] = v; render(p);
+    }
+    controls.forEach(function (c) {
+      if (c.input) c.input.addEventListener("input", function () { setParam(c.key, +c.input.value, c); });
+      if (!c.drag && !c.wheel) return;
+      // Direct manipulation: drag (or scroll) on the picture itself. Manual
+      // changes are temporary: the next advance animates on from here, and
+      // reverse, jumps and reloads land on the step's settled picture.
+      var target = c.el || document.querySelector("#" + id + " canvas") || document.getElementById(id);
+      target.style.touchAction = "none"; target.style.cursor = "grab";
+      var last = null;
+      if (c.drag) {
+        target.addEventListener("pointerdown", function (e) {
+          if (!shown || Talk.slides[Talk.cur].id !== id) return;
+          takeOver(); last = [e.clientX, e.clientY]; target.setPointerCapture(e.pointerId); target.style.cursor = "grabbing";
+        });
+        target.addEventListener("pointermove", function (e) {
+          if (!last) return;
+          var k = 1920 / stage.getBoundingClientRect().width;     // screen px -> stage px
+          var d = (c.drag === "y" ? e.clientY - last[1] : e.clientX - last[0]) * k;
+          last = [e.clientX, e.clientY];
+          setParam(c.key, shown[c.key] + d * (c.per || 0.01), c);
+        });
+        var end = function () { last = null; target.style.cursor = "grab"; };
+        target.addEventListener("pointerup", end); target.addEventListener("pointercancel", end);
+      }
+      if (c.wheel) target.addEventListener("wheel", function (e) {
+        if (!shown || Talk.slides[Talk.cur].id !== id) return;
+        e.preventDefault(); takeOver(); setParam(c.key, shown[c.key] * Math.exp(-e.deltaY * (c.per || 0.001)), c);
+      }, { passive: false });
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (shown) render(shown); });
+    Talk.define(id, { steps: beats.length - 1, enter: move, update: move, leave: stop,
+      isSettled: function () { return !running; } });
+    return { redraw: function () { if (shown) render(shown); }, params: function () { return shown; }, target: target };
+  };
+
+  // Project a z-up world point for a camera {yaw, pitch, dist, scale, cx, cy}.
+  // Returns [x, y, depth] in stage pixels; draw far points first (sort by depth, descending).
+  Talk.project = function (pt, cam) {
+    var cy = Math.cos(cam.yaw || 0), sy = Math.sin(cam.yaw || 0), cp = Math.cos(cam.pitch || 0), sp = Math.sin(cam.pitch || 0);
+    var x = pt[0] * cy - pt[1] * sy, y = pt[0] * sy + pt[1] * cy, z = pt[2];
+    var depth = y * cp + z * sp, up = z * cp - y * sp, dist = cam.dist || 6, f = dist / (dist + depth);
+    return [(cam.cx || 960) + (cam.scale || 300) * f * x, (cam.cy || 540) - (cam.scale || 300) * f * up, depth];
+  };
+
   /* -------------------------------------------------------------- setup */
 
   function init() {
@@ -150,6 +295,9 @@
     window.addEventListener("resize", fit); fit();
     document.addEventListener("keydown", onKey);
     window.addEventListener("message", onMessage);
+    var bright = params.has("bright");
+    try { bright = bright || sessionStorage.getItem("talk-bright") === "1"; } catch (e) {}
+    if (bright) document.body.classList.add("bright");
     if (isPresenter && window.opener) { peers.push(window.opener); post({ talk: "hello" }); }
     window.addEventListener("hashchange", function () { var h = parseHash(); if (h) go(h[0], h[1], "jump"); });
     var h = parseHash() || [0, 0];
@@ -163,7 +311,8 @@
     var macros = {
       "\\warm": "\\htmlClass{term-warm}{#1}", "\\cool": "\\htmlClass{term-cool}{#1}",
       "\\green": "\\htmlClass{term-green}{#1}", "\\rose": "\\htmlClass{term-rose}{#1}",
-      "\\violet": "\\htmlClass{term-violet}{#1}", "\\muted": "\\htmlClass{term-muted}{#1}"
+      "\\violet": "\\htmlClass{term-violet}{#1}", "\\muted": "\\htmlClass{term-muted}{#1}",
+      "\\pink": "\\htmlClass{term-pink}{#1}", "\\blue": "\\htmlClass{term-blue}{#1}"
     };
     root.querySelectorAll("[data-tex]").forEach(function (el) {
       try {
@@ -183,6 +332,14 @@
     scrubber = el("div", { id: "scrubber", role: "slider", tabindex: "0", "aria-label": "Talk position",
       "aria-valuemin": "0" }, stage);
     fill = el("div", { "class": "fill" }, scrubber);
+    // Small chevrons at the bottom right, as in a projected lecture deck.
+    var chev = el("nav", { id: "chevrons", "aria-label": "Talk navigation" }, stage);
+    [["Previous", "M15 5l-7 7 7 7", function () { Talk.prev(); }],
+     ["Next", "M9 5l7 7-7 7", function () { Talk.next(); }]].forEach(function (d) {
+      var b = el("button", { type: "button", "aria-label": d[0], title: d[0] }, chev);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d[1] + '"/></svg>';
+      b.addEventListener("click", function (e) { e.stopPropagation(); d[2](); b.blur(); });
+    });
     blank = el("div", { id: "blank" }, stage);
     overlay = el("div", { id: "notes-overlay", "aria-hidden": "true" }, stage);
     live = el("div", { "class": "sr-only", "aria-live": "polite" }, document.body);
@@ -249,7 +406,12 @@
     opt = opt || {};
     si = Math.max(0, Math.min(Talk.slides.length - 1, si | 0));
     st = Math.max(0, Math.min(stepsOf(si), st | 0));
-    if (startedAt === null && !opt.initial) startedAt = Date.now();
+    if (!opt.initial) {                                    // the clock starts on the first advance
+      var now = Date.now();
+      if (startedAt === null) { startedAt = now; enteredAt = now; }
+      else if (si !== Talk.cur) { spent[Talk.cur] = (spent[Talk.cur] || 0) + (now - enteredAt) / 1000; enteredAt = now; }
+      furthest = Math.max(furthest, si);
+    }
     settleAll();                                           // finish any motion still running
     sweeps.forEach(function (sw) { sw.cancel(true); });   // navigation finishes demonstrations
     var prevSlide = Talk.cur, prevStep = Talk.step, entering = opt.initial || si !== prevSlide;
@@ -585,6 +747,7 @@
     var inRange = tag === "INPUT" && t.type === "range";
     if ((tag === "INPUT" && !inRange) || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
     var k = e.key;
+    if (contents && contents.classList.contains("on")) { contentsKey(e); return; }
     // A focused slider keeps its arrow keys; clickers send PageUp/PageDown.
     if (inRange && (k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowUp" || k === "ArrowDown" || k === "Home" || k === "End")) return;
     if (k === "ArrowRight" || k === " " || k === "PageDown" || k === "Enter" || k === "l" || k === "L") { e.preventDefault(); Talk.next(); }
@@ -594,6 +757,8 @@
     else if (k === "r" || k === "R") Talk.replay();
     else if (k === "n" || k === "N") { if (e.shiftKey) toggleOverlay(); else openPresenter(); }  // Caps Lock sends "N" without Shift
     else if (k === "b" || k === "B" || k === ".") { blank.classList.toggle("on"); post({ talk: "blank", on: blank.classList.contains("on") }); }
+    else if (k === "t" || k === "T") openContents();
+    else if (k === "c" || k === "C") setBright(!document.body.classList.contains("bright"), true);
     else if (k === "f" || k === "F") {
       if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {});
     }
@@ -654,14 +819,74 @@
     if (m.talk === "hello") post({ talk: "go", si: Talk.cur, st: Talk.step, how: "jump" });
     else if (m.talk === "go") go(m.si, m.st, m.how === "replay" || m.how === "forward" || m.how === "back" ? m.how : "jump", { remote: true });
     else if (m.talk === "blank") blank.classList.toggle("on", !!m.on);
+    else if (m.talk === "bright") setBright(!!m.on, false);
+  }
+  // Bright-room mode: a washed-out projector lifts the black level and greys out
+  // muted labels, rules and dimmed items. Raise their contrast for the whole stage.
+  function setBright(on, tell) {
+    document.body.classList.toggle("bright", on);
+    if (tell) post({ talk: "bright", on: on });
+    try { sessionStorage.setItem("talk-bright", on ? "1" : ""); } catch (e) {}
+  }
+  // Contents: every slide by name, grouped under the data-module of the slide
+  // that starts each group. For long lectures; it never shows counts.
+  function openContents() {
+    if (!contents) {
+      contents = el("div", { id: "contents", role: "dialog", "aria-label": "Contents" }, stage);
+    }
+    var html = "", mod;
+    Talk.slides.forEach(function (s, i) {
+      var m = s.dataset.module || mod || "";
+      if (i === 0 || m !== mod) { html += (i ? "</ol></div>" : "") + '<div class="grp">' + (m ? "<h3>" + m + "</h3>" : "") + "<ol>"; mod = m; }
+      html += '<li><button data-i="' + i + '"' + (i === Talk.cur ? ' class="here" aria-current="true"' : "") + '>' + (s.dataset.name || s.id) + "</button></li>";
+    });
+    contents.innerHTML = html + "</ol></div>";
+    contents.querySelectorAll("button").forEach(function (b) {
+      b.onclick = function () { closeContents(); go(+b.dataset.i, 0, "jump"); };
+    });
+    contents.classList.add("on");
+    var here = contents.querySelector(".here") || contents.querySelector("button");
+    if (here) { here.focus(); here.scrollIntoView({ block: "center" }); }
+  }
+  function closeContents() { if (contents) contents.classList.remove("on"); if (document.activeElement) document.activeElement.blur(); }
+  function contentsKey(e) {
+    var bs = [].slice.call(contents.querySelectorAll("button")), i = bs.indexOf(document.activeElement);
+    if (e.key === "Escape" || e.key === "t" || e.key === "T") { e.preventDefault(); closeContents(); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); (bs[Math.min(bs.length - 1, i + 1)] || bs[0]).focus(); }
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); (bs[Math.max(0, i - 1)] || bs[0]).focus(); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (bs[i]) bs[i].click(); }
   }
   function toggleOverlay() { overlay.classList.toggle("on"); updateOverlay(); }
+  function noteParts(n) {
+    var p = { step: n.dataset.step != null ? +n.dataset.step : 0, say: [], next: "", understand: [] }, deep = false;
+    n.innerHTML.replace(/<br\s*\/?>/gi, "\n").split("\n").forEach(function (l) {
+      var m; l = l.trim();
+      if (!l) return;
+      if ((m = /^next:\s*/i.exec(l))) { p.next = l.slice(m[0].length); deep = false; }
+      else if ((m = /^understand it:\s*/i.exec(l))) { deep = true; if (l.length > m[0].length) p.understand.push(l.slice(m[0].length)); }
+      else if (deep) p.understand.push(l);
+      else p.say.push(l.replace(/^say:\s*/i, ""));
+    });
+    return p;
+  }
+  // Delivery cues in parentheses, e.g. (pause), stand out from the words to say.
+  function cues(h) {
+    return h.split(/(<[^>]*>)/).map(function (seg, i) {
+      return i % 2 ? seg : seg.replace(/\(([^()]{1,80})\)/g, '<span class="cue">($1)</span>');
+    }).join("");
+  }
+  function noteHtml(p, now) {
+    return '<div class="note' + (now ? " now" : "") + '">' +
+      p.say.map(function (l) { return '<p class="say">' + cues(l) + "</p>"; }).join("") +
+      (p.next ? '<p class="bridge">→ ' + p.next + "</p>" : "") +
+      (p.understand.length ? '<div class="deep"><span class="tag">understand it</span>' +
+        p.understand.map(function (l) { return "<p>" + l + "</p>"; }).join("") + "</div>" : "") + "</div>";
+  }
   function notesHtml(s, st) {
     var out = "";
     s.querySelectorAll(".notes").forEach(function (n) {
-      var at = n.dataset.step;
-      if (at != null && +at > st) return;
-      out += '<div class="note' + (at != null && +at === st ? " now" : "") + '">' + n.innerHTML + "</div>";
+      var p = noteParts(n);
+      if (p.step <= st) out += noteHtml(p, p.step === st);
     });
     return out || '<div class="note muted">No notes for this slide.</div>';
   }
@@ -674,15 +899,48 @@
     var nx = Talk.slides[Talk.cur + 1];
     return nx ? "Next: " + (nx.dataset.name || nx.id) : "End of talk";
   }
+  function clock(sec) {
+    sec = Math.max(0, Math.round(sec));
+    return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+  }
+  function budgetOf(i) { var m = parseFloat(Talk.slides[i].dataset.minutes); return m > 0 ? m * 60 : 0; }
+  // Slide clock against data-minutes, and where the talk stands against the
+  // plan: the planned time at the furthest slide reached, plus the time spent
+  // there up to its budget. Going back to an earlier slide doesn't rewind the plan.
+  function budgetHtml() {
+    var start = [], total = 0, i;
+    for (i = 0; i < Talk.slides.length; i++) { start.push(total); total += budgetOf(i); }
+    if (!total) return "";
+    var now = Date.now(), going = startedAt !== null;
+    var visit = going ? (now - enteredAt) / 1000 : 0, elapsed = going ? (now - startedAt) / 1000 : 0;
+    var here = (spent[Talk.cur] || 0) + visit, b = budgetOf(Talk.cur), html = "";
+    if (b) html += '<div class="slide-clock' + (here > b ? " over" : "") + '">' + clock(here) + " of " + clock(b) + " on this slide" +
+      '<span class="bar"><span style="width:' + Math.min(100, 100 * here / b).toFixed(1) + '%"></span></span></div>';
+    else html += '<div class="slide-clock none">no budget for this slide</div>';
+    var atF = (spent[furthest] || 0) + (Talk.cur === furthest ? visit : 0);
+    var d = elapsed - (start[furthest] + Math.min(atF, budgetOf(furthest)));
+    html += '<div class="schedule' + (d > 60 ? " behind" : "") + '">' +
+      (Math.abs(d) < 15 ? "on plan" : clock(Math.abs(d)) + (d > 0 ? " behind" : " ahead")) + " · planned " + clock(total) + "</div>";
+    return html;
+  }
   function updatePanel() {
     if (!panel || !(isPresenter || inPage)) return;
-    var s = Talk.slides[Talk.cur], t = startedAt ? Math.floor((Date.now() - startedAt) / 1000) : 0;
-    panel.innerHTML =
-      '<div class="timer">' + Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0") + "</div>" +
-      '<div class="where">' + (s.dataset.name || s.id) + " - step " + Talk.step + " of " + stepsOf(Talk.cur) + "</div>" +
-      '<div class="next">' + describeNext() + "</div>" + notesHtml(s, Talk.step) +
-      '<div class="keys">Right/Space/L advance, Left/K reverse, R replay, B blank, Home/End. ' +
-      (inPage ? "Press N to hide these notes." : "This window drives the audience view.") + "</div>";
+    if (!panel.querySelector(".timer")) panel.innerHTML = '<div class="head"><div class="timer"></div><div class="budget"></div>' +
+      '<div class="where"></div><div class="next"></div></div><div class="notes-now"></div><div class="keys"></div>';
+    panel.querySelector(".timer").textContent = clock(startedAt ? (Date.now() - startedAt) / 1000 : 0);
+    panel.querySelector(".budget").innerHTML = budgetHtml();
+    var key = Talk.cur + "/" + Talk.step + "/" + inPage;
+    if (key === panelState) return;                      // notes change only on navigation
+    panelState = key;
+    var s = Talk.slides[Talk.cur];
+    panel.querySelector(".where").textContent = (s.dataset.name || s.id) + " - step " + Talk.step + " of " + stepsOf(Talk.cur);
+    panel.querySelector(".next").textContent = describeNext();
+    panel.querySelector(".notes-now").innerHTML = notesHtml(s, Talk.step);
+    var now = panel.querySelector(".note.now"), head = panel.querySelector(".head").offsetHeight;
+    if (now && now.offsetTop + now.offsetHeight > panel.scrollTop + panel.clientHeight)   // keep the current note in view,
+      panel.scrollTop = Math.min(now.offsetTop + now.offsetHeight - panel.clientHeight + 24, now.offsetTop - head - 8);  // its start first
+    panel.querySelector(".keys").textContent = "Right/Space/L advance, Left/K reverse, R replay, B blank, C bright room, T contents, Home/End. " +
+      (inPage ? "Press N to hide these notes." : "This window drives the audience view.");
   }
 
   function sync() {
@@ -692,14 +950,23 @@
     scrubber.setAttribute("aria-valuenow", String(p));
     var s = Talk.slides[Talk.cur];
     scrubber.setAttribute("aria-valuetext", (s.dataset.name || s.id) + ", step " + Talk.step);
-    var hash = "#/" + (Talk.cur + 1) + "/" + Talk.step;
-    if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
+    var hash = Talk.hashFor(Talk.cur, Talk.step);
+    if (location.hash !== hash) {
+      try { history.replaceState(null, "", location.pathname + location.search + hash); } catch (e) {}
+    }
     updateOverlay(); updatePanel();
   }
 
+  // #s3-2 / #s3 (slide 3, step 2 / 0), #<slide-id> / #<slide-id>-2, and the old #/3/2.
   function parseHash() {
-    var m = /^#\/(\d+)\/(\d+)$/.exec(location.hash);
-    return m ? [+m[1] - 1, +m[2]] : null;
+    var h = location.hash.replace(/^#/, ""), m, i;
+    try { h = decodeURIComponent(h); } catch (e) {}
+    if (!h) return null;
+    if ((m = /^\/(\d+)\/(\d+)$/.exec(h)) || (m = /^s(\d+)(?:-(\d+))?$/i.exec(h))) return [+m[1] - 1, +(m[2] || 0)];
+    var byId = function (id) { return Talk.slides.findIndex(function (s) { return s.id === id; }); };
+    if ((i = byId(h)) >= 0) return [i, 0];
+    if ((m = /^(.+)-(\d+)$/.exec(h)) && (i = byId(m[1])) >= 0) return [i, +m[2]];
+    return null;
   }
 
   /* ------------------------------------------------------------- helpers */

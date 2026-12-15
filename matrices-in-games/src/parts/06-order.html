@@ -1,0 +1,137 @@
+<section class="slide" id="order" data-name="Order of moves" data-module="Mathematical demonstration" data-minutes="0.45">
+  <canvas class="fig" width="3840" height="2160" aria-hidden="true"></canvas>
+  <div class="tag">Demonstration</div>
+
+  <div class="abs" style="left:1150px;top:150px">
+    <div class="axis">Turn</div>
+    <div class="eq" data-tex="R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}"></div>
+  </div>
+  <div class="abs" style="left:1520px;top:150px">
+    <div class="axis">Move</div>
+    <div class="eq" data-tex="T=\warm{\begin{bmatrix}5\\2\end{bmatrix}}"></div>
+  </div>
+
+  <div class="abs" data-step="1" style="left:1150px;top:385px">
+    <div class="eq" id="ordTeal"></div>
+  </div>
+  <div class="abs" data-step="2" style="left:1150px;top:565px">
+    <div class="eq" id="ordPink"></div>
+  </div>
+  <div class="abs" data-step="3" style="left:1150px;top:765px">
+    <div class="eq" data-tex="\warm{R(P+T)\neq RP+T}"></div>
+  </div>
+  <div class="abs take" data-step="3" style="left:1150px;top:875px;width:700px">Order matters: <b>turn first</b>, then move.</div>
+
+  <aside class="notes">
+    Say: One more thing, and it's the classic bug in game programming: the order you do the moves in.
+    Say: Same ship P, same turn R, 90° left, and the same move T, out to (5, 2).
+    (point at R, then T)
+  </aside>
+  <aside class="notes" data-step="1">
+    Say: The right way: turn the ship where it is, then slide it out to (5, 2). That's RP plus T.
+    Say: Corners land on (3, 2), (6, 1) and (6, 3): facing left, parked where we wanted.
+    (trace the turn, then the slide)
+    Understand it: RP = [−2 1 1; 0 −1 1], add 5 to each x and 2 to each y. P's centre is the origin, so R turns it in place.
+  </aside>
+  <aside class="notes" data-step="2">
+    Say: Now swap them. Slide out first, then turn.
+    Say: But a rotation matrix always turns around the origin, so the ship swings round like it's on a string.
+    (follow the dashed arc with your hand, then pause)
+    Say: It ends at (−4, 5), (−1, 4), (−1, 6). Nowhere near where it should be.
+    Understand it: P + T = [5 4 6; 4 1 1], then R sends (x, y) to (−y, x).
+  </aside>
+  <aside class="notes" data-step="3">
+    Say: So R of (P plus T) is not RP plus T. With matrices, order matters.
+    Say: That's why games always turn a ship first, around its own centre, and move it last.
+    Understand it: R(P + T) = RP + RT, so the gap between the two ships is RT − T: the move itself got turned, (5, 2) became (−2, 5). Game engines build the model matrix as T·R·S, which applies scale, then rotation, then translation (right to left).
+    Next: so how do I know my answers are right? There's a check.
+  </aside>
+</section>
+<script>
+(function () {
+  var F = Fig, C = F.C, M2 = F.M2, sl = document.getElementById("order"), cv = sl.querySelector("canvas");
+  var elT = document.getElementById("ordTeal"), elP = document.getElementById("ordPink");
+  var X0 = -5, X1 = 8, Y0 = -2, Y1 = 7, T = [5, 2], Q = Math.PI / 2;
+  var TEAL_FILL = "rgba(134,216,202,.13)", PINK_FILL = "rgba(239,159,202,.13)";
+  // Corners of P turned by angle th about the origin, after adding s*T first (pre) or after (post).
+  function ship(th, pre, post) {
+    var R = M2.rot(th);
+    return F.P.map(function (q) {
+      var v = M2.apply(R, [q[0] + pre[0], q[1] + pre[1]]);
+      return [v[0] + post[0], v[1] + post[1]];
+    });
+  }
+  function texOf(name, pts) {
+    return name + "=" + F.bmatrix([pts.map(function (v) { return v[0]; }), pts.map(function (v) { return v[1]; })], 1);
+  }
+  function drawShip(g, pl, pts, stroke, fill) {
+    var px = pts.map(function (v) { return pl.at(v[0], v[1]); });
+    F.poly(g, px, { fill: fill, stroke: stroke, width: 4 });
+    px.forEach(function (p, i) { F.dot(g, p[0], p[1], i ? 7 : 9, stroke); });
+  }
+  Talk.beats("order", {
+    base: { a: 0, b: 0, d: 0 },
+    beats: [{}, { a: 1 }, { b: 1 }, { d: 1 }],
+    duration: 1500,
+    draw: function (p) {
+      var g = F.begin(cv), pl = F.plane(470, 702, 76);
+      F.grid(g, pl, X0, X1, Y0, Y1, { color: C.faint, axes: true, axisColor: C.rule });
+      // Tick labels on the frame, clear of the ships.
+      for (var i = X0 + 1; i < X1; i++) { var tx = pl.at(i, Y0); F.text(g, F.num(i), tx[0], tx[1] + 30, { size: 26, color: C.dim }); }
+      for (var j = Y0 + 1; j < Y1; j++) { var ty = pl.at(X0, j); F.text(g, F.num(j), ty[0] - 16, ty[1], { size: 26, color: C.dim, align: "right" }); }
+
+      // The starting ship, left behind as a dashed ghost.
+      F.poly(g, F.P.map(function (q) { return pl.at(q[0], q[1]); }), { stroke: C.dim, width: 2.5, dash: [8, 8] });
+
+      // Teal: turn in place, then slide out to T.
+      var th1 = Q * F.ramp(p.a, 0, .45), s1 = F.ramp(p.a, .55, 1);
+      var tealPts = ship(th1, [0, 0], [T[0] * s1, T[1] * s1]);
+      var fade = 1 - .55 * p.d;
+      F.alpha(g, fade * F.ramp(p.a, .5, .6), function () {
+        var o = pl.at(0, 0), e = pl.at(T[0] * s1, T[1] * s1);
+        F.line(g, o[0], o[1], e[0], e[1], C.teal, 3, [10, 10]);
+      });
+
+      // Pink: slide out to T first, then turn about the origin, swinging on a string.
+      var s2 = F.ramp(p.b, 0, .38), th2 = Q * F.ramp(p.b, .45, 1);
+      var pinkPts = ship(th2, [T[0] * s2, T[1] * s2], [0, 0]);
+      if (p.b > 0) {
+        var r = Math.hypot(T[0], T[1]), a0 = Math.atan2(T[1], T[0]);
+        var c = M2.apply(M2.rot(th2), [T[0] * s2, T[1] * s2]), o = pl.at(0, 0), cp = pl.at(c[0], c[1]);
+        // the string: origin to the ship's centre
+        F.alpha(g, F.ramp(p.b, .38, .46) * (.75 - .35 * F.ramp(p.b, .9, 1)), function () { F.line(g, o[0], o[1], cp[0], cp[1], C.pink, 2.5); });
+        // the arc it sweeps (dashed)
+        if (th2 > 1e-3) F.alpha(g, fade, function () {
+          g.strokeStyle = C.pink; g.lineWidth = 3; g.setLineDash([10, 10]);
+          g.beginPath(); g.arc(o[0], o[1], r * pl.unit, -a0, -(a0 + th2), true); g.stroke(); g.setLineDash([]);
+        });
+        if (th2 < 1e-3) F.alpha(g, fade * F.ramp(p.b, 0, .1), function () {
+          var e = pl.at(T[0] * s2, T[1] * s2);
+          F.line(g, o[0], o[1], e[0], e[1], C.pink, 3, [10, 10]);
+        });
+        F.alpha(g, F.ramp(p.b, 0, .08), function () { drawShip(g, pl, pinkPts, C.pink, PINK_FILL); });
+      }
+      drawShip(g, pl, tealPts, C.teal, TEAL_FILL);
+
+      // The pivot.
+      var op = pl.at(0, 0);
+      F.ring(g, op[0], op[1], 11, p.b > .4 ? C.pink : C.ink, 4);
+      var ol = pl.at(-1.15, -0.42); F.text(g, "origin", ol[0], ol[1], { size: 26, color: C.muted, align: "right" });
+
+      // Labels beside the ships.
+      F.alpha(g, 1 - F.ramp(p.a, 0, .2), function () {
+        var q = pl.at(1.3, 0.6); F.text(g, "P", q[0], q[1], { size: 34, color: C.teal, align: "left", weight: 600 });
+      });
+      F.alpha(g, F.ramp(p.a, .85, 1), function () {
+        var q = pl.at(5, 0.45); F.text(g, "turn, then move", q[0], q[1], { size: 30, color: C.teal });
+      });
+      F.alpha(g, F.ramp(p.b, .88, 1), function () {
+        var q = pl.at(-2.5, 6.55); F.text(g, "move, then turn", q[0], q[1], { size: 30, color: C.pink });
+      });
+
+      F.tex(elT, texOf("\\cool{RP+T}", tealPts));
+      F.tex(elP, texOf("\\pink{R(P+T)}", pinkPts));
+    }
+  });
+})();
+</script>

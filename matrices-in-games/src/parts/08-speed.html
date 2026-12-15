@@ -1,0 +1,160 @@
+<section class="slide" id="speed" data-name="Why it is fast" data-module="Efficiency" data-minutes="0.65">
+  <style>
+    #speed .hd { width: 700px; display: flex; justify-content: space-between; align-items: baseline; }
+    #speed .metric small { font-size: 30px; font-weight: 400; letter-spacing: 0; color: var(--muted); padding-left: 18px; }
+  </style>
+  <canvas class="fig" width="3840" height="2160" aria-hidden="true"></canvas>
+  <div class="tag">Efficiency</div>
+
+  <!-- steps 0-1: the 2D ship, translation as a multiplication -->
+  <div class="abs axis" data-exit="2" style="left:1140px;top:170px">Point as (x, y, <span class="warm">1</span>)</div>
+  <div class="abs eq e40" data-exit="2" style="left:1140px;top:222px"
+       data-tex="\begin{bmatrix}1&0&5\\0&1&2\\0&0&1\end{bmatrix}\begin{bmatrix}x\\y\\\warm{1}\end{bmatrix}=\begin{bmatrix}x+5\\y+2\\1\end{bmatrix}"></div>
+  <div class="abs axis" data-step="1" data-exit="2" style="left:1140px;top:470px">Turn, grow and move</div>
+  <div class="abs eq e40" data-step="1" data-exit="2" style="left:1140px;top:522px"
+       data-tex="G=TM=\begin{bmatrix}0&-2&5\\2&0&2\\0&0&1\end{bmatrix}"></div>
+  <div class="abs eq e40" data-step="1" data-exit="2" style="left:1140px;top:742px"
+       data-tex="G\begin{bmatrix}0\\2\\1\end{bmatrix}=\begin{bmatrix}\warm{1}\\\warm{2}\\1\end{bmatrix}\;\green{\checkmark}"></div>
+
+  <!-- steps 2-3: the cost of one frame -->
+  <div class="abs hd" data-step="2" style="left:1140px;top:150px"><span class="axis">One matrix at a time</span><span class="axis">48 per vertex</span></div>
+  <div class="abs metric rose" data-step="2" style="left:1140px;top:192px"><span id="speedN1">480,000</span><small>per frame</small></div>
+  <div class="abs hd" data-step="3" style="left:1140px;top:420px"><span class="axis">Combine first</span><span class="axis">16 per vertex (+128 once)</span></div>
+  <div class="abs metric warm" data-step="3" style="left:1140px;top:462px"><span id="speedN2">160,128</span><small>per frame</small></div>
+  <div class="abs take" data-step="3" style="left:1140px;top:700px;width:700px">About <b>3× less work</b>: 9.6 million instead of 28.8 million multiplications a second at 60&nbsp;fps.</div>
+
+  <aside class="notes">
+    Say: In my demo, moving was an addition, so it couldn't join the other matrices. Games fix that with one trick: add a 1 as a third coordinate.
+    Say: Now this 3×3 matrix moves every point by (5, 2), and it's a multiplication.
+    (point at the gold 1, then at the ship sliding along the arrow)
+    Understand it: these are homogeneous coordinates (Shreiner et al., OpenGL Programming Guide). The last column of the matrix holds the move; the 1 in the point picks it up: 1·x + 0·y + 5·1 = x + 5.
+  </aside>
+  <aside class="notes" data-step="1">
+    Say: So turning, growing and moving all multiply into one matrix, G.
+    Say: Check it on the nose, (0, 2): G sends it to (1, 2), same answer as my demo.
+    (wait for the ship to land, point at the gold nose)
+    Understand it: G = T·M with M = [[0, −2], [2, 0]] (turn 90°, double the size) padded to 3×3. Row one: 0·0 + (−2)·2 + 5·1 = 1. Row two: 2·0 + 0·2 + 2·1 = 2.
+  </aside>
+  <aside class="notes" data-step="2">
+    Say: Why does that matter? Take a 3D character with 10,000 vertices.
+    Say: In 3D the matrices are 4×4, so each one costs 16 multiplications per vertex. Three of them, one at a time, is 48: that's 480,000 multiplications for one frame.
+    (drag on the ship to spin it if you like)
+    Understand it: 10,000 vertices is an example size. The three matrices are model, view and projection; a 4×4 matrix times a 4-vector is 16 multiplications. 10,000 × 48 = 480,000.
+  </aside>
+  <aside class="notes" data-step="3">
+    Say: Multiply the three matrices together first. That costs 128 multiplications once, then each vertex needs only 16.
+    Say: About three times less work, every frame. That's why games combine matrices.
+    (pause on the two bars)
+    Next: so, wrapping up.
+    Understand it: two 4×4 products are 2 × 64 = 128. 10,000 × 16 + 128 = 160,128. At 60 fps: 480,000 × 60 = 28.8 million and 160,128 × 60 ≈ 9.6 million a second.
+  </aside>
+</section>
+<script>
+(function () {
+  var F = Fig, C = F.C, cv = document.querySelector("#speed canvas");
+  var n1 = document.getElementById("speedN1"), n2 = document.getElementById("speedN2");
+
+  // A 10,000-vertex 3D version of the talk's ship: the 7 triangles of Fig.MESH_T with
+  // each corner lifted to a height, top and underside, plus extra points on the edges.
+  // Sampled deterministically. World: z up, nose along +x.
+  var CLOUD = (function () {
+    var seed = 20261215, rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    var H = { nose: 0.15, cL: 0.75, cR: 0.75, ctr: 1.05, wL: 0, wR: 0, tL: 0.35, tR: 0.35 };
+    var S = 0.78, pts = [];
+    var put = function (x, y, h) { pts.push([(y - 0.5) * S, -x * S, h * S]); };
+    var vtx = function (k, under) { var v = F.MESH_V[k]; return [v[0], v[1], under ? -0.05 - 0.4 * H[k] : H[k]]; };
+    var area = F.MESH_T.map(function (t) {
+      var a = F.MESH_V[t[0]], b = F.MESH_V[t[1]], c = F.MESH_V[t[2]];
+      return Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2;
+    });
+    var total = area.reduce(function (s, v) { return s + v; }, 0);
+    var pick = function () { var r = rnd() * total; for (var i = 0; i < area.length; i++) { r -= area[i]; if (r <= 0) return i; } return area.length - 1; };
+    var face = function (n, under) {
+      for (var i = 0; i < n; i++) {
+        var t = F.MESH_T[pick()], A = vtx(t[0], under), B = vtx(t[1], under), Cc = vtx(t[2], under);
+        var u = rnd(), v = rnd(); if (u + v > 1) { u = 1 - u; v = 1 - v; }
+        put(A[0] + u * (B[0] - A[0]) + v * (Cc[0] - A[0]), A[1] + u * (B[1] - A[1]) + v * (Cc[1] - A[1]), A[2] + u * (B[2] - A[2]) + v * (Cc[2] - A[2]));
+      }
+    };
+    face(4600, false); face(2800, true);
+    // the top's edges, so the facets read
+    var edges = [];
+    F.MESH_T.forEach(function (t) { for (var i = 0; i < 3; i++) edges.push([t[i], t[(i + 1) % 3]]); });
+    for (var i = 0; i < 2600; i++) {
+      var e = edges[Math.floor(rnd() * edges.length)], A = vtx(e[0]), B = vtx(e[1]), w = rnd();
+      put(A[0] + (B[0] - A[0]) * w, A[1] + (B[1] - A[1]) * w, A[2] + (B[2] - A[2]) * w);
+    }
+    return pts;    // 4600 top + 2800 underside + 2600 on edges = 10,000
+  })();
+
+  var fmt = function (v) { return Math.round(v).toLocaleString("en-US"); };
+
+  Talk.beats("speed", {
+    base: { th: 0, k: 1, cloud: 0, yaw: 0, b1: 0, b2: 0 },
+    beats: [
+      {},
+      { th: Math.PI / 2, k: 2 },
+      { cloud: 1, yaw: 1.0, b1: 1 },
+      { yaw: 2.15, b2: 1 }
+    ],
+    duration: 1100,
+    controls: [{ key: "yaw", drag: "x", per: 0.006 }],
+    draw: function (p) {
+      var g = F.begin(cv);
+
+      // --- the 2D ship (steps 0-1), fading out as the 3D ship comes in
+      F.alpha(g, 1 - F.ramp(p.cloud, 0, .45), function () {
+        var pl = F.plane(284, 610, 92);
+        F.grid(g, pl, -2, 8, -2, 5, { color: C.faint, axes: true });
+        F.ticks(g, pl, -2, 8, -2, 5, { step: 2 });
+        // the ship before any move: a ghost at the origin
+        F.poly(g, F.P.map(function (v) { return pl.at(v[0], v[1]); }), { stroke: C.dim, width: 2, dash: [8, 8] });
+        // the move (5, 2)
+        var o = pl.at(0, 0), t = pl.at(5, 2);
+        F.arrow(g, o[0], o[1], t[0], t[1], C.muted, 3, 16);
+        F.text(g, "(5, 2)", (o[0] + t[0]) / 2 + 10, (o[1] + t[1]) / 2 + 34, { size: 30, color: C.muted, align: "left" });
+        // the ship: turned by th, grown by k, moved by (5, 2)
+        var m = F.M2.mul(F.M2.scale(p.k), F.M2.rot(p.th));
+        var V = F.P.map(function (v) { return pl.map(m, [5, 2], v[0], v[1]); });
+        F.poly(g, V, { fill: "rgba(134,216,202,.12)", stroke: C.teal, width: 3 });
+        V.forEach(function (q) { F.dot(g, q[0], q[1], 7, C.gold); });
+        F.alpha(g, F.ramp(p.th, Math.PI / 2 * .75, Math.PI / 2), function () {
+          F.text(g, "(1, 2)", V[0][0], V[0][1] - 40, { size: 34, color: C.gold, weight: 600 });
+        });
+      });
+
+      // --- the 10,000-vertex ship (steps 2-3)
+      var ca = F.ramp(p.cloud, .3, 1);
+      if (ca > 0) {
+        var cam = { yaw: p.yaw, pitch: -0.6, dist: 12, scale: 185, cx: 580, cy: 460 };
+        var buckets = [];
+        for (var b = 0; b < 10; b++) buckets.push([]);
+        CLOUD.forEach(function (pt) {
+          var q = Talk.project(pt, cam), a = Talk.depthAlpha(q[2] * 0.16);
+          buckets[Math.min(9, Math.floor(a * 10))].push(q);
+        });
+        g.fillStyle = C.teal;
+        buckets.forEach(function (list, bi) {
+          g.globalAlpha = ca * (bi + .5) / 10;
+          list.forEach(function (q) { g.fillRect(q[0] - 1.6, q[1] - 1.6, 3.2, 3.2); });
+        });
+        g.globalAlpha = 1;
+        F.alpha(g, ca, function () { F.text(g, "10,000 vertices", 580, 862, { size: 30, color: C.teal }); });
+      }
+
+      // --- the bars, to scale: 700 px = 480,000 multiplications
+      var X = 1140, W = 700;
+      F.alpha(g, ca, function () {
+        g.fillStyle = C.faint; g.fillRect(X, 312, W, 26);
+        g.fillStyle = C.red; g.fillRect(X, 312, W * p.b1, 26);
+      });
+      F.alpha(g, F.ramp(p.b2, 0, .2), function () {
+        g.fillStyle = C.faint; g.fillRect(X, 582, W, 26);
+        g.fillStyle = C.gold; g.fillRect(X, 582, W * 160128 / 480000 * p.b2, 26);
+      });
+      F.put(n1, fmt(480000 * p.b1));
+      F.put(n2, fmt(160128 * p.b2));
+    }
+  });
+})();
+</script>

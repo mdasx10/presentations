@@ -1,0 +1,121 @@
+<section class="slide" id="det" data-name="Determinant check" data-module="Checking the answer" data-minutes="0.6">
+  <canvas class="fig" width="3840" height="2160" aria-hidden="true"></canvas>
+  <div class="tag">Check</div>
+  <input type="range" id="detK" min="-1.5" max="2" step="0.01" value="1" hidden>
+
+  <div class="abs" style="left:1150px;top:150px">
+    <div class="axis">Ship area</div>
+    <div class="metric" id="detArea" style="color:var(--cool);font-variant-numeric:tabular-nums">3</div>
+  </div>
+  <div class="abs" style="left:1520px;top:150px">
+    <div class="axis">det</div>
+    <div class="metric" id="detVal" style="color:var(--warm);font-variant-numeric:tabular-nums">1</div>
+  </div>
+  <div class="abs" style="left:1150px;top:370px">
+    <div class="eq" id="detA"></div>
+  </div>
+
+  <div class="abs" data-exit="1" style="left:1150px;top:600px">
+    <div class="axis">Area scale factor</div>
+    <div class="eq e40" data-tex="\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc"></div>
+  </div>
+  <div class="abs" data-step="1" data-exit="2" style="left:1150px;top:600px">
+    <div class="axis">Turn 90°</div>
+    <div class="eq e40" data-tex="\det R=0\cdot0-(-1)\cdot1=\warm{1}"></div>
+  </div>
+  <div class="abs take" data-step="1" data-exit="2" style="left:1150px;top:800px;width:700px">Turning <b>never</b> changes size.</div>
+  <div class="abs" data-step="2" data-exit="3" style="left:1150px;top:600px">
+    <div class="axis">Turn and double</div>
+    <div class="eq e40" data-tex="\det M=0\cdot0-(-2)\cdot2=\warm{4}"></div>
+    <div class="eq e40" style="margin-top:28px" data-tex="\cool{12}=\warm{4}\times\cool{3}\ \warm{\checkmark}"></div>
+  </div>
+  <div class="abs" data-step="3" style="left:1150px;top:600px">
+    <div class="axis">Stretch sideways by k</div>
+    <div class="eq e40" data-tex="\det\begin{bmatrix}k&0\\0&1\end{bmatrix}=k"></div>
+  </div>
+  <div class="abs axis" data-step="3" style="left:880px;top:900px;color:var(--dim)">drag</div>
+
+  <aside class="notes">
+    Say: How do I know my answer is right? I connected it to determinants.
+    Say: For a 2×2 matrix it's ad minus bc, and it's the number the matrix multiplies every area by.
+    Say: The gold square has area 1, and the ship has area 3: half of base 2 times height 3.
+    (point at the square, then the ship)
+    Understand it: |det A| is the area of the parallelogram the unit square lands on; every shape's area gets multiplied by the same number.
+  </aside>
+  <aside class="notes" data-step="1">
+    Say: The turn R has determinant 0 times 0 minus negative 1 times 1, which is 1. So turning shouldn't change any area.
+    Say: And it doesn't: still 1 and 3.
+  </aside>
+  <aside class="notes" data-step="2">
+    Say: The turn-and-double matrix M from my demonstration has determinant 4, so every area should get 4 times bigger.
+    Say: The square becomes 2 by 2, area 4. The ship: base 4, height 6, half of that is 12, which is 4 times 3. It checks out.
+    (point at the 12, then the 4)
+    Understand it: M's corners are (−4, 0), (2, −2), (2, 2): base from (2, −2) to (2, 2) is 4, height back to x = −4 is 6. Moving with T doesn't change size, so the final ship is 12 too. det(SR) = det S · det R = 4 · 1.
+  </aside>
+  <aside class="notes" data-step="3">
+    Say: Bonus: what does the sign mean? Stretch the ship sideways by k and the determinant is just k.
+    (let the sweep play: it squashes flat, then comes back)
+    Say: At 0 the ship is squashed flat into a line: no area at all. Go negative and it comes back mirrored: wings B and C swap. That's how a game flips a sprite to face the other way.
+    (drag left and right on the picture to replay it)
+    Understand it: det 0 means the matrix has no inverse: the flat ship can't be un-squashed. A negative determinant reverses orientation (clockwise corners become anticlockwise).
+    Next: so the maths checks out. But why do games bother with matrices at all? Speed.
+  </aside>
+</section>
+<script>
+(function () {
+  var F = Fig, C = F.C, M2 = F.M2, sl = document.getElementById("det"), cv = sl.querySelector("canvas");
+  var elArea = document.getElementById("detArea"), elDet = document.getElementById("detVal"), elA = document.getElementById("detA");
+  var X0 = -4.5, X1 = 4.5, Y0 = -3, Y1 = 3.5, SQ = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  var NAMES = ["A", "B", "C"];
+  // The matrix on screen: scale s, turn th, after a sideways stretch k.
+  // The stretch only acts once the turn and scale are undone (it is the last step's move).
+  function matrix(p) {
+    var plain = Math.abs(p.th) < 1e-3 && Math.abs(p.s - 1) < 1e-3;
+    return M2.mul(M2.mul(M2.scale(p.s), M2.rot(p.th)), [plain ? p.k : 1, 0, 0, 1]);
+  }
+  Talk.beats("det", {
+    base: { th: 0, s: 1, k: 1 },
+    beats: [{}, { th: Math.PI / 2 }, { s: 2 }, { th: 0, s: 1, k: -1, demo: { key: "k", seq: [1, 0, 0, -1], duration: 4200 } }],
+    duration: 1100,
+    controls: [{ key: "k", drag: "x", per: 0.006, min: -1.5, max: 2, input: document.getElementById("detK") }],
+    draw: function (p) {
+      var g = F.begin(cv), pl = F.plane(570, 534, 104);
+      var A = matrix(p), d = M2.det(A), ad = Math.abs(d);
+      var a0 = pl.at(X0, Y1), a1 = pl.at(X1, Y0);
+      F.grid(g, pl, X0, X1, Y0, Y1, { color: C.faint, axes: true, axisColor: C.rule });
+      for (var i = Math.ceil(X0); i <= X1; i++) { var tx = pl.at(i, Y0); F.text(g, F.num(i), tx[0], tx[1] + 30, { size: 26, color: C.dim }); }
+      for (var j = Math.ceil(Y0); j <= Y1; j++) { var ty = pl.at(X0, j); F.text(g, F.num(j), ty[0] - 16, ty[1], { size: 26, color: C.dim, align: "right" }); }
+
+      // The plane's grid, carried along by A.
+      g.save(); g.beginPath(); g.rect(a0[0], a0[1], a1[0] - a0[0], a1[1] - a0[1]); g.clip();
+      F.alpha(g, .55, function () { F.grid(g, pl, -8, 8, -8, 8, { m: A, color: C.rule, width: 1.5 }); });
+      g.restore();
+
+      // Unit square (gold) and ship (teal; red when flat, pink when mirrored).
+      F.poly(g, SQ.map(function (q) { return pl.map(A, null, q[0], q[1]); }), { fill: "rgba(255,213,74,.14)", stroke: C.gold, width: 3.5 });
+      var pts = F.P.map(function (q) { return pl.map(A, null, q[0], q[1]); });
+      var flat = 1 - F.ramp(ad, .04, .3), base = d >= 0 ? C.teal : C.pink;
+      var fill = d >= 0 ? "rgba(134,216,202,.14)" : "rgba(239,159,202,.14)";
+      F.alpha(g, 1 - flat, function () { F.poly(g, pts, { fill: fill, stroke: base, width: 4 }); pts.forEach(function (q, n) { F.dot(g, q[0], q[1], n ? 7 : 9, base); }); });
+      F.alpha(g, flat, function () { F.poly(g, pts, { stroke: C.red, width: 5 }); pts.forEach(function (q, n) { F.dot(g, q[0], q[1], n ? 7 : 9, C.red); }); });
+      // Corner names, pushed out from the ship's centre (which stays at the origin).
+      var o = pl.at(0, 0);
+      pts.forEach(function (q, n) {
+        if (!n) return;
+        var dx = q[0] - o[0], dy = q[1] - o[1], L = Math.hypot(dx, dy) || 1;
+        F.alpha(g, 1 - flat, function () { F.text(g, NAMES[n], q[0] + dx / L * 30, q[1] + dy / L * 30, { size: 26, color: C.muted }); });
+      });
+
+      // What the sign means, beside the ship.
+      var lab = pl.at(0, 2.75);
+      F.alpha(g, flat, function () { F.text(g, "squashed flat", lab[0], lab[1], { size: 30, color: C.red }); });
+      F.alpha(g, F.ramp(-d, .3, .7), function () { F.text(g, "mirrored", lab[0], lab[1], { size: 30, color: C.pink }); });
+
+      F.put(elArea, F.num(3 * ad, 2));
+      F.put(elDet, F.num(d, 2));
+      elDet.style.color = flat > .5 ? "var(--rose)" : d < 0 ? "var(--pink)" : "var(--warm)";
+      F.tex(elA, "A=" + F.bmatrix([[A[0], A[1]], [A[2], A[3]]], 2));
+    }
+  });
+})();
+</script>

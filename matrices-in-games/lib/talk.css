@@ -140,7 +140,45 @@ body.presenter #presenter-panel { display: block; position: absolute; top: 0; ri
 #presenter-panel .timer { font-variant-numeric: tabular-nums; font-size: 28px; color: var(--accent); }
 #presenter-panel .note { margin: 0 0 12px; }
 #presenter-panel .note.now { color: #fff; border-left: 3px solid var(--warm); padding-left: 10px; }
+#presenter-panel .note:not(.now) { color: var(--muted); }   /* earlier steps stay readable but quiet */
+#presenter-panel .note:not(.now) .deep { display: none; }
 #presenter-panel .keys { margin-top: 24px; font-size: 15px; color: var(--muted); }
+#presenter-panel .head { position: sticky; top: -28px; margin: -28px -32px 14px; padding: 28px 32px 10px; background: #1a1a1a; border-bottom: 1px solid #262626; z-index: 1; }
+#presenter-panel .head .next { margin-bottom: 0; }
+#presenter-panel .budget { margin: 4px 0 14px; font-variant-numeric: tabular-nums; color: var(--muted); }
+#presenter-panel .budget:empty { display: none; }
+#presenter-panel .slide-clock .bar { display: block; height: 4px; margin: 6px 0 8px; background: var(--rule); border-radius: 2px; overflow: hidden; }
+#presenter-panel .slide-clock .bar span { display: block; height: 100%; background: var(--accent); }
+#presenter-panel .slide-clock.over { color: var(--warm); }
+#presenter-panel .slide-clock.over .bar span { background: var(--warm); }
+#presenter-panel .schedule.behind { color: var(--warm); }
+/* notes: words to say, (delivery cues), the bridge to the next slide, depth to read */
+.note p { margin: 0 0 6px; }
+.note .cue { color: var(--warm); font-style: italic; }
+.note .bridge { color: var(--muted); }
+.note .deep { margin-top: 8px; padding: 8px 12px; border-radius: 6px; background: rgba(255, 255, 255, .04); color: var(--muted); font-size: .9em; }
+/* (this talk's stage .tag is an absolute uppercase label: undo that here) */
+.note .deep .tag { position: static; display: block; font-size: .8em; letter-spacing: .04em; margin-bottom: 4px;
+  color: inherit; text-transform: none; }
+
+/* Bright-room mode (C key or ?bright): for a projector washed out by daylight.
+   Lifts muted text, rules and dimmed items, deepens the ground, and adds
+   contrast to drawn and filmed evidence. The dark look stays. */
+body.bright { --ground: #000000; --muted: #d6d4ce; --dim: #a3adb3; --rule: #6a6a66; --faint: #3a3f3d; }
+body.bright #stage { filter: contrast(1.18) brightness(1.06); }
+body.bright .dimmed { opacity: .5; }
+
+/* Contents (T): slides by name, grouped by data-module. */
+#contents { position: absolute; inset: 60px 80px 70px; z-index: 70; display: none; overflow: auto;
+  background: rgba(17, 17, 17, .97); border: 1px solid var(--rule); border-radius: 14px; padding: 36px 48px;
+  columns: 2; column-gap: 64px; }
+#contents.on { display: block; }
+#contents .grp { break-inside: avoid; }
+#contents h3 { font-size: 26px; font-weight: 600; color: var(--muted); margin: 0 0 8px; break-after: avoid; }
+#contents ol { list-style: none; margin: 0 0 26px; padding: 0; }
+#contents button { all: unset; display: block; font-size: 28px; line-height: 1.5; color: var(--ink); cursor: pointer; padding: 0 10px; border-radius: 6px; }
+#contents button.here { color: var(--warm); }
+#contents button:focus-visible, #contents button:hover { background: #262626; outline: none; }
 #talk-toast { position: fixed; left: 24px; bottom: 30px; max-width: 60vw; z-index: 100;
   background: rgba(28, 28, 28, .96); color: #e8e8e8; border: 1px solid var(--rule); border-radius: 10px;
   padding: 10px 18px; font: 16px/1.4 "Fira Sans", system-ui, sans-serif; opacity: 0; pointer-events: none;

@@ -1,0 +1,174 @@
+<section class="slide" id="pipeline" data-name="Model, view, projection" data-module="Research" data-minutes="0.6">
+  <canvas class="fig" width="3840" height="2160" aria-hidden="true"></canvas>
+  <div class="tag">Research</div>
+
+  <div class="abs trace" data-dim-at="1" style="left:1240px;top:196px">Model space</div>
+  <div class="abs trace warm" data-step="1" data-dim-at="2" style="left:1240px;top:286px">× Model</div>
+  <div class="abs trace" data-step="1" data-dim-at="2" style="left:1240px;top:376px">World space</div>
+  <div class="abs trace warm" data-step="2" data-dim-at="3" style="left:1240px;top:466px">× View</div>
+  <div class="abs trace" data-step="2" data-dim-at="3" style="left:1240px;top:556px">Camera space</div>
+  <div class="abs trace warm" data-step="3" style="left:1240px;top:646px">× Projection</div>
+  <div class="abs trace" data-step="3" style="left:1240px;top:736px">Screen pixels</div>
+  <div class="abs axis" data-step="1" style="left:1240px;top:870px">Every vertex, every frame</div>
+
+  <aside class="notes">
+    Say: So what does a game actually do with those vertices? I found it's the same three steps in basically every engine.
+    Say: Every object starts out in model space: its own little grid, with itself in the middle.
+    Understand it: Sources: Joey de Vries, LearnOpenGL, "Coordinate Systems"; Mozilla MDN, "WebGL model view projection". Real engines do this in 3D with 4×4 matrices; the figure is 2D so we can watch it.
+  </aside>
+  <aside class="notes" data-step="1">
+    Say: Multiply by the model matrix and the ship gets turned and placed into the level, with everything else.
+    Say: That's world space.
+    (point at the ship landing among the asteroids)
+    Understand it: Unity stores this as a 4×4 matrix on every object, localToWorldMatrix. One matrix holds the object's scale, rotation and position.
+  </aside>
+  <aside class="notes" data-step="2">
+    Say: Then the view matrix moves the whole world so the camera sits in the middle, looking straight ahead.
+    Say: The camera never really moves. The world moves around it.
+    (pause on the frame)
+    Understand it: The view matrix is the inverse of the camera's own placement: shifting the camera right is the same as shifting the world left.
+  </aside>
+  <aside class="notes" data-step="3">
+    Say: Last, the projection matrix flattens what the camera sees onto the screen, and it turns into pixels.
+    Say: And the graphics card does this for every vertex, every frame, about 60 times a second.
+    Next: so let's look at those multiplications up close, starting with a rotation.
+    Understand it: The GPU runs a small program, the vertex shader, once per vertex, thousands of them in parallel (Khronos OpenGL wiki, "Vertex Shader"). Games aim for 60 frames per second. The pixel grid here is a coarse 48 × 27; a real screen is 1920 × 1080. The asteroids and camera are made up for the figure.
+  </aside>
+</section>
+<script>
+(function () {
+  var F = Fig, C = F.C, cv = document.querySelector("#pipeline canvas");
+  var C0 = [570, 545];                        // figure centre on stage
+  var U0 = 62, UW = 34, UC = 52;              // px per unit: model space, world space, camera space
+  var SHIP = { pos: [5, 3], ang: 25 * Math.PI / 180, k: 1 };   // the model matrix: turn 25°, place at (5, 3)
+  var CAM = { pos: [3.5, 2], ang: 15 * Math.PI / 180, w: 16, h: 9 };
+  var NX = 48, NY = 27;                       // the screen's (coarse) pixel grid
+
+  // Asteroids: irregular grey polygons in world units (a fixed seed so they never change).
+  var seed = 11, rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  var ROCKS = [[-2.5, 3.5, 1.2], [1, -1.5, .8], [10, 0, 1], [-9, -6, 1.5], [-10, 6, 1], [8, 8.5, 1.2], [11, -8, .9], [-5, -8.5, .7], [-12, -1, .8]]
+    .map(function (r) {
+      var n = 7, pts = [];
+      for (var i = 0; i < n; i++) { var a = i / n * 2 * Math.PI + rnd() * .5, rr = r[2] * (.7 + .4 * rnd()); pts.push([r[0] + rr * Math.cos(a), r[1] + rr * Math.sin(a)]); }
+      return pts;
+    });
+
+  var rot = function (a, v) { var c = Math.cos(a), s = Math.sin(a); return [c * v[0] - s * v[1], s * v[0] + c * v[1]]; };
+  var inTri = function (p, a, b, c) {
+    var d = function (p1, p2, p3) { return (p1[0] - p3[0]) * (p2[1] - p3[1]) - (p2[0] - p3[0]) * (p1[1] - p3[1]); };
+    var d1 = d(p, a, b), d2 = d(p, b, c), d3 = d(p, c, a);
+    return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0));
+  };
+  var inPoly = function (p, pts) {
+    var inside = false;
+    for (var i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      var a = pts[i], b = pts[j];
+      if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
+    }
+    return inside;
+  };
+  // Rasterise once: which screen pixels the ship and the rocks cover (cell centres, camera units).
+  var PIX = [];
+  for (var j = 0; j < NY; j++) for (var i = 0; i < NX; i++) {
+    var cc = [-CAM.w / 2 + (i + .5) * CAM.w / NX, CAM.h / 2 - (j + .5) * CAM.h / NY];
+    var w = rot(CAM.ang, cc); w = [w[0] + CAM.pos[0], w[1] + CAM.pos[1]];
+    var m = rot(-SHIP.ang, [w[0] - SHIP.pos[0], w[1] - SHIP.pos[1]]); m = [m[0] / SHIP.k, m[1] / SHIP.k];
+    var ship = F.MESH_T.some(function (t) { return inTri(m, F.MESH_V[t[0]], F.MESH_V[t[1]], F.MESH_V[t[2]]); });
+    var rock = !ship && ROCKS.some(function (r) { return inPoly(w, r); });
+    if (ship || rock) PIX.push([i, j, ship]);
+  }
+
+  Talk.beats("pipeline", {
+    base: { s1: 0, s2: 0, s3: 0 },
+    beats: [{}, { s1: 1 }, { s2: 1 }, { s3: 1 }],
+    duration: 1500,
+    draw: function (p) {
+      var g = F.begin(cv);
+      var e1 = F.ramp(p.s1), e2 = F.ramp(p.s2, .25, 1), s3 = p.s3;
+      // World -> stage: the view move turns and shifts the world so the camera lands in the middle.
+      var phi = -CAM.ang * e2, cpos = [CAM.pos[0] * e2, CAM.pos[1] * e2], u = F.mix(UW, UC, e2);
+      var world = function (x, y) {
+        var d = rot(phi, [x - cpos[0], y - cpos[1]]);
+        return [C0[0] + u * d[0], C0[1] - u * d[1]];
+      };
+      // Model -> stage: one turn-scale-shift that eases from "the ship's own grid" to its place in the world.
+      var wp = world(SHIP.pos[0], SHIP.pos[1]);
+      var P = [F.mix(C0[0], wp[0], e1), F.mix(C0[1], wp[1], e1)], an = (SHIP.ang + phi) * e1;
+      var sc = Math.exp(F.mix(Math.log(U0), Math.log(SHIP.k * u), e1));
+      var model = function (x, y) { var d = rot(an, [x, y]); return [P[0] + sc * d[0], P[1] - sc * d[1]]; };
+
+      g.save(); g.beginPath(); g.rect(50, 100, 1050, 880); g.clip();
+      var vec = 1 - F.ramp(s3, .45, .9);       // the vector picture gives way to pixels
+      // The level: a world grid with a soft edge, and asteroids.
+      var vg = g.createRadialGradient(C0[0], C0[1], 330, C0[0], C0[1], 560);
+      vg.addColorStop(0, C.grid); vg.addColorStop(1, "rgba(44,48,47,0)");
+      F.alpha(g, F.ramp(p.s1, .25, 1) * vec, function () {
+        for (var i = -14; i <= 14; i++) { var a = world(i, -11), b = world(i, 11); F.line(g, a[0], a[1], b[0], b[1], vg, 1.5); }
+        for (var j = -11; j <= 11; j++) { var c = world(-14, j), d = world(14, j); F.line(g, c[0], c[1], d[0], d[1], vg, 1.5); }
+      });
+      F.alpha(g, F.ramp(p.s1, .35, 1) * vec, function () {
+        ROCKS.forEach(function (r) {
+          F.poly(g, r.map(function (q) { return world(q[0], q[1]); }), { fill: "rgba(125,136,143,.22)", stroke: C.dim, width: 2 });
+        });
+      });
+      // The ship's own grid shrinks away with it.
+      F.alpha(g, 1 - F.ramp(p.s1, 0, .6), function () {
+        for (var i = -4; i <= 4; i++) {
+          var a = model(i, -4), b = model(i, 4), c = model(-4, i), d = model(4, i);
+          F.line(g, a[0], a[1], b[0], b[1], i ? C.grid : C.rule, i ? 1.5 : 2.4);
+          F.line(g, c[0], c[1], d[0], d[1], i ? C.grid : C.rule, i ? 1.5 : 2.4);
+        }
+      });
+      F.alpha(g, 1 - F.ramp(p.s1, 0, .25), function () {
+        for (var i = -4; i <= 4; i += 2) {
+          var b = model(i, -4), l = model(-4, i);
+          F.text(g, F.num(i), b[0], b[1] + 30, { size: 26, color: C.dim });
+          F.text(g, F.num(i), l[0] - 16, l[1], { size: 26, color: C.dim, align: "right" });
+        }
+      });
+      // The ship: teal triangles, gold vertices.
+      F.alpha(g, vec, function () {
+        F.MESH_T.forEach(function (t) {
+          F.poly(g, t.map(function (k) { return model.apply(null, F.MESH_V[k]); }), { fill: "rgba(134,216,202,.12)", stroke: C.teal, width: 3 });
+        });
+        F.MESH_KEYS.forEach(function (k) { var q = model.apply(null, F.MESH_V[k]); F.dot(g, q[0], q[1], 6, C.gold); });
+      });
+      // Outside the camera's view goes dark as the picture is flattened to the screen.
+      var corner = function (sx, sy) {
+        var d = rot(CAM.ang, [sx * CAM.w / 2, sy * CAM.h / 2]);
+        return world(CAM.pos[0] + d[0], CAM.pos[1] + d[1]);
+      };
+      var frame = [corner(-1, 1), corner(1, 1), corner(1, -1), corner(-1, -1)];
+      F.alpha(g, F.ramp(s3, 0, .35), function () {
+        g.beginPath(); g.rect(50, 100, 1050, 880);
+        g.moveTo(frame[0][0], frame[0][1]); frame.slice(1).reverse().forEach(function (q) { g.lineTo(q[0], q[1]); }); g.closePath();
+        g.fillStyle = C.ground; g.fill("evenodd");
+      });
+      g.restore();
+
+      // The camera: a thin outline of what it can see.
+      var fa = F.ramp(p.s2, 0, .3);
+      F.alpha(g, fa, function () {
+        F.poly(g, frame, { stroke: C.ink, width: 2.5 });
+        F.alpha(g, 1 - F.ramp(s3, 0, .3), function () {
+          F.text(g, "camera", frame[0][0] + 4, frame[0][1] - 22, { size: 28, color: C.muted, align: "left", rotate: -(CAM.ang + phi) });
+        });
+      });
+      // The screen: a coarse pixel grid, lit row by row.
+      if (s3 > 0) {
+        var x0 = frame[0][0], y0 = frame[0][1], cw = (frame[1][0] - x0) / NX, ch = (frame[3][1] - y0) / NY;
+        F.alpha(g, F.ramp(s3, 0, .3), function () {
+          for (var i = 1; i < NX; i++) F.line(g, x0 + i * cw, y0, x0 + i * cw, y0 + NY * ch, C.faint, 1);
+          for (var j = 1; j < NY; j++) F.line(g, x0, y0 + j * ch, x0 + NX * cw, y0 + j * ch, C.faint, 1);
+        });
+        PIX.forEach(function (q) {
+          var a = .3 + .5 * q[1] / NY, on = F.ramp(s3, a, a + .14);
+          if (on <= 0) return;
+          g.fillStyle = q[2] ? "rgba(134,216,202," + (.92 * on) + ")" : "rgba(125,136,143," + (.5 * on) + ")";
+          g.fillRect(x0 + q[0] * cw + 1, y0 + q[1] * ch + 1, cw - 2, ch - 2);
+        });
+      }
+    }
+  });
+})();
+</script>

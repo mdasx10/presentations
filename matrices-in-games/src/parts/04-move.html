@@ -1,0 +1,130 @@
+<section class="slide" id="move" data-name="A matrix is a move" data-module="Connection" data-minutes="0.6">
+  <canvas class="fig" width="3840" height="2160" aria-hidden="true"></canvas>
+  <div class="tag">Connection</div>
+
+  <div class="abs" style="left:1150px;top:150px">
+    <div class="eq" data-tex="\warm{v} = 2\,\green{\hat\imath} + 1\,\pink{\hat\jmath}"></div>
+  </div>
+
+  <div class="abs ask" data-step="1" data-exit="2" style="left:1150px;top:380px;width:720px">
+    <span class="lbl">Predict</span>turn the grid 90° left:<br>where does <span style="color:var(--warm)">v</span> land?
+  </div>
+
+  <div class="abs" data-step="2" style="left:1150px;top:310px">
+    <div class="eq" id="mvR"></div>
+    <div class="axis" style="margin-top:14px">columns = where <span style="color:var(--green)">î</span> and <span style="color:var(--pink)">ĵ</span> land</div>
+  </div>
+
+  <div class="abs" data-step="3" style="left:1150px;top:590px">
+    <div class="eq e40" id="mvRv"></div>
+  </div>
+  <div class="abs" data-step="3" style="left:1150px;top:790px">
+    <div class="eq e36" style="color:var(--muted)" data-tex="R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}"></div>
+  </div>
+  <div class="abs axis" data-step="3" style="left:1150px;top:910px;color:var(--dim)">drag to turn</div>
+
+  <aside class="notes">
+    Say: Here's the idea that connects games to linear algebra. Two arrows: î is one step right, ĵ is one step up.
+    Say: The gold point v is (2, 1), so it's just 2 of î plus 1 of ĵ. That recipe is all v is.
+    (point at the dashed path: two green steps, one pink step)
+    Understand it: Every point in the plane is some amount of î plus some amount of ĵ; those amounts are its coordinates.
+  </aside>
+  <aside class="notes" data-step="1">
+    Say: Quick question. If I turn the whole grid 90° to the left, where does v end up?
+    (ask the room, wait a few seconds for a guess)
+  </aside>
+  <aside class="notes" data-step="2">
+    Say: Watch. î lands on (0, 1), ĵ lands on (−1, 0), and v just rides along.
+    Say: Those two landing spots are the columns of the matrix R. That's the whole trick: a matrix's columns tell you where î and ĵ go.
+    (point at the green column, then the pink column)
+    Understand it: This is how Grant Sanderson explains it in 3Blue1Brown's "Linear transformations and matrices" (Essence of Linear Algebra, ch. 3).
+  </aside>
+  <aside class="notes" data-step="3">
+    Say: And since v is still 2 of the new î plus 1 of the new ĵ, Rv is 2 times (0, 1) plus 1 times (−1, 0), which is (−1, 2). Exactly where it landed.
+    Say: Same thing works for any angle; that's the general rotation matrix. Games plug in the angle the player is facing.
+    (drag on the grid to turn it to other angles; the matrix numbers follow)
+    Understand it: At θ = 90°, cos θ = 0 and sin θ = 1, which gives our R. Turning is linear, so the recipe 2î + 1ĵ survives the move: R(2î + ĵ) = 2Rî + Rĵ.
+    Next: now let's do this to an actual ship.
+  </aside>
+</section>
+<script>
+(function () {
+  var F = Fig, C = F.C, sl = document.getElementById("move"), cv = sl.querySelector("canvas");
+  var elR = document.getElementById("mvR"), elRv = document.getElementById("mvRv");
+  var X0 = -4.6, X1 = 4.6, Y0 = -4.1, Y1 = 4.1;
+  function clipWindow(g, pl) {
+    var a = pl.at(X0, Y1), b = pl.at(X1, Y0);
+    g.beginPath(); g.rect(a[0], a[1], b[0] - a[0], b[1] - a[1]); g.clip();
+  }
+  // Stack of text lines placed beside a point (px), pushed out along screen direction (ux, uy) so it never covers the point.
+  function place(g, x, y, ux, uy, lines, gap) {
+    var L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
+    var w = 0, h = 0;
+    lines.forEach(function (l) { g.font = (l.weight || 400) + " " + l.size + "px " + F.FONT; l.w = g.measureText(l.s).width; w = Math.max(w, l.w); h += l.size * 1.15; });
+    var r = (gap || 22) + Math.abs(ux) * w / 2 + Math.abs(uy) * h / 2, cx = x + ux * r, y0 = y + uy * r - h / 2;
+    lines.forEach(function (l) { F.text(g, l.s, cx, y0 + l.size * .575, l); y0 += l.size * 1.15; });
+  }
+  Talk.beats("move", {
+    base: { theta: 0 },
+    beats: [{}, {}, { theta: Math.PI / 2 }, {}],
+    duration: 1600,
+    controls: [{ key: "theta", drag: "x", per: 0.006, min: -2 * Math.PI, max: 2 * Math.PI }],
+    draw: function (p) {
+      var g = F.begin(cv), pl = F.plane(580, 540, 100);
+      var th = p.theta, m = F.M2.rot(th), c = m[0], s = m[2];
+      var I = F.M2.apply(m, [1, 0]), J = F.M2.apply(m, [0, 1]), V = F.M2.apply(m, [2, 1]);
+      var O = pl.at(0, 0), at = function (q) { return pl.at(q[0], q[1]); };
+
+      g.save(); clipWindow(g, pl);
+      // The original grid, ghosted underneath.
+      F.grid(g, pl, X0, X1, Y0, Y1, { color: C.faint, width: 1.5, axes: true, axisColor: C.grid });
+      // The grid pushed through R(theta).
+      F.grid(g, pl, -7, 7, -7, 7, { m: m, color: "#3a3f3d", width: 1.6, axes: true, axisColor: C.dim });
+      g.restore();
+
+      // Angle turned so far.
+      if (Math.abs(th) > 0.03) {
+        g.strokeStyle = C.muted; g.lineWidth = 2.5; g.beginPath();
+        g.arc(O[0], O[1], 58, 0, -th, th > 0); g.stroke();
+        var la = pl.at(0.95 * Math.cos(th / 2), 0.95 * Math.sin(th / 2));
+        F.text(g, F.num(th * 180 / Math.PI, 0) + "°", la[0] + 10, la[1] - 6, { size: 28, color: C.muted });
+      }
+
+      // v's start, ghosted, and the arc it rides along.
+      var V0 = pl.at(2, 1);
+      if (Math.abs(th) > 0.03) {
+        F.alpha(g, 0.5, function () {
+          F.ring(g, V0[0], V0[1], 10, C.gold, 3);
+          g.strokeStyle = C.gold; g.lineWidth = 2; g.setLineDash([6, 9]); g.beginPath();
+          var a0 = Math.atan2(1, 2); g.arc(O[0], O[1], Math.sqrt(5) * 100, -a0, -a0 - th, th > 0); g.stroke(); g.setLineDash([]);
+        });
+      }
+
+      // The recipe v = 2 î + 1 ĵ, drawn in the turned grid.
+      var I2 = at([2 * I[0], 2 * I[1]]), Vp = at(V);
+      F.alpha(g, 0.75, function () {
+        F.line(g, O[0], O[1], I2[0], I2[1], C.green, 3, [10, 10]);
+        F.line(g, I2[0], I2[1], Vp[0], Vp[1], C.pink, 3, [10, 10]);
+      });
+      // î and ĵ.
+      var Ip = at(I), Jp = at(J);
+      F.arrow(g, O[0], O[1], Ip[0], Ip[1], C.green, 6, 26);
+      F.arrow(g, O[0], O[1], Jp[0], Jp[1], C.pink, 6, 26);
+      var Il = at([I[0] * 1.4 - I[1] * 0.28, I[1] * 1.4 + I[0] * 0.28]);
+      var Jl = at([J[0] * 1.4 - J[1] * 0.28, J[1] * 1.4 + J[0] * 0.28]);
+      F.text(g, "î", Il[0], Il[1], { size: 40, color: C.green, weight: 600 });
+      F.text(g, "ĵ", Jl[0], Jl[1], { size: 40, color: C.pink, weight: 600 });
+      // v.
+      F.dot(g, Vp[0], Vp[1], 12, C.gold);
+      place(g, Vp[0], Vp[1], V[0], -V[1], [{ s: "v", size: 40, weight: 600, color: C.gold },
+        { s: "(" + F.num(V[0], 1) + ", " + F.num(V[1], 1) + ")", size: 30, color: C.gold }], 18);
+
+      // Right column: R's columns are where î and ĵ land; Rv follows.
+      var t = function (v) { return F.tnum(v, 2); };
+      F.tex(elR, "R=\\begin{bmatrix}\\green{" + t(c) + "}&\\pink{" + t(-s) + "}\\\\\\green{" + t(s) + "}&\\pink{" + t(c) + "}\\end{bmatrix}");
+      F.tex(elRv, "R\\warm{v}=2\\green{\\begin{bmatrix}" + t(c) + "\\\\" + t(s) + "\\end{bmatrix}}+1\\pink{\\begin{bmatrix}" + t(-s) + "\\\\" + t(c) +
+        "\\end{bmatrix}}=\\warm{\\begin{bmatrix}" + t(V[0]) + "\\\\" + t(V[1]) + "\\end{bmatrix}}\\;\\warm{\\checkmark}");
+    }
+  });
+})();
+</script>

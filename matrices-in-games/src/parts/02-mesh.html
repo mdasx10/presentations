@@ -1,0 +1,106 @@
+<section class="slide" id="mesh" data-name="A ship is a matrix" data-module="Application" data-minutes="0.5">
+  <canvas class="fig" width="3840" height="2160" aria-hidden="true"></canvas>
+  <div class="tag">Application</div>
+
+  <div class="abs axis" style="left:1180px;top:180px">Triangles</div>
+  <div class="abs metric cool" style="left:1180px;top:222px">7</div>
+  <div class="abs axis" data-step="1" style="left:1500px;top:180px">Vertices</div>
+  <div class="abs metric warm" data-step="1" style="left:1500px;top:222px">8</div>
+
+  <div class="abs axis" data-step="2" style="left:1130px;top:467px;line-height:49px">x<br>y</div>
+  <div class="abs eq e40" id="meshMat" data-step="2" style="left:1166px;top:470px"
+       data-tex="\begin{bmatrix}0&-1&1&-3&3&0&-1&1\\3&1&1&-1&-1&-1&-2&-2\end{bmatrix}"></div>
+  <div class="abs axis" data-step="2" style="left:1180px;top:640px">One column per vertex</div>
+
+  <aside class="notes">
+    Say: In a game, every character, car or spaceship is a mesh: a shape built out of triangles.
+    Say: This ship is seven triangles.
+    (point along a couple of the edges)
+    Understand it: A polygon mesh is a set of vertices, edges and faces that defines a 3D object's shape; most game meshes use triangles because three points always lie in one flat plane (Wikipedia, "Polygon mesh"; Adobe, "3D Polygon Modeling").
+  </aside>
+  <aside class="notes" data-step="1">
+    Say: The corners are called vertices. Each one is just a point with coordinates, like the nose at (0, 3).
+    Say: My ship has 8 so we can actually read them. A real 3D character has thousands, each with x, y and z.
+    Understand it: The triangles share corners, so 7 triangles need only 8 vertices. Games store each vertex once and list triangles as triples of vertex numbers.
+  </aside>
+  <aside class="notes" data-step="2">
+    Say: Write each vertex as a column and you get one 2 by 8 matrix. That matrix is the ship.
+    Say: Top row is the x's, bottom row is the y's. Move the ship, and you're really changing this matrix.
+    (let the numbers land before you talk)
+    Next: so what does a game actually do to that matrix? Here's what I found.
+    Understand it: Column order follows the vertices nose, left and right shoulder, left and right wingtip, centre, left and right tail. In 3D the matrix would be 3 by n (or 4 by n with a row of 1s, for translation).
+  </aside>
+</section>
+<script>
+(function () {
+  var F = Fig, C = F.C, sl = document.getElementById("mesh"), cv = sl.querySelector("canvas");
+  var mat = document.getElementById("meshMat"), stage = document.getElementById("stage");
+  var pl = F.plane(560, 570, 118);
+  // Coordinate labels beside the outer corners: [key, dx, dy, align].
+  var LABELS = [["nose", 22, -26, "left"], ["wL", -14, 34, "right"], ["wR", 14, 34, "left"],
+                ["tL", -18, 30, "right"], ["tR", 18, 30, "left"]];
+  var coord = function (k) { return "(" + F.num(F.MESH_V[k][0]) + ", " + F.num(F.MESH_V[k][1]) + ")"; };
+
+  // Where each matrix entry sits on stage: cols[i] = [[x, y] of row 1, [x, y] of row 2] and the column element.
+  function matrixCells() {
+    var cols = mat.querySelectorAll(".mtable > .col-align-c"), b = stage.getBoundingClientRect(), k = b.width / 1920 || 1;
+    var out = [];
+    cols.forEach(function (col) {
+      var rows = [];
+      col.querySelectorAll(".vlist > span").forEach(function (r) {
+        var m = r.querySelector(":scope > .mord"); if (!m) return;
+        var q = m.getBoundingClientRect();
+        rows.push([(q.left + q.width / 2 - b.left) / k, (q.top + q.height / 2 - b.top) / k]);
+      });
+      out.push({ el: col, rows: rows });
+    });
+    return out;
+  }
+
+  Talk.beats("mesh", {
+    base: { v: 0, f: 0 },
+    beats: [{}, { v: 1 }, { f: 1 }],
+    duration: 1300,
+    draw: function (p) {
+      var g = F.begin(cv), at = function (k) { return pl.at.apply(null, F.MESH_V[k]); };
+      // The game grid with ticks.
+      F.grid(g, pl, -4, 4, -3, 4, { color: C.grid, width: 1.5, axes: true });
+      // Tick labels along the bottom and left edges, clear of the ship.
+      for (var i = -4; i <= 4; i++) { var b = pl.at(i, -3); F.text(g, F.num(i), b[0], b[1] + 30, { size: 26, color: C.dim }); }
+      for (var j = -3; j <= 4; j++) { var l = pl.at(-4, j); F.text(g, F.num(j), l[0] - 16, l[1], { size: 26, color: C.dim, align: "right" }); }
+      // The mesh: 7 teal triangles.
+      F.MESH_T.forEach(function (t) {
+        F.poly(g, t.map(at), { fill: "rgba(134,216,202,.12)", stroke: C.teal, width: 3 });
+      });
+      // Step 1: the corners light up gold, a few with their coordinates.
+      var v = F.ramp(p.v);
+      F.MESH_KEYS.forEach(function (k) { var q = at(k); F.dot(g, q[0], q[1], 5 + 5 * v, v > 0 ? C.gold : C.teal); });
+      F.alpha(g, F.ramp(p.v, .3, 1) * (1 - F.ramp(p.f, 0, .2)), function () {
+        LABELS.forEach(function (L) {
+          var q = at(L[0]);
+          F.text(g, coord(L[0]), q[0] + L[1], q[1] + L[2], { size: 30, color: C.gold, align: L[3] });
+        });
+      });
+      // Step 2: each corner's x and y fly to its column of the matrix.
+      var cells = p.f > 0 ? matrixCells() : [];
+      F.MESH_KEYS.forEach(function (k, i) {
+        var cell = cells[i];
+        if (!cell) return;
+        var a = .04 + i * .065, u = F.ramp(p.f, a, a + .44);
+        cell.el.style.opacity = F.ramp(u, .75, 1);
+        if (u <= 0 || u >= 1) return;
+        var q = at(k), fade = 1 - F.ramp(u, .8, 1);
+        [0, 1].forEach(function (r) {
+          var s = [q[0] + (r ? 18 : -18), q[1] - 30];
+          var e = cell.rows[r] || s, c = [e[0] - 120, e[1] - 230];   // come down into the column from above
+          var w = 1 - u, x = w * w * s[0] + 2 * w * u * c[0] + u * u * e[0], y = w * w * s[1] + 2 * w * u * c[1] + u * u * e[1];
+          F.alpha(g, fade, function () {
+            F.text(g, F.num(F.MESH_V[k][r]), x, y, { size: F.mix(30, 40, u), color: C.gold, weight: 500 });
+          });
+        });
+      });
+      if (p.f <= 0) mat.querySelectorAll(".mtable > .col-align-c").forEach(function (c) { c.style.opacity = 0; });
+    }
+  });
+})();
+</script>

@@ -1,0 +1,138 @@
+<section class="slide" id="demo" data-name="Worked example" data-module="Mathematical demonstration" data-minutes="0.9">
+  <canvas class="fig" width="3840" height="2160" aria-hidden="true"></canvas>
+  <div class="tag">Demonstration</div>
+
+  <!-- step 0: the ship as a matrix -->
+  <div class="abs" data-exit="1" style="left:1150px;top:250px">
+    <div class="eq" data-tex="\cool{P}=\begin{bmatrix}0&-1&1\\2&-1&-1\end{bmatrix}"></div>
+    <div class="axis" style="margin-top:18px">rows: x, y · columns: corners A B C</div>
+  </div>
+
+  <!-- step 1: turn, R P -->
+  <div class="abs" data-step="1" data-exit="2" style="left:1150px;top:170px">
+    <div class="axis">Turn 90° left</div>
+    <div class="eq e40" style="margin-top:6px" data-tex="R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}"></div>
+  </div>
+  <div class="abs" data-step="1" data-exit="2" style="left:1150px;top:430px">
+    <div class="eq e36" data-tex="R\,\warm{A}=\begin{bmatrix}0\cdot0+(-1)\cdot2\\1\cdot0+0\cdot2\end{bmatrix}=\begin{bmatrix}-2\\0\end{bmatrix}"></div>
+  </div>
+  <div class="abs" data-step="1" data-exit="2" style="left:1150px;top:660px">
+    <div class="eq e40" id="dmRP"></div>
+  </div>
+
+  <!-- step 2: power-up, combine first -->
+  <div class="abs" data-step="2" data-exit="3" style="left:1150px;top:170px">
+    <div class="axis">Power-up: double size</div>
+    <div class="eq e40" style="margin-top:6px" data-tex="S=2I=\begin{bmatrix}2&0\\0&2\end{bmatrix}"></div>
+  </div>
+  <div class="abs" data-step="2" data-exit="3" style="left:1150px;top:430px">
+    <div class="eq e40" data-tex="M=SR=\begin{bmatrix}0&-2\\2&0\end{bmatrix}"></div>
+  </div>
+  <div class="abs" data-step="2" data-exit="3" style="left:1150px;top:660px">
+    <div class="eq e40" id="dmMP"></div>
+  </div>
+
+  <!-- step 3: move, matrix addition -->
+  <div class="abs" data-step="3" style="left:1150px;top:170px">
+    <div class="axis">Move to (5, 2)</div>
+    <div class="eq e40" style="margin-top:6px" data-tex="T=\begin{bmatrix}5&5&5\\2&2&2\end{bmatrix}"></div>
+  </div>
+  <div class="abs" data-step="3" style="left:1150px;top:430px">
+    <div class="eq e40" id="dmF"></div>
+  </div>
+
+  <aside class="notes">
+    Say: Now my own example. Here's a ship with three corners, stored as the matrix P.
+    Say: Top row is x, bottom row is y, and each column is one corner: A is the nose, B the left wing, C the right wing.
+    (point at each gold corner, then its column)
+    Understand it: Storing all the corners as columns of one matrix means one multiplication moves every corner at once.
+  </aside>
+  <aside class="notes" data-step="1">
+    Say: The player presses left, so the ship turns 90°. That's R from the last slide. Operation one: matrix multiplication.
+    Say: For the nose, row times column: 0 times 0 plus −1 times 2 is −2, and 1 times 0 plus 0 times 2 is 0. So A goes to (−2, 0).
+    Say: Do the same for B and C, put the answers side by side, and that's RP. The nose points left now.
+    (point at the ghost, then the turned ship)
+  </aside>
+  <aside class="notes" data-step="2">
+    Say: Now it grabs a power-up that doubles its size. That's S, just 2 on the diagonal.
+    Say: Instead of turning and then growing every corner, I multiply S times R first, and get one matrix M that does both.
+    Say: M times P gives (−4, 0), (2, −2), (2, 2), which is exactly 2 times RP. Same answer, one step. Real games do this.
+    Understand it: Matrix multiplication is associative, S(RP) = (SR)P, so the combined M is always the same as doing R then S.
+  </aside>
+  <aside class="notes" data-step="3">
+    Say: Last, the ship flies to its spot in the world, (5, 2). Operation two: matrix addition, add 5 to every x and 2 to every y.
+    Say: T repeats the same column because every corner moves the same amount.
+    Say: So the game draws the ship through (1, 2), (7, 0) and (7, 4): facing left, twice as big, in the right place.
+    Understand it: Translation isn't a 2×2 matrix multiplication (it moves the origin), which is why it's an addition here; games fold it in with 3×3 "homogeneous" matrices.
+    Next: but how do we know that answer is right? let's check it.
+  </aside>
+</section>
+<script>
+(function () {
+  var F = Fig, C = F.C, sl = document.getElementById("demo"), cv = sl.querySelector("canvas");
+  var elRP = document.getElementById("dmRP"), elMP = document.getElementById("dmMP"), elF = document.getElementById("dmF");
+  var NAMES = ["A", "B", "C"];
+  // Corners of the ship for turn a, power-up b, move c (each 0..1).
+  function corners(a, b, c) {
+    var m = F.M2.rot(a * Math.PI / 2), k = 1 + b, t = [5 * c, 2 * c];
+    return F.P.map(function (q) { var r = F.M2.apply(m, q); return [k * r[0] + t[0], k * r[1] + t[1]]; });
+  }
+  // Stack of text lines placed beside a point (px), pushed out along screen direction (ux, uy) so it never covers the point.
+  function place(g, x, y, ux, uy, lines, gap) {
+    var L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
+    var w = 0, h = 0;
+    lines.forEach(function (l) { g.font = (l.weight || 400) + " " + l.size + "px " + F.FONT; l.w = g.measureText(l.s).width; w = Math.max(w, l.w); h += l.size * 1.15; });
+    var r = (gap || 22) + Math.abs(ux) * w / 2 + Math.abs(uy) * h / 2, cx = x + ux * r, y0 = y + uy * r - h / 2;
+    lines.forEach(function (l) { F.alpha(g, l.a == null ? 1 : l.a, function () { F.text(g, l.s, cx, y0 + l.size * .575, l); }); y0 += l.size * 1.15; });
+  }
+  var STATES = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [1, 1, 1]];
+  function mat(Q, dp) { return F.bmatrix([Q.map(function (q) { return q[0]; }), Q.map(function (q) { return q[1]; })], dp); }
+  function ship(g, pl, Q, o) {
+    var pts = Q.map(function (q) { return pl.at(q[0], q[1]); });
+    F.poly(g, pts, { fill: o.fill, stroke: C.teal, width: o.width || 4, dash: o.dash });
+    return pts;
+  }
+  Talk.beats("demo", {
+    base: { a: 0, b: 0, c: 0 },
+    beats: [{}, { a: 1 }, { b: 1 }, { c: 1 }],
+    duration: 1500,
+    draw: function (p, info) {
+      var g = F.begin(cv), pl = F.plane(476, 610, 72);
+      F.grid(g, pl, -5.5, 8.5, -3.5, 5.5, { color: C.grid, width: 1.5, axes: true, axisColor: C.rule });
+      for (var i = -5; i <= 8; i++) { var tx = pl.at(i, -3.5); F.text(g, F.num(i), tx[0], tx[1] + 30, { size: 26, color: C.dim }); }
+      for (var j = -3; j <= 5; j++) { var ty = pl.at(-5.5, j); F.text(g, F.num(j), ty[0] - 16, ty[1], { size: 26, color: C.dim, align: "right" }); }
+
+      var Q = corners(p.a, p.b, p.c);
+      // The previous state, ghosted.
+      if (info.step > 0) {
+        var s = STATES[info.step - 1], G = corners(s[0], s[1], s[2]);
+        F.alpha(g, 0.35, function () {
+          var gp = ship(g, pl, G, { width: 2.5, dash: [8, 10] });
+          gp.forEach(function (q) { F.dot(g, q[0], q[1], 6, C.gold); });
+        });
+        // The move T: the whole ship shifts by (5, 2).
+        if (info.step === 3) F.alpha(g, F.ramp(p.c, 0, .3) * 0.8, function () {
+          var a = pl.at(0, 0), b = pl.at(5 * p.c, 2 * p.c);
+          F.line(g, a[0], a[1], b[0], b[1], C.muted, 2.5, [8, 10]);
+          if (p.c > .05) F.arrow(g, b[0] - (b[0] - a[0]) * .01, b[1] - (b[1] - a[1]) * .01, b[0], b[1], C.muted, 2.5, 18);
+        });
+      }
+      // The ship now.
+      var pts = ship(g, pl, Q, { fill: "rgba(134,216,202,.14)" });
+      var cx = (Q[0][0] + Q[1][0] + Q[2][0]) / 3, cy = (Q[0][1] + Q[1][1] + Q[2][1]) / 3;
+      var showXY = F.ramp(p.c, .6, 1);
+      pts.forEach(function (q, i) {
+        F.dot(g, q[0], q[1], 10, C.gold);
+        var lines = [{ s: NAMES[i], size: 34, weight: 600, color: C.gold }];
+        if (showXY > 0) lines.push({ s: "(" + F.num(Q[i][0], 1) + ", " + F.num(Q[i][1], 1) + ")", size: 28, color: C.gold, a: showXY });
+        place(g, q[0], q[1], Q[i][0] - cx, -(Q[i][1] - cy), lines, 16);
+      });
+
+      // Right column, live: each matrix follows its own move and settles on integers.
+      F.tex(elRP, "RP=\\warm{" + mat(corners(p.a, 0, 0), 1) + "}");
+      F.tex(elMP, "MP=\\warm{" + mat(corners(p.a, p.b, 0), 1) + "}=2\\,RP\\;\\warm{\\checkmark}");
+      F.tex(elF, "MP+T=\\warm{" + mat(corners(p.a, p.b, p.c), 1) + "}");
+    }
+  });
+})();
+</script>

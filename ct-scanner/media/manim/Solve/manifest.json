@@ -1,0 +1,56 @@
+{
+  "scene": "Solve",
+  "source": "../../scenes/solve.py",
+  "manim_version": "0.22.1",
+  "width": 1100,
+  "height": 760,
+  "fps": 30,
+  "region": [
+    1100,
+    760
+  ],
+  "sections": [
+    {
+      "name": "b, c and d in terms of a",
+      "src": "s00.mp4",
+      "duration": 2.0
+    },
+    {
+      "name": "substitute into c + d = 4",
+      "src": "s01.mp4",
+      "duration": 2.9
+    },
+    {
+      "name": "solve for a",
+      "src": "s02.mp4",
+      "duration": 2.9
+    },
+    {
+      "name": "put a = 1 back",
+      "src": "s03.mp4",
+      "duration": 2.7
+    }
+  ],
+  "states": [
+    {
+      "still": "state00.png",
+      "label": "Before: b, c and d in terms of a"
+    },
+    {
+      "still": "state01.png",
+      "label": "b, c and d in terms of a"
+    },
+    {
+      "still": "state02.png",
+      "label": "substitute into c + d = 4"
+    },
+    {
+      "still": "state03.png",
+      "label": "solve for a"
+    },
+    {
+      "still": "state04.png",
+      "label": "put a = 1 back"
+    }
+  ]
+}

@@ -21,6 +21,7 @@ The site is public but not indexed (`robots.txt` plus a `noindex` meta tag on ev
 ## House style (Raj's preferences)
 
 - Dark charcoal ground, lower case, casual human voice, no slide titles.
+- No title slide. Open on an icebreaker: a picture, object, clip or question from the topic that the explanation then uses, so the room reacts before any words. The talk's name goes in the browser tab and the presenter says it. (`matrices-in-games` still opens on a title cover copied from its reference deck; it should be changed to follow this rule.)
 - Few words on stage. A label is a few words (a value with its unit, a name, a short phrase). At most one short earned takeaway per sequence. Context, asides, jokes and citations go in the speaker notes. Extra on-screen sentences read as AI-written and cluttered.
 - No boxes: no callout cards, panels, speech bubbles or boxed pop-ups. A label is plain text right beside what it describes, in that thing's colour, so the reference is implicit. It can spring in on its advance.
 - Text and equations arrive with a plain fade, not a line-by-line write-on sweep (Raj finds that overdone). Use a different transition only where it carries meaning: a figure that stays put across slides, a value that flies to where it is used, a bar that grows, a figure that tweens between states.

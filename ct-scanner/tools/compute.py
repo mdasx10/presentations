@@ -5,6 +5,7 @@ The real slice: pydicom's CT_small.dcm (NEMA WG04 sample CT1_UNC, downsized to
 128x128 by pydicom), converted to attenuation relative to water, then its
 parallel-beam sinogram (scikit-image radon) and SART reconstructions
 (scikit-image iradon_sart, an algebraic method that solves A x = p iteratively).
+Also saves the 180-angle reconstruction after one round (round1.png).
 Writes media/ct/*.png and media/ct/data.js.
 """
 import json, os
@@ -64,23 +65,26 @@ theta = np.arange(180.0)
 sino = radon(mu, theta=theta, circle=False)               # (detectors, angles)
 save((np.clip(sino / sino.max(), 0, 1) * 255).astype(np.uint8), "sinogram.png")
 
-recon = {}
+recon, rounds = {}, []
 for k, iters in ((4, 8), (180, 3)):
     th = np.linspace(0, 180, k, endpoint=False)
     s = radon(mu, theta=th, circle=False)
     r = None
-    for _ in range(iters):
-        r = iradon_sart(s, theta=th, image=r)
-    # radon(circle=False) pads the image; crop back to the original frame
-    off = (r.shape[0] - n) // 2
-    r = r[off:off + n, off:off + n]
-    recon[k] = r
-    save(window(r), f"recon{k}.png")
-    err = np.abs(r - mu).mean() / mu.mean()
-    print(f"{k} angles, {iters} SART sweeps: mean error {err:.1%} of mean attenuation")
+    for it in range(1, iters + 1):
+        r = iradon_sart(s, theta=th, image=r)          # one round: guess -> compare its sums -> correct
+        off = (r.shape[0] - n) // 2                      # radon(circle=False) pads the image; crop back
+        rc = r[off:off + n, off:off + n]
+        err = float(np.abs(rc - mu).mean() / mu.mean())
+        print(f"{k} angles, after {it} SART round(s): mean error {err:.1%} of mean attenuation")
+        if k == 180:
+            rounds.append(dict(rounds=it, err=round(err, 3)))
+            if it == 1:
+                save(window(rc), "round1.png")
+    recon[k] = rc
+    save(window(rc), f"recon{k}.png")
 
 big = dict(pixels=n * n, side=n, angles=len(theta), detectors=sino.shape[0], sums=int(sino.size),
-           spacing_mm=float(ds.PixelSpacing[0]), thickness_mm=float(ds.SliceThickness), maker=str(ds.Manufacturer))
+           rounds=rounds, spacing_mm=float(ds.PixelSpacing[0]), thickness_mm=float(ds.SliceThickness), maker=str(ds.Manufacturer))
 print("slice:", big)
 with open(os.path.join(OUT, "data.js"), "w") as f:
     f.write("// written by tools/compute.py\nwindow.CT = " + json.dumps(dict(small=small, big=big)) + ";\n")

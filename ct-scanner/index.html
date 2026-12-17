@@ -27,7 +27,7 @@
 <div id="stage">
 
   <!-- 1. Icebreaker: a real CT slice that looks like a face. -->
-  <section class="slide" id="face" data-name="Who's this?" data-module="The puzzle" data-minutes="0.35">
+  <section class="slide" id="face" data-name="Who's this?" data-module="The puzzle" data-minutes="0.3">
     <img class="ct" src="media/ct/slice.png" alt="A CT slice through a spine" style="left:200px;top:156px;width:768px;height:768px">
     <canvas class="fig" width="3840" height="2160" aria-label="A scanner ring with an X-ray tube and detectors turning around the slice"></canvas>
     <p class="label ink abs" data-step="1" style="left:1120px;top:430px;margin:0">a slice through someone's spine</p>
@@ -41,7 +41,7 @@ Understand it: the ring (the gantry) holds an X-ray tube and an arc of detectors
   </section>
 
   <!-- 2. One beam gives one number: a sum. -->
-  <section class="slide" id="beam" data-name="One beam, one sum" data-minutes="0.5">
+  <section class="slide" id="beam" data-name="One beam, one sum" data-minutes="0.45">
     <canvas class="fig" width="3840" height="2160" aria-label="An X-ray beam crossing four squares of tissue to a detector"></canvas>
     <div class="eq mid abs" data-step="1" style="left:520px;top:720px" data-tex="\rose{-\ln\frac{I}{I_0}} = \cool{\mu_1 + \mu_2 + \mu_3 + \mu_4}"></div>
     <p class="small abs" data-step="1" style="left:520px;top:850px;margin:0">I₀ sent in, I came out · μ: how strongly each square absorbs</p>
@@ -53,7 +53,7 @@ Next: so let's give it more beams, on the smallest patient possible.</aside>
   </section>
 
   <!-- 3. The 2x2 patient as a matrix, and four beams. -->
-  <section class="slide" id="patient" data-name="The 2×2 patient" data-module="Solving it by hand" data-minutes="0.55">
+  <section class="slide" id="patient" data-name="The 2×2 patient" data-module="Solving it by hand" data-minutes="0.5">
     <canvas class="fig" width="3840" height="2160" aria-label="A 2 by 2 grid of unknown pixels a b c d with beams along rows and columns"></canvas>
     <div class="eq abs" style="left:1180px;top:330px" data-tex="X = \begin{bmatrix} \cool{a} & \cool{b} \\ \cool{c} & \cool{d} \end{bmatrix}"></div>
     <p class="label abs" style="left:1180px;top:560px;margin:0">row, column: where in the slice</p>
@@ -66,7 +66,7 @@ Understand it: these are made-up values chosen so the arithmetic stays small; th
   </section>
 
   <!-- 4. A0 x = p, and one row of the product worked out. -->
-  <section class="slide" id="system" data-name="Ax = p" data-minutes="0.55">
+  <section class="slide" id="system" data-name="Ax = p" data-minutes="0.5">
     <canvas class="fig" width="3840" height="2160" aria-label="The beam matrix A0 times the pixel vector x equals the readings p"></canvas>
     <div class="eq mid abs" data-step="1" style="left:330px;top:820px" data-tex="1\cdot\cool{a} + 1\cdot\cool{b} + 0\cdot\cool{c} + 0\cdot\cool{d} = \rose{2}"></div>
     <p class="body abs warm-label" data-step="2" style="left:1320px;top:420px;margin:0;line-height:1.3">4 equations<br>4 unknowns</p>
@@ -80,22 +80,18 @@ Next: here's why not.</aside>
   <!-- 5. Two patients, same readings: det = 0. A diagonal beam fixes it. -->
   <section class="slide" id="twins" data-name="Same readings, different patients" data-minutes="0.65">
     <canvas class="fig" width="3840" height="2160" aria-label="Two different 2 by 2 patients with identical row and column readings"></canvas>
-    <div class="eq abs" data-step="2" data-dim-at="4" style="left:1480px;top:370px" data-tex="\det(\violet{A_0}) = \warm{0}"></div>
-    <p class="label abs" data-step="2" data-dim-at="4" style="left:1480px;top:460px;margin:0">no single answer</p>
-    <div class="eq abs" data-step="4" style="left:1480px;top:600px" data-tex="\det(\violet{A}) = \warm{2}"></div>
-    <p class="label abs warm-label" data-step="4" style="left:1480px;top:690px;margin:0">exactly one patient fits</p>
     <aside class="notes">Say: here's a patient that fits those readings: rows 2 and 4, columns 2 and 4. Check it.</aside>
     <aside class="notes" data-step="1">Say: and here's a completely different one. Same four readings. The scanner can't tell them apart.</aside>
-    <aside class="notes" data-step="2">Say: the determinant says the same thing: it's zero, so A-zero has no inverse and there's no single answer.
+    <aside class="notes" data-step="2">Say: here's A-zero again, the matrix from the last slide. Its determinant is zero, so it has no inverse and there's no single answer.
 Understand it: det = 0 means some pattern is invisible to the beams. Here it's (+1, −1, −1, +1): add it to any patient and every row and column sum stays the same. That's operation two: the determinant.</aside>
-    <aside class="notes" data-step="3">Say: so the scanner turns. Swap one beam for a diagonal one. The scanner measures 4 along the diagonal. The first candidate would give 2, the second 6. Neither of them is our patient.</aside>
-    <aside class="notes" data-step="4">Say: with the diagonal beam the determinant is 2, not zero. Now exactly one patient fits.
+    <aside class="notes" data-step="3">Say: so the scanner turns. Swap the column-2 beam for a diagonal one. Watch the matrix: only its last row changes, to 1 0 0 1, because the diagonal crosses a and d. We call the new matrix A. The scanner measures 4 along the diagonal; the first candidate would give 2, the second 6. Neither of them is our patient.</aside>
+    <aside class="notes" data-step="4">Say: and A's determinant is 2, not zero. Now exactly one patient fits.
 Next: let's find it.
 Understand it: this is why a real scanner spins all the way round: beams from more angles rule out every invisible pattern. A is A-zero with its last row (column 2) replaced by (1, 0, 0, 1), the diagonal through a and d. A real diagonal path is √2 longer per pixel; the scanner knows the geometry and divides it out.</aside>
   </section>
 
   <!-- 6. Elimination by hand (Manim), then the answer lights up. -->
-  <section class="slide" id="solve" data-name="Solving by elimination" data-minutes="0.75">
+  <section class="slide" id="solve" data-name="Solving by elimination" data-minutes="0.65">
     <canvas class="fig" width="3840" height="2160" aria-label="The 2 by 2 patient, filled in once solved"></canvas>
     <figure class="manim-clip" data-manim-clip="Solve" data-steps-from="1" style="left:120px;top:170px;width:1100px;height:760px"></figure>
     <aside class="notes">Say: the four beams as equations: top row, bottom row, first column, diagonal.</aside>
@@ -109,7 +105,7 @@ Understand it: elimination by substitution. Check by plugging back in: a+b = 2, 
   </section>
 
   <!-- 7. The same steps, packaged as an inverse matrix. -->
-  <section class="slide" id="inverse" data-name="x = A⁻¹p" data-minutes="0.45">
+  <section class="slide" id="inverse" data-name="x = A⁻¹p" data-minutes="0.4">
     <div class="row">
       <div class="eq" data-tex="\cool{x} = \violet{A^{-1}}\,\rose{p} = \tfrac{1}{2}\violet{\begin{bmatrix} 0 & -1 & 1 & 1 \\ 2 & 1 & -1 & -1 \\ 0 & 1 & 1 & -1 \\ 0 & 1 & -1 & 1 \end{bmatrix}}\rose{\begin{bmatrix} 2 \\ 4 \\ 2 \\ 4 \end{bmatrix}}"></div>
       <div class="eq" data-step="2" data-tex="= \warm{\begin{bmatrix} 1 \\ 1 \\ 1 \\ 3 \end{bmatrix}}"></div>
@@ -124,7 +120,7 @@ Understand it: I found A⁻¹ by solving a+b = p₁, c+d = p₂, a+c = p₃, a+d
   </section>
 
   <!-- 8. Scale up: the real slice, its sinogram, and reconstructions. -->
-  <section class="slide" id="scale" data-name="A real scan" data-module="A real scanner" data-minutes="0.8">
+  <section class="slide" id="scale" data-name="A real scan" data-module="A real scanner" data-minutes="0.7">
     <canvas class="fig" width="3840" height="2160" aria-label="The CT slice with rotating beams, its sinogram filling in, then reconstructions"></canvas>
     <p class="label abs" data-step="3" style="left:160px;top:930px;margin:0"><span class="cool"><span data-ct="big.pixels"></span> unknown pixels</span></p>
     <aside class="notes">Say: back to our slice. A real scanner does exactly this, just bigger: thin beams straight through the body.</aside>
@@ -132,11 +128,28 @@ Understand it: I found A⁻¹ by solving a+b = p₁, c+d = p₂, a+c = p₃, a+d
 Understand it: computed by me from the real slice with scikit-image's radon transform: 180 angles, one degree apart, 182 parallel beams each. It's called a sinogram because each point in the body traces a sine wave. Real scanners use fan beams and many more, but it's the same kind of measurement.</aside>
     <aside class="notes" data-step="2">Say: now solve A x = p, with only four angles. Blurry: just like our twins, lots of patients fit four angles.</aside>
     <aside class="notes" data-step="3">Say: with all 180 angles, there's our face back. Sixteen thousand unknowns, thirty-two thousand equations: same idea as our 2 by 2, just way bigger.
-Next: so what did I learn?
+Next: but that system isn't square. How do you solve it?
 Understand it: A here is 32,760 × 16,384 and almost all zeros (each beam crosses about 128 of the 16,384 pixels), so nobody computes its inverse. It's solved iteratively: guess, compare the guess's sums with the measured ones, correct, repeat. I used SART (scikit-image's iradon_sart), a version of the algebraic reconstruction technique from 1970; 3 rounds give a mean error of 1.6%. Many scanners use a related fast formula, filtered back projection, and modern ones increasingly go back to iterative solving because it allows lower doses.</aside>
   </section>
 
-  <!-- 9. Takeaway; the presenter's own reflection goes in the notes. -->
+  <!-- 9. Real scans give a tall matrix: least squares, solved by guess-and-correct. -->
+  <section class="slide" id="tall" data-name="A tall matrix" data-minutes="0.45">
+    <canvas class="fig" width="3840" height="2160" aria-label="The tall matrix A becomes the square matrix A-transpose A; then the slice after successive rounds of guess and correct"></canvas>
+    <p class="label ink abs" style="left:1100px;top:240px;margin:0">more equations than unknowns</p>
+    <p class="label abs" style="left:1100px;top:292px;margin:0">so no determinant, no inverse</p>
+    <div class="eq abs" data-step="1" style="left:1100px;top:390px" data-tex="\violet{A^{T}\!A}\,\cool{x} = \violet{A^{T}}\rose{p}"></div>
+    <p class="label abs" data-step="1" style="left:1100px;top:490px;margin:0">multiply by the transpose: square again, one best fit</p>
+    <p class="label ink abs" data-step="2" style="left:1100px;top:610px;margin:0">in practice: guess, compare the sums, fix, repeat</p>
+    <aside class="notes">Say: one catch. A real scan gives more equations than unknowns: 32,760 readings for 16,384 pixels. So A is tall, not square, and a tall matrix has no determinant and no inverse.
+Understand it: with perfect readings the extra equations all agree; real detectors are noisy, so they disagree slightly and no x fits every one exactly. Small version: add the other diagonal beam to the 2×2 and you get 6 equations for 4 pixels.</aside>
+    <aside class="notes" data-step="1">Say: the fix: multiply both sides by the transpose of A. A-transpose-A is square, 16,384 by 16,384, so we're back to a square system, and its answer is the best fit: the picture whose sums come closest to all the readings. That's called least squares.
+Understand it: the transpose swaps rows and columns, so Aᵀ is 16,384 × 32,760 and AᵀA is 16,384 × 16,384. Its solution minimises the total squared miss, Σ(Ax − p)². In the 6-beam 2×2, AᵀA has 3 on the diagonal and 1 everywhere else (every pixel is crossed by 3 beams, every pair shares 1), det(AᵀA) = 48, and solving gives 1, 1, 1, 3 again.</aside>
+    <aside class="notes" data-step="2">Say: even that is far too big to eliminate by hand, or even to store, so the computer guesses. Start blank, work out what the guess's beam sums would be, compare with the real readings, nudge every pixel to shrink the difference, and go again. One round gets within a few percent; three rounds, under two.
+Next: so what did I learn?
+Understand it: this is SART, the simultaneous algebraic reconstruction technique (Andersen and Kak, 1984), a refinement of Kaczmarz's 1937 method for solving big linear systems one equation at a time. It heads towards the best fit without ever forming A⁻¹ or even AᵀA. The error is the mean difference from the original slice, computed in tools/compute.py.</aside>
+  </section>
+
+  <!-- 10. Takeaway; the presenter's own reflection goes in the notes. -->
   <section class="slide" id="end" data-name="Takeaway" data-minutes="0.3">
     <img class="ct" src="media/ct/recon180.png" alt="The slice, rebuilt from its sums" style="left:200px;top:156px;width:768px;height:768px">
     <p class="small abs" style="left:200px;top:940px;margin:0">rebuilt from its sums</p>
@@ -152,11 +165,13 @@ Understand it: if asked "why not just use more beams at the same angle?": parall
     <div class="references">
       <p>CT slice: NEMA DICOM sample image CT1_UNC (GE Medical Systems, 5 mm slice), distributed with pydicom as CT_small.dcm, downsized to 128 × 128 by pydicom. Shown in a soft-tissue window (−160 to 240 HU).</p>
       <p>Scanner ring, beams and grids: schematic drawings by the author.</p>
-      <p>Computed visuals: the 2 × 2 patient is invented for this talk. The sinogram (radon, 180 angles) and the reconstructions (iradon_sart, from 4 and 180 angles) were computed by the author from the slice above with scikit-image; numbers and images from tools/compute.py.</p>
+      <p>Computed visuals: the 2 × 2 patient is invented for this talk. The sinogram (radon, 180 angles) and the reconstructions (iradon_sart, from 4 and 180 angles, and after 1 and 3 rounds) were computed by the author from the slice above with scikit-image; numbers and images from tools/compute.py.</p>
       <p>Elimination animation: computed and rendered by the author with Manim Community v0.22.1 (scenes/solve.py).</p>
       <p>Hounsfield, G. N. (1973). Computerized transverse axial scanning (tomography): Part 1. Description of system. British Journal of Radiology 46, 1016–1022.</p>
       <p>Cormack, A. M. (1963). Representation of a function by its line integrals, with some radiological applications. Journal of Applied Physics 34, 2722–2727.</p>
       <p>Gordon, R., Bender, R. &amp; Herman, G. T. (1970). Algebraic reconstruction techniques (ART) for three-dimensional electron microscopy and X-ray photography. Journal of Theoretical Biology 29, 471–481.</p>
+      <p>Andersen, A. H. &amp; Kak, A. C. (1984). Simultaneous algebraic reconstruction technique (SART): a superior implementation of the ART algorithm. Ultrasonic Imaging 6, 81–94.</p>
+      <p>Kaczmarz, S. (1937). Angenäherte Auflösung von Systemen linearer Gleichungen. Bulletin International de l'Académie Polonaise des Sciences et des Lettres A 35, 355–357.</p>
       <p>Kak, A. C. &amp; Slaney, M. (1988). Principles of Computerized Tomographic Imaging. IEEE Press; SIAM reprint 2001.</p>
       <p>The Nobel Prize in Physiology or Medicine 1979: Allan M. Cormack and Godfrey N. Hounsfield. nobelprize.org.</p>
       <p>Set in Fira Sans (SIL Open Font License). Equations typeset with KaTeX (MIT).</p>
@@ -173,6 +188,8 @@ Understand it: if asked "why not just use more beams at the same angle?": parall
     el.textContent = Number(v).toLocaleString("en-US");
   });
 
+  var img = {};                                   // images shared by the scale and tall slides
+  var figs = [];                                  // every canvas figure, redrawn once the fonts are in
   function css(n) { return getComputedStyle(document.documentElement).getPropertyValue("--" + n).trim(); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")"; }
@@ -188,6 +205,18 @@ Understand it: if asked "why not just use more beams at the same angle?": parall
     x.textAlign = o.align || "center"; x.textBaseline = "middle";
     if (o.halo) { x.strokeStyle = o.haloColor || css("ground"); x.lineWidth = o.halo; x.strokeText(s, px, py); }
     x.fillText(s, px, py); x.restore();
+  }
+  // text in several colours; a part ["0", color, "sub"] is set as a subscript.
+  // align "center" centres the whole run on px.
+  function runs(x, parts, px, py, o) {
+    var f = function (q) { return (o.weight || 400) + " " + (q[2] === "sub" ? Math.round(o.size * .62) : o.size) + 'px "Fira Sans"'; };
+    x.save(); x.globalAlpha = o.alpha == null ? 1 : o.alpha; x.textBaseline = "middle"; x.textAlign = "left";
+    if (o.align === "center") { var w = 0; parts.forEach(function (q) { x.font = f(q); w += x.measureText(q[0]).width; }); px -= w / 2; }
+    parts.forEach(function (q) {
+      x.font = f(q); x.fillStyle = q[1];
+      x.fillText(q[0], px, py + (q[2] === "sub" ? o.size * .28 : 0)); px += x.measureText(q[0]).width;
+    });
+    x.restore();
   }
   // a beam from (x1,y1) towards (x2,y2), drawn as far as prog (0..1)
   function beam(x, x1, y1, x2, y2, prog, o) {
@@ -223,7 +252,7 @@ Understand it: if asked "why not just use more beams at the same angle?": parall
   }
 
   // ---- 1. the scanner ring turns around the slice
-  Talk.beats("face", {
+  figs.push(Talk.beats("face", {
     base: { ring: 0, rot: 0 },
     beats: [{}, {}, { ring: 1, rot: 1, duration: 2600 }],
     draw: function (p) {
@@ -249,10 +278,10 @@ Understand it: if asked "why not just use more beams at the same angle?": parall
       lab("x-ray tube", th, R + 78, rose);
       lab("detectors", th + Math.PI, R + 90, css("ink"));
     }
-  });
+  }));
 
   // ---- 2. one beam, one sum
-  Talk.beats("beam", {
+  figs.push(Talk.beats("beam", {
     base: { t: 0, swap: 0 },
     beats: [{}, { t: 1, duration: 1700 }, { swap: 1, duration: 1300 }],
     draw: function (p) {
@@ -282,10 +311,10 @@ Understand it: if asked "why not just use more beams at the same angle?": parall
       txt(x, "6", 1380, yb, { size: 86, weight: 600, color: rose, align: "left", alpha: r });
       txt(x, "same reading", 1380, yb + 80, { color: css("warm"), align: "left", alpha: clamp(p.swap * 2 - 1, 0, 1) });
     }
-  });
+  }));
 
   // ---- 3. the 2x2 patient and four beams
-  Talk.beats("patient", {
+  figs.push(Talk.beats("patient", {
     base: { k: 0 },
     beats: [{}, { k: 2, duration: 1800 }, { k: 4, duration: 1800 }],
     draw: function (p) {
@@ -302,10 +331,10 @@ Understand it: if asked "why not just use more beams at the same angle?": parall
       });
       patient(x, x0, y0, c, { labels: ["a", "b", "c", "d"] });
     }
-  });
+  }));
 
   // ---- 4. A0 x = p
-  Talk.beats("system", {
+  figs.push(Talk.beats("system", {
     base: { hi: 0 },
     beats: [{}, { hi: 1 }, { hi: 0 }],
     draw: function (p) {
@@ -326,41 +355,67 @@ Understand it: if asked "why not just use more beams at the same angle?": parall
       bracket(x, 840, T + 4, 930, T + 4 * rh - 4, teal);
       txt(x, "=", 978, T + 2 * rh, { size: 56 });
       bracket(x, 1025, T + 4, 1115, T + 4 * rh - 4, rose);
-      txt(x, "A\u2080", L + 2 * cw, T + 4 * rh + 60, { size: 48, color: violet, weight: 500 });
+      runs(x, [["A", violet], ["0", violet, "sub"]], L + 2 * cw, T + 4 * rh + 60, { size: 48, weight: 500, align: "center" });
       txt(x, "x", 885, T + 4 * rh + 60, { size: 48, color: teal, weight: 500 });
       txt(x, "p", 1070, T + 4 * rh + 60, { size: 48, color: rose, weight: 500 });
       txt(x, "1: that beam crosses that pixel", L + 2 * cw, T + 4 * rh + 125, { size: 30, color: violet });
     }
-  });
+  }));
 
-  // ---- 5. two patients, same readings; then a diagonal beam
-  Talk.beats("twins", {
-    base: { two: 0, d: 0 },
-    beats: [{}, { two: 1 }, {}, { d: 1, duration: 1800 }, {}],
+  // ---- 5. two patients, same readings; then a diagonal beam turns A0 into A
+  figs.push(Talk.beats("twins", {
+    base: { two: 0, mat: 0, d: 0, one: 0 },
+    beats: [{}, { two: 1 }, { mat: 1 }, { d: 1, duration: 1800 }, { one: 1 }],
     draw: function (p) {
-      var x = pen("twins"), c = 150, y0 = 330, X = [300, 1000], dim = 1 - .45 * clamp(p.d * 2 - 1, 0, 1);
+      var x = pen("twins"), c = 150, y0 = 330, X = [180, 760], dim = 1 - .45 * clamp(p.d * 2 - 1, 0, 1);
+      var rose = css("rose"), violet = css("violet"), warm = css("warm"), ink = css("ink");
       S.cands.forEach(function (v, n) {
         var a = n === 0 ? 1 : p.two, x0 = X[n];
         if (a <= 0) return;
         var rows = [v[0] + v[1], v[2] + v[3]], cols = [v[0] + v[2], v[1] + v[3]];
         for (var i = 0; i < 2; i++) {
           beam(x, x0 - 70, y0 + c * (i + .5), x0 + 2 * c + 25, y0 + c * (i + .5), 1, { alpha: .45 * a, width: 4 });
-          txt(x, String(rows[i]), x0 + 2 * c + 70, y0 + c * (i + .5), { size: 50, weight: 600, color: css("rose"), alpha: a });
+          txt(x, String(rows[i]), x0 + 2 * c + 70, y0 + c * (i + .5), { size: 50, weight: 600, color: rose, alpha: a });
           var ca = a * (i === 1 ? 1 - p.d : 1);
           beam(x, x0 + c * (i + .5), y0 - 70, x0 + c * (i + .5), y0 + 2 * c + 25, 1, { alpha: .45 * ca, width: 4 });
-          txt(x, String(cols[i]), x0 + c * (i + .5), y0 + 2 * c + 70, { size: 50, weight: 600, color: css("rose"), alpha: ca });
+          txt(x, String(cols[i]), x0 + c * (i + .5), y0 + 2 * c + 70, { size: 50, weight: 600, color: rose, alpha: ca });
         }
         beam(x, x0 - 60, y0 - 60, x0 + 2 * c + 25, y0 + 2 * c + 25, p.d, { alpha: .9 * a, width: 5 });
-        txt(x, String(S.cand_diag[n]), x0 + 2 * c + 70, y0 + 2 * c + 70, { size: 50, weight: 600, color: css("rose"), alpha: a * clamp((p.d - .9) * 10, 0, 1) });
+        txt(x, String(S.cand_diag[n]), x0 + 2 * c + 70, y0 + 2 * c + 70, { size: 50, weight: 600, color: rose, alpha: a * clamp((p.d - .9) * 10, 0, 1) });
         patient(x, x0, y0, c, { vals: v, max: 4, fill: 1, alpha: a * dim, textAlpha: a });
       });
-      txt(x, "same four readings", 800, 220, { color: css("warm"), alpha: p.two * (1 - p.d) });
-      txt(x, "scanner measured " + S.p[3] + " on the diagonal", 800, 220, { color: css("warm"), alpha: clamp(p.d * 2 - 1, 0, 1) });
+      txt(x, "same four readings", 620, 220, { color: warm, alpha: p.two * (1 - p.d) });
+      txt(x, "scanner measured " + S.p[3] + " on the diagonal", 620, 220, { color: warm, alpha: clamp(p.d * 2 - 1, 0, 1) });
+
+      // the beam matrix: A0, whose last row becomes the diagonal beam's row (= A)
+      var m = p.mat; if (m <= 0) return;
+      var L = 1450, T = 330, cw = 66, rh = 58, px = ["a", "b", "c", "d"], names = ["row 1", "row 2", "col 1"];
+      x.fillStyle = rgba(rose, .16 * p.d * m); x.fillRect(L, T + 3 * rh, 4 * cw, rh);
+      for (var j = 0; j < 4; j++) txt(x, px[j], L + cw * (j + .5), T - 30, { size: 32, color: css("cool"), weight: 500, alpha: m });
+      for (var i = 0; i < 4; i++) {
+        if (i < 3) txt(x, names[i], L - 24, T + rh * (i + .5), { size: 30, color: rose, align: "right", alpha: m });
+        for (j = 0; j < 4; j++) {
+          var cy = T + rh * (i + .5), cx = L + cw * (j + .5);
+          if (i < 3) { txt(x, String(S.A0[i][j]), cx, cy, { size: 40, color: violet, alpha: m * (S.A0[i][j] ? 1 : .55) }); continue; }
+          txt(x, String(S.A0[3][j]), cx, cy, { size: 40, color: violet, alpha: m * (1 - p.d) * (S.A0[3][j] ? 1 : .55) });
+          txt(x, String(S.A[3][j]), cx, cy, { size: 40, weight: 600, color: violet, alpha: m * p.d * (S.A[3][j] ? 1 : .55) });
+        }
+      }
+      txt(x, "col 2", L - 24, T + rh * 3.5, { size: 30, color: rose, align: "right", alpha: m * (1 - p.d) });
+      txt(x, "diag", L - 24, T + rh * 3.5, { size: 30, color: rose, align: "right", alpha: m * p.d });
+      x.save(); x.globalAlpha = m; bracket(x, L - 6, T + 2, L + 4 * cw + 6, T + 4 * rh - 2, violet); x.restore();
+      runs(x, [["A", violet], ["0", violet, "sub"]], L + 2 * cw, T + 4 * rh + 48, { size: 44, weight: 500, align: "center", alpha: m * (1 - p.d) });
+      txt(x, "A", L + 2 * cw, T + 4 * rh + 48, { size: 44, color: violet, weight: 500, alpha: m * p.d });
+      var dy = T + 4 * rh + 125;
+      runs(x, [["det ", ink], ["A", violet], ["0", violet, "sub"], [" = ", ink], [String(S.detA0), warm]], L - 20, dy, { size: 46, alpha: m * (1 - p.d) });
+      txt(x, "no single answer", L - 20, dy + 62, { align: "left", color: css("muted"), alpha: m * (1 - p.d) });
+      runs(x, [["det ", ink], ["A", violet], [" = ", ink], [String(S.detA), warm]], L - 20, dy, { size: 46, alpha: p.one });
+      txt(x, "exactly one patient fits", L - 20, dy + 62, { align: "left", color: warm, alpha: p.one });
     }
-  });
+  }));
 
   // ---- 6. the solved patient
-  Talk.beats("solve", {
+  figs.push(Talk.beats("solve", {
     base: { f: 0 },
     beats: [{}, {}, {}, {}, {}, { f: 1, duration: 1100 }],
     draw: function (p) {
@@ -368,11 +423,47 @@ Understand it: if asked "why not just use more beams at the same angle?": parall
       patient(x, x0, y0, c, { labels: ["a", "b", "c", "d"], vals: S.x, max: 3, fill: p.f });
       txt(x, "dense: bone", x0 + 1.5 * c, y0 + 2 * c + 60, { color: css("warm"), alpha: p.f });
     }
-  });
+  }));
+
+  // ---- 9. a tall matrix, made square; then guess and correct
+  var tall = figs[figs.push(Talk.beats("tall", {
+    base: { ls: 0, it: 0 },
+    beats: [{}, { ls: 1, duration: 1400 }, { it: 1, duration: 1000 }],
+    draw: function (p) {
+      var x = pen("tall"), violet = css("violet"), teal = css("cool"), rose = css("rose"), muted = css("muted"), cy = 500;
+      var h = 560 - 280 * p.ls, fmt = function (v) { return Number(v).toLocaleString("en-US"); }, B = D.big;
+      function block(px, w, hh, color) {
+        x.fillStyle = rgba(color, .18); x.fillRect(px, cy - hh / 2, w, hh);
+        x.strokeStyle = color; x.lineWidth = 3; x.strokeRect(px, cy - hh / 2, w, hh);
+      }
+      function names(px, hh, a, b, da, db, color) {
+        var y = cy + hh / 2 + 45;
+        txt(x, a, px, y, { size: 44, color: color, weight: 500, alpha: 1 - p.ls }); txt(x, b, px, y, { size: 44, color: color, weight: 500, alpha: p.ls });
+        txt(x, da, px, y + 48, { size: 26, color: muted, alpha: 1 - p.ls }); txt(x, db, px, y + 48, { size: 26, color: muted, alpha: p.ls });
+      }
+      block(220, 280, h, violet); block(590, 44, 280, teal); block(720, 44, h, rose);
+      txt(x, "×", 545, cy, { size: 56 }); txt(x, "=", 677, cy, { size: 56 });
+      names(360, h, "A", "AᵀA", fmt(B.sums) + " × " + fmt(B.pixels), fmt(B.pixels) + " × " + fmt(B.pixels), violet);
+      names(612, 280, "x", "x", fmt(B.pixels), fmt(B.pixels), teal);
+      names(742, h, "p", "Aᵀp", fmt(B.sums), fmt(B.pixels), rose);
+      // guess and correct: the 180-angle solve after 0, 1 and 3 rounds
+      if (p.it <= 0) return;
+      var S0 = 190, Y = 680, cols = [1100, 1330, 1560], r = B.rounds;
+      var caps = ["first guess", r[0].rounds + " round: " + (r[0].err * 100).toFixed(1) + "% off",
+                  r[r.length - 1].rounds + " rounds: " + (r[r.length - 1].err * 100).toFixed(1) + "% off"];
+      [null, "round1", "recon180"].forEach(function (k, i) {
+        x.save(); x.globalAlpha = p.it;
+        x.fillStyle = "#000"; x.fillRect(cols[i], Y, S0, S0);
+        if (k && img[k] && img[k].complete && img[k].naturalWidth) x.drawImage(img[k], cols[i], Y, S0, S0);
+        x.strokeStyle = css("rule"); x.lineWidth = 2; x.strokeRect(cols[i], Y, S0, S0);
+        x.restore();
+        txt(x, caps[i], cols[i], Y + S0 + 34, { size: 26, color: muted, align: "left", alpha: p.it });
+      });
+    }
+  })) - 1];
 
   // ---- 8. the real slice: beams turn, sinogram fills, then reconstructions
-  var img = {};
-  var scale = Talk.beats("scale", {
+  var scale = figs[figs.push(Talk.beats("scale", {
     base: { th: 0, rec: 0 },
     beats: [{}, { th: 180, duration: 5200 }, { rec: 1, duration: 1100 }, { rec: 2, duration: 1100 }],
     draw: function (p) {
@@ -406,9 +497,12 @@ Understand it: if asked "why not just use more beams at the same angle?": parall
       txt(x, D.big.sums.toLocaleString("en-US") + " sums", SX, SY + 182 * sh + 45, { align: "left", color: rose, alpha: clamp((p.th - 165) / 15, 0, 1) });
       txt(x, "angle  0° → 180°", SX + 180 * sw, SY + 182 * sh + 45, { align: "right", color: css("muted"), size: 28 });
     }
-  });
-  [["slice", "slice.png"], ["recon4", "recon4.png"], ["recon180", "recon180.png"], ["sino", "sinogram.png"]].forEach(function (k) {
-    var im = new Image(); im.onload = function () { scale.redraw(); }; im.src = "media/ct/" + k[1]; img[k[0]] = im;
+  })) - 1];
+  // canvas text only uses a weight of Fira Sans once it has loaded: load all three, then redraw
+  Promise.all(["400", "500", "600"].map(function (w) { return document.fonts.load(w + ' 40px "Fira Sans"'); }))
+    .then(function () { figs.forEach(function (f) { f.redraw(); }); });
+  [["slice", "slice.png"], ["recon4", "recon4.png"], ["recon180", "recon180.png"], ["round1", "round1.png"], ["sino", "sinogram.png"]].forEach(function (k) {
+    var im = new Image(); im.onload = function () { scale.redraw(); tall.redraw(); }; im.src = "media/ct/" + k[1]; img[k[0]] = im;
   });
 })();
 </script>

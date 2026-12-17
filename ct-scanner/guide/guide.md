@@ -1,10 +1,10 @@
 # A CT scanner never takes a picture: speaking guide
 
-10 slides · 32 steps · planned 5:00
+11 slides · 35 steps · planned 5:00
 
 ## The puzzle
 
-### 1. Who's this? (0.35 min, from 0:00)
+### 1. Who's this? (0.3 min, from 0:00)
 
 **step 0** · [open the talk here](../index.html#s1-0)
 
@@ -30,7 +30,7 @@ _(the ring appears and turns)_ it came out of a CT scanner, the ring you slide t
 
 > **understand it:** the ring (the gantry) holds an X-ray tube and an arc of detectors opposite it, spinning around the patient a couple of times a second; the drawing is a schematic. Godfrey Hounsfield built the first clinical scanner; the first patient was scanned in 1971 in London. He and Allan Cormack, who worked out the maths, shared the 1979 Nobel Prize in Physiology or Medicine.
 
-### 2. One beam, one sum (0.5 min, from 0:21)
+### 2. One beam, one sum (0.45 min, from 0:18)
 
 **step 0** · [open the talk here](../index.html#s2-0)
 
@@ -56,7 +56,7 @@ and the catch: move the bone to the front and the detector still reads 6. One be
 
 ## Solving it by hand
 
-### 3. The 2×2 patient (0.55 min, from 0:51)
+### 3. The 2×2 patient (0.5 min, from 0:45)
 
 **step 0** · [open the talk here](../index.html#s3-0)
 
@@ -80,7 +80,7 @@ and one down each column: 2 and 4. Four beams, four numbers.
 
 > **understand it:** these are made-up values chosen so the arithmetic stays small; the real values are 1, 1, 1 and 3. Every number on these slides is computed in tools/compute.py.
 
-### 4. Ax = p (0.55 min, from 1:24)
+### 4. Ax = p (0.5 min, from 1:15)
 
 **step 0** · [open the talk here](../index.html#s4-0)
 
@@ -104,7 +104,7 @@ four equations, four unknowns. So we can solve it, right? _(ask the room; most w
 
 → here's why not.
 
-### 5. Same readings, different patients (0.65 min, from 1:57)
+### 5. Same readings, different patients (0.65 min, from 1:45)
 
 **step 0** · [open the talk here](../index.html#s5-0)
 
@@ -122,7 +122,7 @@ and here's a completely different one. Same four readings. The scanner can't tel
 
 ![Same readings, different patients, step 2](img/s05-2.jpg)
 
-the determinant says the same thing: it's zero, so A-zero has no inverse and there's no single answer.
+here's A-zero again, the matrix from the last slide. Its determinant is zero, so it has no inverse and there's no single answer.
 
 > **understand it:** det = 0 means some pattern is invisible to the beams. Here it's (+1, −1, −1, +1): add it to any patient and every row and column sum stays the same. That's operation two: the determinant.
 
@@ -130,19 +130,19 @@ the determinant says the same thing: it's zero, so A-zero has no inverse and the
 
 ![Same readings, different patients, step 3](img/s05-3.jpg)
 
-so the scanner turns. Swap one beam for a diagonal one. The scanner measures 4 along the diagonal. The first candidate would give 2, the second 6. Neither of them is our patient.
+so the scanner turns. Swap the column-2 beam for a diagonal one. Watch the matrix: only its last row changes, to 1 0 0 1, because the diagonal crosses a and d. We call the new matrix A. The scanner measures 4 along the diagonal; the first candidate would give 2, the second 6. Neither of them is our patient.
 
 **step 4** · [open the talk here](../index.html#s5-4)
 
 ![Same readings, different patients, step 4](img/s05-4.jpg)
 
-with the diagonal beam the determinant is 2, not zero. Now exactly one patient fits.
+and A's determinant is 2, not zero. Now exactly one patient fits.
 
 → let's find it.
 
 > **understand it:** this is why a real scanner spins all the way round: beams from more angles rule out every invisible pattern. A is A-zero with its last row (column 2) replaced by (1, 0, 0, 1), the diagonal through a and d. A real diagonal path is √2 longer per pixel; the scanner knows the geometry and divides it out.
 
-### 6. Solving by elimination (0.75 min, from 2:36)
+### 6. Solving by elimination (0.65 min, from 2:24)
 
 **step 0** · [open the talk here](../index.html#s6-0)
 
@@ -184,7 +184,7 @@ and there's our patient. Three pixels of soft tissue and one that absorbs three 
 
 > **understand it:** elimination by substitution. Check by plugging back in: a+b = 2, c+d = 4, a+c = 2, a+d = 4. All four readings match.
 
-### 7. x = A⁻¹p (0.45 min, from 3:21)
+### 7. x = A⁻¹p (0.4 min, from 3:03)
 
 **step 0** · [open the talk here](../index.html#s7-0)
 
@@ -210,7 +210,7 @@ all four rows: 1, 1, 1, 3. Same answer as by hand. And the nice part: A-inverse 
 
 ## A real scanner
 
-### 8. A real scan (0.8 min, from 3:48)
+### 8. A real scan (0.7 min, from 3:27)
 
 **step 0** · [open the talk here](../index.html#s8-0)
 
@@ -238,15 +238,43 @@ now solve A x = p, with only four angles. Blurry: just like our twins, lots of p
 
 with all 180 angles, there's our face back. Sixteen thousand unknowns, thirty-two thousand equations: same idea as our 2 by 2, just way bigger.
 
-→ so what did I learn?
+→ but that system isn't square. How do you solve it?
 
 > **understand it:** A here is 32,760 × 16,384 and almost all zeros (each beam crosses about 128 of the 16,384 pixels), so nobody computes its inverse. It's solved iteratively: guess, compare the guess's sums with the measured ones, correct, repeat. I used SART (scikit-image's iradon_sart), a version of the algebraic reconstruction technique from 1970; 3 rounds give a mean error of 1.6%. Many scanners use a related fast formula, filtered back projection, and modern ones increasingly go back to iterative solving because it allows lower doses.
 
-### 9. Takeaway (0.3 min, from 4:36)
+### 9. A tall matrix (0.45 min, from 4:09)
 
 **step 0** · [open the talk here](../index.html#s9-0)
 
-![Takeaway, step 0](img/s09-0.jpg)
+![A tall matrix, step 0](img/s09-0.jpg)
+
+one catch. A real scan gives more equations than unknowns: 32,760 readings for 16,384 pixels. So A is tall, not square, and a tall matrix has no determinant and no inverse.
+
+> **understand it:** with perfect readings the extra equations all agree; real detectors are noisy, so they disagree slightly and no x fits every one exactly. Small version: add the other diagonal beam to the 2×2 and you get 6 equations for 4 pixels.
+
+**step 1** · [open the talk here](../index.html#s9-1)
+
+![A tall matrix, step 1](img/s09-1.jpg)
+
+the fix: multiply both sides by the transpose of A. A-transpose-A is square, 16,384 by 16,384, so we're back to a square system, and its answer is the best fit: the picture whose sums come closest to all the readings. That's called least squares.
+
+> **understand it:** the transpose swaps rows and columns, so Aᵀ is 16,384 × 32,760 and AᵀA is 16,384 × 16,384. Its solution minimises the total squared miss, Σ(Ax − p)². In the 6-beam 2×2, AᵀA has 3 on the diagonal and 1 everywhere else (every pixel is crossed by 3 beams, every pair shares 1), det(AᵀA) = 48, and solving gives 1, 1, 1, 3 again.
+
+**step 2** · [open the talk here](../index.html#s9-2)
+
+![A tall matrix, step 2](img/s09-2.jpg)
+
+even that is far too big to eliminate by hand, or even to store, so the computer guesses. Start blank, work out what the guess's beam sums would be, compare with the real readings, nudge every pixel to shrink the difference, and go again. One round gets within a few percent; three rounds, under two.
+
+→ so what did I learn?
+
+> **understand it:** this is SART, the simultaneous algebraic reconstruction technique (Andersen and Kak, 1984), a refinement of Kaczmarz's 1937 method for solving big linear systems one equation at a time. It heads towards the best fit without ever forming A⁻¹ or even AᵀA. The error is the mean difference from the original slice, computed in tools/compute.py.
+
+### 10. Takeaway (0.3 min, from 4:36)
+
+**step 0** · [open the talk here](../index.html#s10-0)
+
+![Takeaway, step 0](img/s10-0.jpg)
 
 so: every CT slice is the answer to A x equals p. The beams are the matrix, the readings are p, the picture is x.
 
@@ -256,8 +284,8 @@ Say _(reflection, put it in your own words)_: what surprised me most was that th
 
 > **understand it:** if asked "why not just use more beams at the same angle?": parallel beams at one angle only add rows that hit the same invisible patterns; you need new angles. If asked about dose: more angles means more X-rays, which is why iterative methods that cope with fewer, noisier measurements matter.
 
-### 10. References (0.1 min, from 4:54)
+### 11. References (0.1 min, from 4:54)
 
-**step 0** · [open the talk here](../index.html#s10-0)
+**step 0** · [open the talk here](../index.html#s11-0)
 
-![References, step 0](img/s10-0.jpg)
+![References, step 0](img/s11-0.jpg)
